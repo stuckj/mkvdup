@@ -103,6 +103,8 @@ complete -c $cmd -n '__fish_mkvdup_using_command batch-create' -s q -l quiet -d 
 complete -c $cmd -n '__fish_mkvdup_using_command batch-create' -l no-progress -d 'Disable progress bars'
 complete -c $cmd -n '__fish_mkvdup_using_command batch-create' -l warn-threshold -d 'Minimum space savings percentage' -x
 complete -c $cmd -n '__fish_mkvdup_using_command batch-create' -l skip-codec-mismatch -d 'Skip MKVs with codec mismatch'
+complete -c $cmd -n '__fish_mkvdup_using_command batch-create' -l json -d 'Write per-file results as JSON to stdout'
+complete -c $cmd -n '__fish_mkvdup_using_command batch-create' -l report-json -d 'Write per-file results as JSON to a file' -r
 complete -c $cmd -n '__fish_mkvdup_using_command batch-create' -F -d 'Manifest file'
 
 # probe options
@@ -129,12 +131,14 @@ complete -c $cmd -n '__fish_mkvdup_using_command mount' -F -d 'Mount point or co
 
 # info options
 complete -c $cmd -n '__fish_mkvdup_using_command info' -l hide-unused-files -d 'Hide unused source files'
+complete -c $cmd -n '__fish_mkvdup_using_command info' -l json -d 'Write the information as JSON to stdout'
 complete -c $cmd -n '__fish_mkvdup_using_command info' -F -d 'Dedup file'
 
 # verify options
 complete -c $cmd -n '__fish_mkvdup_using_command verify' -s v -l verbose -d 'Enable verbose/debug output'
 complete -c $cmd -n '__fish_mkvdup_using_command verify' -s q -l quiet -d 'Suppress informational progress output'
 complete -c $cmd -n '__fish_mkvdup_using_command verify' -l no-progress -d 'Disable progress bars'
+complete -c $cmd -n '__fish_mkvdup_using_command verify' -l json -d 'Write the result as JSON to stdout'
 complete -c $cmd -n '__fish_mkvdup_using_command verify' -F -d 'Dedup file, source directory, or original MKV'
 
 # extract options
@@ -145,10 +149,12 @@ complete -c $cmd -n '__fish_mkvdup_using_command extract' -F -d 'Dedup file, sou
 
 # check options
 complete -c $cmd -n '__fish_mkvdup_using_command check' -l source-checksums -d 'Verify source file checksums'
+complete -c $cmd -n '__fish_mkvdup_using_command check' -l json -d 'Write the result as JSON to stdout'
 complete -c $cmd -n '__fish_mkvdup_using_command check' -F -d 'Dedup file or source directory'
 
 # stats options
 complete -c $cmd -n '__fish_mkvdup_using_command stats' -l config-dir -d 'Treat config argument as directory of YAML files'
+complete -c $cmd -n '__fish_mkvdup_using_command stats' -l json -d 'Write the statistics as JSON to stdout'
 complete -c $cmd -n '__fish_mkvdup_using_command stats' -F -d 'Config files'
 
 # validate options

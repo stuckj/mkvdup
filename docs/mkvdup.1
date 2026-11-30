@@ -25,7 +25,9 @@ will be prompted to continue or abort.
 Path to the MKV file to deduplicate
 .TP
 .I source-dir
-Directory containing source media (ISO files or BDMV folders)
+Directory containing source media: an ISO file (or ISOs of one kind), a
+\fIBDMV\fR folder, or a decrypted DVD \fIVIDEO_TS\fR folder (or a \fIVIDEO_TS\fR
+directory itself). A directory holding more than one kind of source is rejected.
 .TP
 .I output
 Output .mkvdup file path.
@@ -69,6 +71,15 @@ Files with savings below this threshold are listed in the batch summary.
 .B \-\-skip\-codec\-mismatch
 Skip MKVs with codec mismatch instead of processing them.
 Mismatched files are reported as SKIP in the batch summary.
+.TP
+.B \-\-json
+Write per-file results as JSON to stdout: status (\fIok\fR, \fIcached\fR,
+\fIfailed\fR, \fIverify-failed\fR or \fIskipped-codec-mismatch\fR), sizes,
+savings and phase timings, plus totals. A \fIcached\fR file's output already
+existed, so nothing was done for that MKV.
+.TP
+.B \-\-report\-json \fIFILE\fR
+Write the same JSON document to \fIFILE\fR, leaving the normal output unchanged.
 .RE
 .TP
 .B probe \fImkv-file\fR... \fB\-\-\fR \fIsource-dir\fR...
@@ -197,9 +208,12 @@ Path to the .mkvdup file
 Hide source files not referenced by any index entry.
 For V7/V8 dedup files, unused source files are normally shown with
 an \fI(unused)\fR marker; this option omits them entirely.
+.TP
+.B \-\-json
+Write the information as JSON to stdout.
 .RE
 .TP
-.B verify \fIdedup-file\fR \fIsource-dir\fR \fIoriginal-mkv\fR
+.B verify \fR[\fIoptions\fR] \fIdedup-file\fR \fIsource-dir\fR \fIoriginal-mkv\fR
 Verify that a dedup file correctly reconstructs the original MKV.
 .RS
 .TP
@@ -211,6 +225,10 @@ Directory containing the source media
 .TP
 .I original-mkv
 Path to the original MKV for comparison
+.TP
+.B \-\-json
+Write the result as JSON to stdout, including the offset of the first
+mismatch when the reconstruction differs.
 .RE
 .TP
 .B extract \fIdedup-file\fR \fIsource-dir\fR \fIoutput-mkv\fR
@@ -242,6 +260,9 @@ Directory containing the source media
 .TP
 .B \-\-source\-checksums
 Verify source file checksums (reads entire source files)
+.TP
+.B \-\-json
+Write the result for the dedup file and each source file as JSON to stdout.
 .RE
 .TP
 .B stats \fR[\fIoptions\fR] \fIconfig.yaml\fR...
@@ -257,6 +278,9 @@ YAML config files to analyze
 .TP
 .B \-\-config\-dir
 Treat config argument as directory of YAML files (.yaml, .yml)
+.TP
+.B \-\-json
+Write the statistics as JSON to stdout.
 .RE
 .TP
 .B validate \fR[\fIoptions\fR] \fIconfig.yaml\fR...
@@ -376,7 +400,7 @@ Implies
 .B \-\-no\-progress
 Disable progress bars. Phase labels and completion times are still printed.
 Milestone percentages are printed at 10% intervals. Automatically enabled
-when stdout is not a terminal.
+when stdout (stderr with \fB\-\-json\fR) is not a terminal.
 .TP
 .B \-\-log\-file \fIPATH\fR
 Duplicate all informational output to the specified file. The log file uses
@@ -393,6 +417,13 @@ to have effect. When
 is also set, diagnostics go to both stderr and the log file.
 Useful for background or headless runs where diagnostics should be captured
 for later review without cluttering the console.
+.TP
+.B \-\-json
+For \fBstats\fR, \fBinfo\fR, \fBbatch-create\fR, \fBverify\fR and
+\fBcheck\fR: write the result as a single JSON document to stdout, with a
+\fIschema_version\fR field. Progress and status output goes to stderr, and
+progress bars are drawn when stderr is a terminal. Other commands reject this
+option. Exit codes are unchanged. The schemas are documented in docs/CLI.md.
 .TP
 .BR \-h ", " \-\-help
 Show help message
