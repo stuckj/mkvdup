@@ -6,12 +6,12 @@ import (
 )
 
 // vobSet presents the VOB files of a VIDEO_TS folder as one continuous
-// elementary stream per track, so matching sees the same streams an ISO of the
-// disc yields and is not cut at VOB file boundaries.
+// elementary stream per track, so matching is not cut at VOB file boundaries.
 //
 // Each VOB is parsed on its own: VOB files split on 2048-byte pack boundaries,
 // and both user_data filtering and audio header stripping work per PES
-// payload, so the concatenated per-file streams equal the whole-disc stream.
+// payload, so the concatenated per-file streams equal what parsing the VOBs
+// as one program stream yields.
 //
 // Matching uses the set's offsets (FileIndex 0 in the index's ESReaders).
 // Segments maps a matched region back onto the individual files, whose own

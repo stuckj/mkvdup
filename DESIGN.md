@@ -38,8 +38,8 @@ a BDMV or VIDEO_TS folder, or DVD and Blu-ray ISOs together) is rejected rather
 than guessed at.
 
 A DVD folder's VOB files are separate source files in the dedup file, but the
-indexer presents them to the matcher as one continuous stream per track — the
-same stream an ISO of the disc yields — and the matcher splits each match at
+indexer presents them to the matcher as one continuous stream per track — for
+the title VOBs, the same stream an ISO of the disc yields — and the matcher splits each match at
 VOB boundaries into per-file entries. Matching is therefore unaffected by how
 the disc is split into files, while everything after matching (file format,
 reader, FUSE) sees ordinary per-file entries.

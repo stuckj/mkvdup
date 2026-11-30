@@ -106,6 +106,11 @@ func (p *MPEGPSParser) ParseWithProgress(progress MPEGPSProgressFunc) error {
 			break
 		}
 
+		// The next chunk starts 3 bytes early to catch a start code split by
+		// the boundary, or after the last packet if that runs past the chunk,
+		// so a packet's payload is never scanned for start codes.
+		resume := pos + int64(len(chunkData)) - 3
+
 		// Scan for start codes within this chunk
 		i := 0
 		for i < len(chunkData)-4 {
@@ -201,13 +206,12 @@ func (p *MPEGPSParser) ParseWithProgress(progress MPEGPSProgressFunc) error {
 			// Move forward by the packet size (or 1 if unknown)
 			newPos := startCodePos + advance
 			i = int(newPos - pos)
+			if newPos > resume {
+				resume = newPos
+			}
 		}
 
-		// Move to next chunk, but back up slightly to catch start codes at boundaries
-		pos += int64(len(chunkData)) - 3
-		if pos < 0 {
-			pos = 0
-		}
+		pos = resume
 
 		// Report progress
 		if progress != nil && pos-lastProgress > 100*1024*1024 { // Every 100MB
