@@ -86,7 +86,7 @@ func TestGroupBySource(t *testing.T) {
 // --- batch-create command tests ---
 
 func TestCreateBatch_InvalidManifest(t *testing.T) {
-	err := createBatch("/nonexistent/batch.yaml", 75.0, false)
+	err := createBatch("/nonexistent/batch.yaml", 75.0, false, "")
 	if err == nil {
 		t.Error("expected error for nonexistent manifest")
 	}
@@ -100,7 +100,7 @@ files:
   - mkv: /nonexistent/ep1.mkv
 `)
 
-	err := createBatch(manifestPath, 75.0, false)
+	err := createBatch(manifestPath, 75.0, false, "")
 	if err == nil {
 		t.Error("expected error for nonexistent source directory")
 	}
@@ -113,7 +113,7 @@ func TestCreateBatch_EmptyManifest(t *testing.T) {
 files: []
 `)
 
-	err := createBatch(manifestPath, 75.0, false)
+	err := createBatch(manifestPath, 75.0, false, "")
 	if err == nil {
 		t.Error("expected error for empty files list")
 	}
@@ -135,7 +135,7 @@ func TestCreateBatch_PerFileSourceDir(t *testing.T) {
 	os.MkdirAll(filepath.Join(dir, "source1"), 0755)
 	os.MkdirAll(filepath.Join(dir, "source2"), 0755)
 
-	err := createBatch(manifestPath, 75.0, false)
+	err := createBatch(manifestPath, 75.0, false, "")
 	// Should fail (sources exist but have no media to index)
 	if err == nil {
 		t.Error("expected error for empty source directories")
@@ -160,7 +160,7 @@ func TestCreateBatch_MultiSource_ContinuesOnIndexFailure(t *testing.T) {
 
 	// Capture stderr to verify both sources were attempted
 	stderrOutput := captureStderr(t, func() {
-		createBatch(manifestPath, 75.0, false)
+		createBatch(manifestPath, 75.0, false, "")
 	})
 
 	// Both source directories should appear in error output
@@ -188,7 +188,7 @@ func TestCreateBatch_MultiSource_OutputHeaders(t *testing.T) {
 	os.MkdirAll(filepath.Join(dir, "source2"), 0755)
 
 	output := captureStdout(t, func() {
-		createBatch(manifestPath, 75.0, false)
+		createBatch(manifestPath, 75.0, false, "")
 	})
 
 	// Should show multi-source header
@@ -218,7 +218,7 @@ files:
 	os.MkdirAll(filepath.Join(dir, "source"), 0755)
 
 	output := captureStdout(t, func() {
-		createBatch(manifestPath, 75.0, false)
+		createBatch(manifestPath, 75.0, false, "")
 	})
 
 	// Single source should NOT show source group separators
@@ -418,7 +418,7 @@ files:
 	var output string
 	captureStderr(t, func() {
 		output = captureStdout(t, func() {
-			createBatch(manifestPath, 75.0, false)
+			createBatch(manifestPath, 75.0, false, "")
 		})
 	})
 
@@ -458,7 +458,7 @@ files:
 `, dir, dir, ep1Output, dir, ep2Output))
 
 	output := captureStdout(t, func() {
-		err := createBatch(manifestPath, 75.0, false)
+		err := createBatch(manifestPath, 75.0, false, "")
 		// Should succeed (all files skipped, no errors)
 		if err != nil {
 			t.Errorf("unexpected error: %v", err)

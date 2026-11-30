@@ -197,6 +197,12 @@ func (d *Disc) WriteVideoTS(dir string, packsPerFile ...int) ([]string, error) {
 // MKV returns a Matroska file with an MPEG-2 video track (1), an AC3 track (2)
 // and a little-endian PCM track (3) holding the disc's frames.
 func (d *Disc) MKV() []byte {
+	return d.MKVWithVideoCodec("V_MPEG2")
+}
+
+// MKVWithVideoCodec is MKV with the video track labelled with another codec
+// ID, for codec mismatch checks.
+func (d *Disc) MKVWithVideoCodec(videoCodec string) []byte {
 	track := func(num, typ byte, codec string) []byte {
 		body := []byte{0xD7, 0x81, num, 0x73, 0xC5, 0x81, num, 0x83, 0x81, typ, 0x86}
 		body = append(body, vint(uint64(len(codec)))...)
@@ -204,7 +210,7 @@ func (d *Disc) MKV() []byte {
 		return element(0xAE, body)
 	}
 	var tracks []byte
-	tracks = append(tracks, track(1, 1, "V_MPEG2")...)
+	tracks = append(tracks, track(1, 1, videoCodec)...)
 	tracks = append(tracks, track(2, 2, "A_AC3")...)
 	tracks = append(tracks, track(3, 2, "A_PCM/INT/LIT")...)
 

@@ -98,7 +98,9 @@ func reportCodecMismatches(mismatches []source.CodecMismatch, action codecMismat
 // createBatch processes multiple MKVs from a batch manifest.
 // Files are grouped by source directory so each source is indexed once.
 // If skipCodecMismatch is true, MKVs with codec mismatches are skipped instead of processed.
-func createBatch(manifestPath string, warnThreshold float64, skipCodecMismatch bool) error {
+// The per-file results are written as JSON to stdout under --json and to
+// reportPath when it is set.
+func createBatch(manifestPath string, warnThreshold float64, skipCodecMismatch bool, reportPath string) error {
 	totalStart := time.Now()
 
 	manifest, err := dedup.ReadBatchManifest(manifestPath)
@@ -120,10 +122,12 @@ func createBatch(manifestPath string, warnThreshold float64, skipCodecMismatch b
 
 	results := make([]*createResult, len(manifest.Files))
 	skipReasons := make([]string, len(manifest.Files))
+	sources := make([]batchSourceJSON, len(groups))
 	var totalIndexDuration time.Duration
 	processed := 0
 
 	for gi, g := range groups {
+		sources[gi] = batchSourceJSON{SourceDir: g.sourceDir, Files: len(g.indices)}
 		if multiSource {
 			if gi > 0 {
 				printInfoln()
@@ -212,7 +216,10 @@ func createBatch(manifestPath string, warnThreshold float64, skipCodecMismatch b
 		indexStart := time.Now()
 		indexer, index, err := buildSourceIndex(g.sourceDir, indexLabel)
 		totalIndexDuration += time.Since(indexStart)
+		sources[gi].Indexed = err == nil
+		sources[gi].IndexSeconds = seconds(time.Since(indexStart))
 		if err != nil {
+			sources[gi].Error = err.Error()
 			printWarn("  ERROR indexing %s: %v\n", g.sourceDir, err)
 			// Mark non-skipped files in this group as failed
 			for _, fi := range g.indices {
@@ -266,6 +273,20 @@ func createBatch(manifestPath string, warnThreshold float64, skipCodecMismatch b
 
 	// Print summary
 	printBatchSummary(results, totalIndexDuration, totalStart, warnThreshold)
+
+	if jsonOutput || reportPath != "" {
+		report := batchReport(manifestPath, manifest.Files, results, sources, totalStart, totalIndexDuration)
+		if jsonOutput {
+			if err := emitJSON(report); err != nil {
+				return err
+			}
+		}
+		if reportPath != "" {
+			if err := writeJSONFile(reportPath, report); err != nil {
+				return fmt.Errorf("write report %s: %w", reportPath, err)
+			}
+		}
+	}
 
 	// Return error only if there were non-skipped files and all of them failed.
 	// All-skipped batches (e.g., codec mismatch) are not considered failures.
@@ -386,4 +407,169 @@ func printBatchSummary(results []*createResult, indexDuration time.Duration, tot
 		}
 		printInfoln("  This may indicate wrong source, transcoded MKV, or very small MKV file.")
 	}
+}
+
+// Statuses of a file in batch-create JSON output.
+const (
+	batchStatusOK                   = "ok"
+	batchStatusCached               = "cached" // output existed before this run; nothing was done
+	batchStatusFailed               = "failed"
+	batchStatusVerifyFailed         = "verify-failed"
+	batchStatusSkippedCodecMismatch = "skipped-codec-mismatch"
+)
+
+func batchStatus(r *createResult) string {
+	switch {
+	case r.Skipped && r.SkipReason == "output exists":
+		return batchStatusCached
+	case r.Skipped:
+		return batchStatusSkippedCodecMismatch
+	case r.Err != nil:
+		return batchStatusFailed
+	case r.VerifyErr != nil:
+		return batchStatusVerifyFailed
+	default:
+		return batchStatusOK
+	}
+}
+
+// batchJSON is the batch-create --json and --report-json document.
+type batchJSON struct {
+	SchemaVersion int               `json:"schema_version"`
+	Command       string            `json:"command"`
+	Manifest      string            `json:"manifest"`
+	Files         []batchFileJSON   `json:"files"`
+	Sources       []batchSourceJSON `json:"sources"`
+	Totals        batchTotalsJSON   `json:"totals"`
+}
+
+// batchFileJSON is one manifest entry. Verification is "passed", "failed" or
+// "not_run"; sizes and savings are present for ok, verify-failed and cached
+// files (for cached files they describe the existing output).
+type batchFileJSON struct {
+	MKV            string           `json:"mkv"`
+	Output         string           `json:"output"`
+	Name           string           `json:"name"`
+	SourceDir      string           `json:"source_dir"`
+	Status         string           `json:"status"`
+	Error          string           `json:"error,omitempty"`
+	Verification   string           `json:"verification"`
+	MKVSize        int64            `json:"mkv_size"`
+	DedupSize      int64            `json:"dedup_size"`
+	SavingsBytes   int64            `json:"savings_bytes"`
+	SavingsPercent float64          `json:"savings_percent"`
+	MatchedBytes   int64            `json:"matched_bytes"`
+	UnmatchedBytes int64            `json:"unmatched_bytes"`
+	Timings        *batchTimingJSON `json:"timings,omitempty"`
+}
+
+// batchTimingJSON holds per-file phase times in seconds. The phases do not
+// add up to total: total also covers codec checks and the MKV checksum.
+type batchTimingJSON struct {
+	Parse  float64 `json:"parse_seconds"`
+	Match  float64 `json:"match_seconds"`
+	Write  float64 `json:"write_seconds"`
+	Verify float64 `json:"verify_seconds"`
+	Total  float64 `json:"total_seconds"`
+}
+
+// batchSourceJSON is one source directory, indexed once for all its files.
+// Indexed is false when every file was skipped or indexing failed.
+type batchSourceJSON struct {
+	SourceDir    string  `json:"source_dir"`
+	Files        int     `json:"files"`
+	Indexed      bool    `json:"indexed"`
+	IndexSeconds float64 `json:"index_seconds"`
+	Error        string  `json:"error,omitempty"`
+}
+
+// batchTotalsJSON counts files by status; sizes and savings cover ok and
+// cached files.
+type batchTotalsJSON struct {
+	Files                int     `json:"files"`
+	OK                   int     `json:"ok"`
+	Cached               int     `json:"cached"`
+	Failed               int     `json:"failed"`
+	VerifyFailed         int     `json:"verify_failed"`
+	SkippedCodecMismatch int     `json:"skipped_codec_mismatch"`
+	MKVSize              int64   `json:"mkv_size"`
+	DedupSize            int64   `json:"dedup_size"`
+	SavingsBytes         int64   `json:"savings_bytes"`
+	SavingsPercent       float64 `json:"savings_percent"`
+	IndexSeconds         float64 `json:"index_seconds"`
+	TotalSeconds         float64 `json:"total_seconds"`
+}
+
+func seconds(d time.Duration) float64 {
+	return d.Round(time.Millisecond).Seconds()
+}
+
+func batchReport(manifestPath string, files []dedup.BatchManifestFile, results []*createResult,
+	sources []batchSourceJSON, totalStart time.Time, indexDuration time.Duration) batchJSON {
+	report := batchJSON{
+		SchemaVersion: jsonSchemaVersion,
+		Command:       "batch-create",
+		Manifest:      manifestPath,
+		Files:         make([]batchFileJSON, 0, len(results)),
+		Sources:       sources,
+	}
+	t := &report.Totals
+	for i, r := range results {
+		f := files[i]
+		entry := batchFileJSON{
+			MKV:          f.MKV,
+			Output:       f.Output,
+			Name:         f.Name,
+			SourceDir:    f.SourceDir,
+			Status:       batchStatus(r),
+			Verification: "not_run",
+		}
+		if r.OutputPath != "" {
+			entry.Output = r.OutputPath
+		}
+		switch entry.Status {
+		case batchStatusOK:
+			entry.Verification = "passed"
+			t.OK++
+		case batchStatusVerifyFailed:
+			entry.Verification = "failed"
+			entry.Error = r.VerifyErr.Error()
+			t.VerifyFailed++
+		case batchStatusCached:
+			t.Cached++
+		case batchStatusFailed:
+			entry.Error = r.Err.Error()
+			t.Failed++
+		case batchStatusSkippedCodecMismatch:
+			t.SkippedCodecMismatch++
+		}
+		if entry.Status == batchStatusOK || entry.Status == batchStatusVerifyFailed || entry.Status == batchStatusCached {
+			entry.MKVSize = r.MkvSize
+			entry.DedupSize = r.DedupSize
+			entry.SavingsBytes = r.MkvSize - r.DedupSize
+			entry.SavingsPercent = savingsPercent(r.MkvSize, r.DedupSize)
+			entry.MatchedBytes = r.MatchedBytes
+			entry.UnmatchedBytes = r.UnmatchedBytes
+		}
+		if entry.Status == batchStatusOK || entry.Status == batchStatusCached {
+			t.MKVSize += r.MkvSize
+			t.DedupSize += r.DedupSize
+		}
+		if r.Duration > 0 {
+			entry.Timings = &batchTimingJSON{
+				Parse:  seconds(r.ParseDuration),
+				Match:  seconds(r.MatchDuration),
+				Write:  seconds(r.WriteDuration),
+				Verify: seconds(r.VerifyDuration),
+				Total:  seconds(r.Duration),
+			}
+		}
+		report.Files = append(report.Files, entry)
+	}
+	t.Files = len(results)
+	t.SavingsBytes = t.MKVSize - t.DedupSize
+	t.SavingsPercent = savingsPercent(t.MKVSize, t.DedupSize)
+	t.IndexSeconds = seconds(indexDuration)
+	t.TotalSeconds = seconds(time.Since(totalStart))
+	return report
 }

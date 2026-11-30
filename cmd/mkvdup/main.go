@@ -81,9 +81,9 @@ func parseWarnFlags(args []string) (warnThreshold float64, remaining []string) {
 	return
 }
 
-// isTerminalStdout returns true if stdout is a terminal (not piped/redirected).
-func isTerminalStdout() bool {
-	fi, err := os.Stdout.Stat()
+// isTerminalFile returns true if f is a terminal (not piped/redirected).
+func isTerminalFile(f *os.File) bool {
+	fi, err := f.Stat()
 	if err != nil {
 		return false
 	}
@@ -100,7 +100,8 @@ var verbose bool
 var logVerbose bool
 
 // showProgress controls whether progress bars are rendered. Set to false by
-// --no-progress, --quiet, or when stdout is not a TTY.
+// --no-progress, --quiet, or when progress output (stdout, or stderr under
+// --json) is not a TTY.
 var showProgress = true
 
 // quiet suppresses all informational stdout output. Errors still go to stderr.
@@ -137,6 +138,8 @@ func main() {
 		case arg == "-q" || arg == "--quiet":
 			quiet = true
 			showProgress = false
+		case arg == "--json":
+			jsonOutput = true
 		case arg == "--log-file":
 			if i+1 < len(args) {
 				i++
@@ -154,8 +157,12 @@ func main() {
 	}
 	args = filteredArgs
 
-	// Auto-disable progress bars when stdout is not a TTY
-	if !isTerminalStdout() {
+	// Auto-disable progress bars when their destination is not a TTY
+	progressDest := os.Stdout
+	if jsonOutput {
+		progressDest = os.Stderr
+	}
+	if !isTerminalFile(progressDest) {
 		showProgress = false
 	}
 
@@ -184,6 +191,10 @@ func main() {
 
 	cmd := args[0]
 	args = args[1:]
+
+	if jsonOutput && !jsonCommands[cmd] && !showHelp {
+		log.Fatalf("Error: --json is not supported by %s (supported: batch-create, check, info, stats, verify)", cmd)
+	}
 
 	// If help flag was given with a command, show command-specific help
 	if showHelp {
@@ -220,19 +231,27 @@ func main() {
 	case "batch-create":
 		warnThreshold, remaining := parseWarnFlags(args)
 		skipCodecMismatch := false
+		reportPath := ""
 		var batchArgs []string
-		for _, arg := range remaining {
-			if arg == "--skip-codec-mismatch" {
+		for i := 0; i < len(remaining); i++ {
+			switch remaining[i] {
+			case "--skip-codec-mismatch":
 				skipCodecMismatch = true
-			} else {
-				batchArgs = append(batchArgs, arg)
+			case "--report-json":
+				if i+1 >= len(remaining) {
+					log.Fatalf("Error: --report-json requires a file argument")
+				}
+				i++
+				reportPath = remaining[i]
+			default:
+				batchArgs = append(batchArgs, remaining[i])
 			}
 		}
 		if len(batchArgs) < 1 {
 			printCommandUsage("batch-create")
 			os.Exit(1)
 		}
-		if err := createBatch(batchArgs[0], warnThreshold, skipCodecMismatch); err != nil {
+		if err := createBatch(batchArgs[0], warnThreshold, skipCodecMismatch, reportPath); err != nil {
 			log.Fatalf("Error: %v", err)
 		}
 

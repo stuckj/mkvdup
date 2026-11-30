@@ -22,6 +22,10 @@ func showInfo(dedupPath string, hideUnused bool) error {
 
 	info := reader.Info()
 
+	if jsonOutput {
+		return emitJSON(infoReport(dedupPath, reader, info, hideUnused))
+	}
+
 	fmt.Printf("Dedup file: %s\n", dedupPath)
 	fmt.Println()
 
@@ -38,14 +42,7 @@ func showInfo(dedupPath string, hideUnused bool) error {
 	fmt.Printf("Original checksum:  %016x\n", info["original_checksum"].(uint64))
 	fmt.Println()
 
-	sourceType := "Unknown"
-	switch info["source_type"].(uint8) {
-	case 0:
-		sourceType = "DVD"
-	case 1:
-		sourceType = "Blu-ray"
-	}
-	fmt.Printf("Source type:        %s\n", sourceType)
+	fmt.Printf("Source type:        %s\n", sourceTypeName(info["source_type"].(uint8)))
 	fmt.Printf("Uses ES offsets:    %v\n", info["uses_es_offsets"].(bool))
 	if info["has_range_maps"].(bool) {
 		fmt.Printf("Has range maps:     true\n")
@@ -72,6 +69,72 @@ func showInfo(dedupPath string, hideUnused bool) error {
 	}
 
 	return nil
+}
+
+// infoJSON is the info --json document.
+type infoJSON struct {
+	SchemaVersion  int                  `json:"schema_version"`
+	Command        string               `json:"command"`
+	DedupFile      string               `json:"dedup_file"`
+	FormatVersion  uint32               `json:"format_version"`
+	CreatorVersion string               `json:"creator_version"`
+	MKVSize        int64                `json:"mkv_size"`
+	MKVChecksum    string               `json:"mkv_checksum"`
+	DedupSize      int64                `json:"dedup_size"`
+	SavingsBytes   int64                `json:"savings_bytes"`
+	SavingsPercent float64              `json:"savings_percent"`
+	SourceType     string               `json:"source_type"`
+	UsesESOffsets  bool                 `json:"uses_es_offsets"`
+	HasRangeMaps   bool                 `json:"has_range_maps"`
+	SourceFiles    int                  `json:"source_file_count"`
+	IndexEntries   int                  `json:"index_entries"`
+	DeltaSize      int64                `json:"delta_size"`
+	Files          []infoSourceFileJSON `json:"source_files"`
+}
+
+// infoSourceFileJSON is one source file of a dedup file. Used is omitted for
+// dedup files that predate per-file used flags.
+type infoSourceFileJSON struct {
+	Path string `json:"path"`
+	Size int64  `json:"size"`
+	Used *bool  `json:"used,omitempty"`
+}
+
+func infoReport(dedupPath string, reader *dedup.Reader, info map[string]any, hideUnused bool) infoJSON {
+	report := infoJSON{
+		SchemaVersion:  jsonSchemaVersion,
+		Command:        "info",
+		DedupFile:      dedupPath,
+		FormatVersion:  info["version"].(uint32),
+		CreatorVersion: info["creator_version"].(string),
+		MKVSize:        info["original_size"].(int64),
+		MKVChecksum:    fmt.Sprintf("%016x", info["original_checksum"].(uint64)),
+		SourceType:     sourceTypeName(info["source_type"].(uint8)),
+		UsesESOffsets:  info["uses_es_offsets"].(bool),
+		HasRangeMaps:   info["has_range_maps"].(bool),
+		SourceFiles:    info["source_file_count"].(int),
+		IndexEntries:   info["entry_count"].(int),
+		DeltaSize:      info["delta_size"].(int64),
+		Files:          []infoSourceFileJSON{},
+	}
+	if st, err := os.Stat(dedupPath); err == nil {
+		report.DedupSize = st.Size()
+		report.SavingsBytes = report.MKVSize - report.DedupSize
+		report.SavingsPercent = savingsPercent(report.MKVSize, report.DedupSize)
+	}
+	hasUsedFlags := reader.HasSourceUsedFlags()
+	for _, sf := range reader.SourceFiles() {
+		if hideUnused && hasUsedFlags && !sf.Used {
+			continue
+		}
+		f := infoSourceFileJSON{Path: sf.RelativePath, Size: sf.Size}
+		if hasUsedFlags {
+			used := sf.Used
+			f.Used = &used
+		}
+		report.Files = append(report.Files, f)
+	}
+	return report
 }
 
 // calculateFileChecksum calculates xxhash checksum of a file.
@@ -112,7 +175,7 @@ func calculateFileChecksumWithProgress(path string, expectedSize int64, displayN
 
 			if time.Since(lastProgress) > 500*time.Millisecond {
 				pct := float64(processed) / float64(expectedSize) * 100
-				fmt.Printf("\r  Verifying %s... %.1f%%", displayName, pct)
+				fmt.Fprintf(infoOut(), "\r  Verifying %s... %.1f%%", displayName, pct)
 				lastProgress = time.Now()
 			}
 		}
@@ -126,16 +189,69 @@ func calculateFileChecksumWithProgress(path string, expectedSize int64, displayN
 
 	// Clear progress line
 	progressText := fmt.Sprintf("  Verifying %s... 100.0%%", displayName)
-	fmt.Printf("\r%s\r", strings.Repeat(" ", len(progressText)))
+	fmt.Fprintf(infoOut(), "\r%s\r", strings.Repeat(" ", len(progressText)))
 
 	return hasher.Sum64(), nil
 }
 
+// checkJSON is the check --json document.
+type checkJSON struct {
+	SchemaVersion   int                   `json:"schema_version"`
+	Command         string                `json:"command"`
+	DedupFile       string                `json:"dedup_file"`
+	SourceDir       string                `json:"source_dir"`
+	Status          string                `json:"status"`    // "passed" or "failed"
+	Integrity       string                `json:"integrity"` // "ok", "failed" or "not_checked"
+	SourceChecksums bool                  `json:"source_checksums"`
+	Files           []checkSourceFileJSON `json:"source_files"`
+	Errors          int                   `json:"errors"`
+	Error           string                `json:"error,omitempty"`
+}
+
+// checkSourceFileJSON is the result for one source file. Status is "ok",
+// "missing", "size_mismatch", "checksum_mismatch" or "error"; Checksum is
+// "ok", "mismatch", "error" or "not_checked".
+type checkSourceFileJSON struct {
+	Path       string `json:"path"`
+	Size       int64  `json:"size"`
+	ActualSize *int64 `json:"actual_size,omitempty"`
+	Status     string `json:"status"`
+	Checksum   string `json:"checksum"`
+	Error      string `json:"error,omitempty"`
+}
+
 // checkDedup checks the integrity of a dedup file and its source files.
+// With --json, the report goes to stdout and the progress text to stderr.
 func checkDedup(dedupPath, sourceDir string, sourceChecksums bool) error {
-	fmt.Printf("Checking dedup file: %s\n", dedupPath)
-	fmt.Printf("Source directory:    %s\n", sourceDir)
-	fmt.Println()
+	report := checkJSON{
+		SchemaVersion:   jsonSchemaVersion,
+		Command:         "check",
+		DedupFile:       dedupPath,
+		SourceDir:       sourceDir,
+		Integrity:       "not_checked",
+		SourceChecksums: sourceChecksums,
+		Files:           []checkSourceFileJSON{},
+	}
+	err := runCheck(&report, sourceChecksums)
+	report.Status = "passed"
+	if err != nil {
+		report.Status = "failed"
+		report.Error = err.Error()
+	}
+	if jsonOutput {
+		if jerr := emitJSON(report); jerr != nil {
+			return jerr
+		}
+	}
+	return err
+}
+
+func runCheck(report *checkJSON, sourceChecksums bool) error {
+	out := infoOut()
+	dedupPath, sourceDir := report.DedupFile, report.SourceDir
+	fmt.Fprintf(out, "Checking dedup file: %s\n", dedupPath)
+	fmt.Fprintf(out, "Source directory:    %s\n", sourceDir)
+	fmt.Fprintln(out)
 
 	// Phase 1: Open and verify dedup file integrity
 	reader, err := dedup.NewReader(dedupPath, sourceDir)
@@ -144,66 +260,79 @@ func checkDedup(dedupPath, sourceDir string, sourceChecksums bool) error {
 	}
 	defer reader.Close()
 
-	fmt.Print("Checking dedup file integrity...")
+	fmt.Fprint(out, "Checking dedup file integrity...")
 	if err := reader.VerifyIntegrity(); err != nil {
-		fmt.Println(" FAILED")
+		fmt.Fprintln(out, " FAILED")
+		report.Integrity = "failed"
 		return fmt.Errorf("integrity check: %w", err)
 	}
-	fmt.Println(" OK")
+	fmt.Fprintln(out, " OK")
+	report.Integrity = "ok"
 
 	// Phase 2: Check source files exist with correct sizes
 	sourceFiles := reader.SourceFiles()
-	fmt.Printf("\nChecking source files (%d %s)...\n", len(sourceFiles), plural(len(sourceFiles), "file", "files"))
+	fmt.Fprintf(out, "\nChecking source files (%d %s)...\n", len(sourceFiles), plural(len(sourceFiles), "file", "files"))
 
-	errCount := 0
 	for _, sf := range sourceFiles {
+		f := checkSourceFileJSON{Path: sf.RelativePath, Size: sf.Size, Status: "ok", Checksum: "not_checked"}
 		sfPath := filepath.Join(sourceDir, sf.RelativePath)
 		stat, err := os.Stat(sfPath)
-		if err != nil {
-			fmt.Printf("  FAILED  %s: %v\n", sf.RelativePath, err)
-			errCount++
-			continue
-		}
-		if stat.Size() != sf.Size {
-			fmt.Printf("  FAILED  %s: size mismatch (expected %s, got %s)\n",
+		switch {
+		case err != nil:
+			fmt.Fprintf(out, "  FAILED  %s: %v\n", sf.RelativePath, err)
+			f.Status, f.Error = "error", err.Error()
+			if os.IsNotExist(err) {
+				f.Status = "missing"
+			}
+		case stat.Size() != sf.Size:
+			fmt.Fprintf(out, "  FAILED  %s: size mismatch (expected %s, got %s)\n",
 				sf.RelativePath, formatInt(sf.Size), formatInt(stat.Size()))
-			errCount++
-			continue
+			actual := stat.Size()
+			f.Status, f.ActualSize = "size_mismatch", &actual
+		default:
+			fmt.Fprintf(out, "  OK      %s (%s bytes)\n", sf.RelativePath, formatInt(sf.Size))
 		}
-		fmt.Printf("  OK      %s (%s bytes)\n", sf.RelativePath, formatInt(sf.Size))
+		if f.Status != "ok" {
+			report.Errors++
+		}
+		report.Files = append(report.Files, f)
 	}
 
 	// Phase 3: Optionally verify source file checksums
 	if sourceChecksums {
-		if errCount > 0 {
-			fmt.Println("\nSkipping source checksum verification due to earlier errors")
+		if report.Errors > 0 {
+			fmt.Fprintln(out, "\nSkipping source checksum verification due to earlier errors")
 		} else {
-			fmt.Printf("\nVerifying source file checksums...\n")
-			for _, sf := range sourceFiles {
+			fmt.Fprintf(out, "\nVerifying source file checksums...\n")
+			for i, sf := range sourceFiles {
+				f := &report.Files[i]
 				sfPath := filepath.Join(sourceDir, sf.RelativePath)
 
 				checksum, err := calculateFileChecksumWithProgress(sfPath, sf.Size, sf.RelativePath)
 				if err != nil {
-					fmt.Printf("  FAILED  %s: %v\n", sf.RelativePath, err)
-					errCount++
+					fmt.Fprintf(out, "  FAILED  %s: %v\n", sf.RelativePath, err)
+					f.Status, f.Checksum, f.Error = "error", "error", err.Error()
+					report.Errors++
 					continue
 				}
 				if checksum != sf.Checksum {
-					fmt.Printf("  FAILED  %s: checksum mismatch (expected %016x, got %016x)\n",
+					fmt.Fprintf(out, "  FAILED  %s: checksum mismatch (expected %016x, got %016x)\n",
 						sf.RelativePath, sf.Checksum, checksum)
-					errCount++
+					f.Status, f.Checksum = "checksum_mismatch", "mismatch"
+					report.Errors++
 					continue
 				}
-				fmt.Printf("  OK      %s\n", sf.RelativePath)
+				f.Checksum = "ok"
+				fmt.Fprintf(out, "  OK      %s\n", sf.RelativePath)
 			}
 		}
 	}
 
 	// Final summary
-	fmt.Println()
-	if errCount > 0 {
-		return fmt.Errorf("check FAILED: %d %s found", errCount, plural(errCount, "error", "errors"))
+	fmt.Fprintln(out)
+	if report.Errors > 0 {
+		return fmt.Errorf("check FAILED: %d %s found", report.Errors, plural(report.Errors, "error", "errors"))
 	}
-	fmt.Println("Check PASSED")
+	fmt.Fprintln(out, "Check PASSED")
 	return nil
 }

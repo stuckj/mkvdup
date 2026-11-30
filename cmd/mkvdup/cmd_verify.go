@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -150,8 +151,58 @@ func openDedupReader(dedupPath, sourceDir string) (*dedup.Reader, error) {
 	return reader, nil
 }
 
-// verifyDedup verifies a dedup file against the original MKV.
+// mismatchError reports where a reconstruction first differs from the MKV.
+type mismatchError struct {
+	Offset int64
+	What   string // "data" or "size"
+}
+
+func (e *mismatchError) Error() string {
+	return fmt.Sprintf("%s mismatch at offset %d", e.What, e.Offset)
+}
+
+// verifyJSON is the verify --json document.
+type verifyJSON struct {
+	SchemaVersion  int    `json:"schema_version"`
+	Command        string `json:"command"`
+	DedupFile      string `json:"dedup_file"`
+	SourceDir      string `json:"source_dir"`
+	MKV            string `json:"mkv"`
+	Status         string `json:"status"` // "passed" or "failed"
+	Error          string `json:"error,omitempty"`
+	MismatchOffset *int64 `json:"mismatch_offset,omitempty"`
+}
+
+// verifyDedup verifies a dedup file against the original MKV. With --json,
+// the result goes to stdout and the progress text to stderr.
 func verifyDedup(dedupPath, sourceDir, originalPath string) error {
+	err := runVerify(dedupPath, sourceDir, originalPath)
+	if !jsonOutput {
+		return err
+	}
+	report := verifyJSON{
+		SchemaVersion: jsonSchemaVersion,
+		Command:       "verify",
+		DedupFile:     dedupPath,
+		SourceDir:     sourceDir,
+		MKV:           originalPath,
+		Status:        "passed",
+	}
+	if err != nil {
+		report.Status = "failed"
+		report.Error = err.Error()
+		var mm *mismatchError
+		if errors.As(err, &mm) {
+			report.MismatchOffset = &mm.Offset
+		}
+	}
+	if jerr := emitJSON(report); jerr != nil {
+		return jerr
+	}
+	return err
+}
+
+func runVerify(dedupPath, sourceDir, originalPath string) error {
 	printInfo("Verifying dedup file: %s\n", dedupPath)
 	printInfo("Source directory:     %s\n", sourceDir)
 	printInfo("Original MKV:         %s\n", originalPath)
@@ -190,13 +241,13 @@ func verifyDedup(dedupPath, sourceDir, originalPath string) error {
 		n2, err2 := reader.ReadAt(reconstructedBuf[:readSize], offset)
 
 		if n1 != n2 {
-			return fmt.Errorf("size mismatch at offset %d", offset)
+			return &mismatchError{Offset: offset, What: "size"}
 		}
 
 		if !bytes.Equal(originalBuf[:n1], reconstructedBuf[:n2]) {
 			for i := 0; i < n1; i++ {
 				if originalBuf[i] != reconstructedBuf[i] {
-					return fmt.Errorf("data mismatch at offset %d", offset+int64(i))
+					return &mismatchError{Offset: offset + int64(i), What: "data"}
 				}
 			}
 		}

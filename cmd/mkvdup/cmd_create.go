@@ -57,6 +57,10 @@ type createResult struct {
 	IndexEntries   int
 	Savings        float64
 	Duration       time.Duration
+	ParseDuration  time.Duration // phase timings; zero for phases not reached
+	MatchDuration  time.Duration
+	WriteDuration  time.Duration // includes range map encoding and the config file
+	VerifyDuration time.Duration
 	Err            error
 	VerifyErr      error  // non-nil if post-create verification failed
 	Skipped        bool   // true when file was skipped (e.g., codec mismatch, output exists)
@@ -128,13 +132,15 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 		OutputPath:  outputPath,
 		VirtualName: virtualName,
 	}
+	defer func() { result.Duration = time.Since(start) }()
 
 	phaseLabel := func(offset int, label string) string {
 		return fmt.Sprintf("Phase %d/%d: %s", phaseStart+offset, phaseTotal, label)
 	}
 
 	// Parse MKV
-	parser, _, err := parseMKVWithProgress(mkvPath, phaseLabel(0, "Parsing MKV file..."))
+	parser, parseDuration, err := parseMKVWithProgress(mkvPath, phaseLabel(0, "Parsing MKV file..."))
+	result.ParseDuration = parseDuration
 	if err != nil {
 		result.Err = err
 		return result
@@ -172,6 +178,7 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 	printInfo(" done\n")
 
 	// Match packets
+	matchStart := time.Now()
 	m, err := matcher.NewMatcher(index)
 	if err != nil {
 		result.Err = fmt.Errorf("create matcher: %w", err)
@@ -191,6 +198,8 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 	}
 	defer matchResult.Close()
 	matchBar.Finish()
+	result.MatchDuration = time.Since(matchStart)
+	writeStart := time.Now()
 
 	// Write dedup file
 	writer, err := dedup.NewWriter(outputPath)
@@ -344,9 +353,13 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 		printInfo("  Config: %s\n", configPath)
 	}
 
+	result.WriteDuration = time.Since(writeStart)
+
 	// Verify reconstruction
+	verifyStart := time.Now()
 	verifyPrefix := phaseLabel(3, "Verifying reconstruction...")
 	outputPath = handleVerifyResult(outputPath, sourceDir, mkvPath, index, verifyPrefix, result)
+	result.VerifyDuration = time.Since(verifyStart)
 
 	// Populate result
 	result.MkvSize = parser.Size()
@@ -361,8 +374,6 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 		result.DedupSize = dedupInfo.Size()
 		result.Savings = float64(result.MkvSize-result.DedupSize) / float64(result.MkvSize) * 100
 	}
-	result.Duration = time.Since(start)
-
 	return result
 }
 
