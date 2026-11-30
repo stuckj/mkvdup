@@ -12,7 +12,7 @@ in
 pkgs.buildGoModule rec {
   pname = command;
   # Version is updated by the release workflow before tagging
-  version = "1.9.4";
+  version = "1.9.5";
   src = ./.;
   vendorHash = "sha256-rOMvnTSf1DaqudsXWeUz0VYZ0ZXENTZp6ihKiiT2VYI=";
   subPackages = [ "cmd/mkvdup" ];
