@@ -210,8 +210,11 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 	// V4 is used for Blu-ray (TS packet structure makes V3 impractical) and for DVDs
 	// with LPCM audio (byte-swap pairs can straddle PES boundaries, requiring contiguous
 	// ES reads that only range maps provide). Non-LPCM DVDs use V3 for fastest reads.
+	// Match entries reference individual source files, so convert them with
+	// the per-file readers.
+	fileReaders := index.PerFileESReaders()
 	var esConverters []source.ESRangeConverter
-	if index.UsesESOffsets && len(index.ESReaders) > 0 {
+	if index.UsesESOffsets && len(fileReaders) > 0 {
 		// Check if any matched entry uses LPCM (requires range maps for correct byte-swap).
 		hasLPCM := false
 		for _, e := range matchResult.Entries {
@@ -253,10 +256,10 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 			var rangeMaps []dedup.RangeMapData
 			for _, fi := range sortedFiles {
 				i := int(fi)
-				if i >= len(index.ESReaders) {
+				if i >= len(fileReaders) {
 					continue
 				}
-				reader := index.ESReaders[i]
+				reader := fileReaders[i]
 				provider, ok := reader.(source.PESRangeProvider)
 				if !ok {
 					continue
@@ -286,15 +289,15 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 			}
 			if vw := verboseWriter(); vw != nil {
 				fmt.Fprintf(vw, "  Range maps: %d/%d source files used, %d streams referenced\n",
-					len(usedFiles), len(index.ESReaders), len(usedStreams))
+					len(usedFiles), len(fileReaders), len(usedStreams))
 			}
 			if len(rangeMaps) > 0 {
 				writer.SetRangeMaps(rangeMaps)
 			}
 		} else {
 			// V3: convert ES offsets to raw offsets for DVDs
-			esConverters = make([]source.ESRangeConverter, len(index.ESReaders))
-			for i, r := range index.ESReaders {
+			esConverters = make([]source.ESRangeConverter, len(fileReaders))
+			for i, r := range fileReaders {
 				if converter, ok := r.(source.ESRangeConverter); ok {
 					esConverters[i] = converter
 				}

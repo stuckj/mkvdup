@@ -3,6 +3,8 @@ package matcher
 import (
 	"fmt"
 	"sort"
+
+	"github.com/stuckj/mkvdup/internal/source"
 )
 
 // mergeRegions merges overlapping matched regions.
@@ -133,4 +135,59 @@ func (m *Matcher) buildEntries() ([]Entry, *DeltaWriter, error) {
 	}
 
 	return entries, deltaWriter, nil
+}
+
+// splitRegionsByFile rewrites regions matched against a stream that spans
+// several source files (a VIDEO_TS folder's VOB set) into regions that each
+// reference one file at that file's own ES offset. Every file in such an index
+// has its own entry in Files, in set order, so a segment's part is its file.
+//
+// The reader byte-swaps 16-bit LPCM in pairs aligned to each entry's start, so
+// an LPCM region is never split mid-pair: when a file boundary falls at an odd
+// distance from the region start, the pair straddling it is left to the delta.
+func (m *Matcher) splitRegionsByFile() {
+	idx := m.sourceIndex
+	if idx.FileESReaders == nil {
+		return
+	}
+	out := make([]matchedRegion, 0, len(m.matchedRegions))
+	for _, r := range m.matchedRegions {
+		var segmenter source.ESSegmenter
+		if int(r.fileIndex) < len(idx.ESReaders) {
+			segmenter, _ = idx.ESReaders[r.fileIndex].(source.ESSegmenter)
+		}
+		if segmenter == nil {
+			out = append(out, r)
+			continue
+		}
+		mkvPos := r.mkvStart
+		prev := -1 // index in out of this region's previous piece
+		for _, seg := range segmenter.Segments(r.isVideo, r.audioSubStreamID, r.srcOffset, r.mkvEnd-r.mkvStart) {
+			piece := r
+			piece.fileIndex = uint16(seg.Part)
+			piece.srcOffset = seg.ESOffset
+			piece.mkvStart = mkvPos
+			piece.mkvEnd = mkvPos + seg.Size
+			mkvPos = piece.mkvEnd
+			if r.isLPCM && (piece.mkvStart-r.mkvStart)%2 == 1 {
+				if prev >= 0 && out[prev].mkvEnd == piece.mkvStart {
+					out[prev].mkvEnd--
+				}
+				piece.mkvStart++
+				piece.srcOffset++
+			}
+			if piece.mkvStart < piece.mkvEnd {
+				prev = len(out)
+				out = append(out, piece)
+			}
+		}
+	}
+	// An LPCM trim can empty a one-byte piece; buildEntries needs none empty.
+	kept := out[:0]
+	for _, r := range out {
+		if r.mkvStart < r.mkvEnd {
+			kept = append(kept, r)
+		}
+	}
+	m.matchedRegions = kept
 }

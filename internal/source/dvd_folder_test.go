@@ -1,0 +1,181 @@
+package source
+
+import (
+	"errors"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/stuckj/mkvdup/internal/source/dvdtest"
+)
+
+func writeFiles(t *testing.T, dir string, files map[string][]byte) {
+	t.Helper()
+	for name, data := range files {
+		path := filepath.Join(dir, name)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, data, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func TestDetectType_VideoTSFolder(t *testing.T) {
+	tests := []struct {
+		name  string
+		files map[string][]byte
+		want  []string // EnumerateMediaFiles result
+	}{
+		{
+			name: "VIDEO_TS subdirectory",
+			files: map[string][]byte{
+				"VIDEO_TS/VIDEO_TS.IFO": []byte("x"),
+				"VIDEO_TS/VIDEO_TS.VOB": []byte("menu"),
+				"VIDEO_TS/VTS_01_0.IFO": []byte("x"),
+				"VIDEO_TS/VTS_01_0.VOB": {},
+				"VIDEO_TS/VTS_01_2.VOB": []byte("b"),
+				"VIDEO_TS/VTS_01_1.VOB": []byte("a"),
+				"VIDEO_TS/VTS_02_1.VOB": []byte("c"),
+				"VIDEO_TS/VTS_01_0.BUP": []byte("x"),
+			},
+			want: []string{"VIDEO_TS/VIDEO_TS.VOB", "VIDEO_TS/VTS_01_1.VOB", "VIDEO_TS/VTS_01_2.VOB", "VIDEO_TS/VTS_02_1.VOB"},
+		},
+		{
+			name: "source dir is VIDEO_TS itself",
+			files: map[string][]byte{
+				"VIDEO_TS.IFO": []byte("x"),
+				"VTS_01_1.VOB": []byte("a"),
+			},
+			want: []string{"VTS_01_1.VOB"},
+		},
+		{
+			name: "lowercase names",
+			files: map[string][]byte{
+				"video_ts/video_ts.ifo": []byte("x"),
+				"video_ts/vts_01_1.vob": []byte("a"),
+			},
+			want: []string{"video_ts/vts_01_1.vob"},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			dir := t.TempDir()
+			writeFiles(t, dir, tt.files)
+			typ, err := DetectType(dir)
+			if err != nil || typ != TypeDVD {
+				t.Fatalf("DetectType = %v, %v; want DVD", typ, err)
+			}
+			files, err := EnumerateMediaFiles(dir, TypeDVD)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !slices.Equal(files, tt.want) {
+				t.Errorf("EnumerateMediaFiles = %v, want %v", files, tt.want)
+			}
+		})
+	}
+}
+
+func TestDetectType_VideoTSWithoutIFOIsUnknown(t *testing.T) {
+	dir := t.TempDir()
+	writeFiles(t, dir, map[string][]byte{"VIDEO_TS/VTS_01_1.VOB": []byte("a")})
+	if _, err := DetectType(dir); err != ErrUnknownSourceType {
+		t.Errorf("DetectType error = %v, want ErrUnknownSourceType", err)
+	}
+}
+
+func TestDetectType_MixedLayoutsRejected(t *testing.T) {
+	dvdISO := make([]byte, 64)
+	tests := []struct {
+		name  string
+		files map[string][]byte
+		want  []string // layout names the error must mention
+	}{
+		{
+			name:  "ISO and BDMV folder",
+			files: map[string][]byte{"disc.iso": dvdISO, "BDMV/STREAM/00001.m2ts": []byte("x")},
+			want:  []string{"DVD ISO", "BDMV folder"},
+		},
+		{
+			name:  "ISO and VIDEO_TS folder",
+			files: map[string][]byte{"disc.iso": dvdISO, "VIDEO_TS/VIDEO_TS.IFO": []byte("x")},
+			want:  []string{"DVD ISO", "VIDEO_TS folder"},
+		},
+		{
+			name:  "BDMV and VIDEO_TS folders",
+			files: map[string][]byte{"BDMV/STREAM/00001.m2ts": []byte("x"), "VIDEO_TS/VIDEO_TS.IFO": []byte("x")},
+			want:  []string{"BDMV folder", "VIDEO_TS folder"},
+		},
+		{
+			name:  "DVD ISO and Blu-ray ISO",
+			files: map[string][]byte{"dvd/dvd.iso": dvdISO, "bluray.iso": buildTestBlurayISO(make([]byte, 192))},
+			want:  []string{"DVD ISO", "Blu-ray ISO"},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			dir := t.TempDir()
+			writeFiles(t, dir, tt.files)
+			_, err := DetectType(dir)
+			if !errors.Is(err, ErrMixedSourceLayouts) {
+				t.Fatalf("DetectType error = %v, want ErrMixedSourceLayouts", err)
+			}
+			for _, name := range tt.want {
+				if !strings.Contains(err.Error(), name) {
+					t.Errorf("error %q does not mention %s", err, name)
+				}
+			}
+			if _, err := NewIndexer(dir, DefaultWindowSize); !errors.Is(err, ErrMixedSourceLayouts) {
+				t.Errorf("NewIndexer error = %v, want ErrMixedSourceLayouts", err)
+			}
+		})
+	}
+}
+
+// Several ISOs of the same kind remain one source, as before.
+func TestDetectType_SeveralDVDISOs(t *testing.T) {
+	dir := t.TempDir()
+	writeFiles(t, dir, map[string][]byte{"a.iso": make([]byte, 64), "b.iso": make([]byte, 64)})
+	if typ, err := DetectType(dir); err != nil || typ != TypeDVD {
+		t.Errorf("DetectType = %v, %v; want DVD", typ, err)
+	}
+}
+
+func TestDetectSourceCodecsFromDir_VideoTSFolderIFO(t *testing.T) {
+	dir := t.TempDir()
+	writeFiles(t, dir, map[string][]byte{
+		"VIDEO_TS/VIDEO_TS.IFO": []byte("x"),
+		"VIDEO_TS/VTS_01_0.IFO": buildTestIFO(1, [][2]byte{{0, 5}}),
+		"VIDEO_TS/VTS_02_0.IFO": buildTestIFO(1, [][2]byte{{4, 1}}),
+		"VIDEO_TS/VTS_01_1.VOB": []byte("not scanned"),
+	})
+	codecs, err := DetectSourceCodecsFromDir(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(codecs.VideoCodecs, []CodecType{CodecMPEG2Video}) ||
+		!slices.Contains(codecs.AudioCodecs, CodecAC3Audio) || !slices.Contains(codecs.AudioCodecs, CodecLPCMAudio) {
+		t.Errorf("codecs = %+v", codecs)
+	}
+}
+
+func TestDetectSourceCodecsFromDir_VideoTSFolderVOBFallback(t *testing.T) {
+	disc := dvdtest.Build(dvdtest.Options{Seed: 3, VideoFrames: 20, AC3Frames: 40, LPCMBytes: 50_000})
+	dir := t.TempDir()
+	if _, err := disc.WriteVideoTS(dir); err != nil {
+		t.Fatal(err)
+	}
+	// An unparseable IFO forces the VOB scan.
+	writeFiles(t, dir, map[string][]byte{"VIDEO_TS/VTS_01_0.IFO": []byte("short")})
+	codecs, err := DetectSourceCodecsFromDir(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Contains(codecs.AudioCodecs, CodecAC3Audio) {
+		t.Errorf("codecs = %+v", codecs)
+	}
+}

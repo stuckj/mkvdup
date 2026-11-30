@@ -233,7 +233,10 @@ func DetectSourceCodecsFromDir(sourceDir string) (*SourceCodecs, error) {
 		}
 		return detectBlurayCodecsMulti(significantTargets(targets))
 	case TypeDVD:
-		// For DVDs, use the largest file (main feature)
+		if vtsRel, ok := findVideoTSDir(sourceDir); ok {
+			return detectDVDCodecsFromFolder(filepath.Join(sourceDir, vtsRel))
+		}
+		// For DVD ISOs, use the largest file (main feature)
 		var largestFile string
 		for _, fi := range infos {
 			if fi.size == largestSize {

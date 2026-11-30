@@ -1,8 +1,9 @@
-// Package source provides functionality for indexing source media files (DVD ISOs, Blu-ray directories).
+// Package source provides functionality for indexing source media files (DVD and Blu-ray ISOs and folders).
 package source
 
 import (
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
@@ -17,8 +18,8 @@ type Type int
 
 // Source type constants.
 const (
-	TypeDVD    Type = iota // Contains .iso file
-	TypeBluray             // Contains BDMV/STREAM/*.m2ts
+	TypeDVD    Type = iota // DVD ISO or VIDEO_TS folder
+	TypeBluray             // Blu-ray ISO or BDMV folder
 )
 
 func (t Type) String() string {
@@ -33,45 +34,178 @@ func (t Type) String() string {
 }
 
 // ErrUnknownSourceType is returned when the source directory type cannot be determined.
-var ErrUnknownSourceType = errors.New("unknown source type: directory contains neither ISO nor BDMV structure")
+var ErrUnknownSourceType = errors.New("unknown source type: directory contains no ISO, BDMV or VIDEO_TS structure")
 
-// DetectType determines whether a directory contains a DVD ISO or Blu-ray structure.
-// ISOs are inspected to determine if they contain DVD (VIDEO_TS) or Blu-ray (BDMV) content.
+// ErrMixedSourceLayouts is returned when a source directory holds more than one
+// kind of disc layout, so which one to index would be a guess.
+var ErrMixedSourceLayouts = errors.New("source directory contains more than one kind of source; give each disc its own directory")
+
+// sourceLayout is one way a disc can be laid out in a source directory.
+type sourceLayout int
+
+const (
+	layoutDVDISO sourceLayout = iota
+	layoutBlurayISO
+	layoutBDMVFolder
+	layoutVideoTSFolder
+)
+
+func (l sourceLayout) String() string {
+	switch l {
+	case layoutDVDISO:
+		return "DVD ISO"
+	case layoutBlurayISO:
+		return "Blu-ray ISO"
+	case layoutBDMVFolder:
+		return "BDMV folder"
+	default:
+		return "VIDEO_TS folder"
+	}
+}
+
+func (l sourceLayout) sourceType() Type {
+	if l == layoutBlurayISO || l == layoutBDMVFolder {
+		return TypeBluray
+	}
+	return TypeDVD
+}
+
+// DetectType determines whether a directory holds a DVD or a Blu-ray. A DVD is
+// an ISO or a VIDEO_TS folder; a Blu-ray is an ISO or a BDMV folder. ISOs are
+// inspected for VIDEO_TS or BDMV content. A directory holding more than one of
+// these layouts is rejected with ErrMixedSourceLayouts.
 func DetectType(dir string) (Type, error) {
-	// Check for ISO files
-	isos, err := filepath.Glob(filepath.Join(dir, "*.iso"))
+	layout, err := detectLayout(dir)
 	if err != nil {
 		return 0, err
 	}
+	return layout.sourceType(), nil
+}
 
-	// Also check for ISO in subdirectory (common structure)
-	subIsos, err := filepath.Glob(filepath.Join(dir, "*", "*.iso"))
+func detectLayout(dir string) (sourceLayout, error) {
+	found := make(map[sourceLayout]bool)
+
+	isos, err := findISOs(dir)
 	if err != nil {
 		return 0, err
 	}
-	isos = append(isos, subIsos...)
-
-	// If we found ISOs, inspect them to determine type
-	if len(isos) > 0 {
-		// Check the first ISO to determine type
-		isoType, err := detectISOType(isos[0])
-		if err != nil {
-			// If we can't read the ISO, default to DVD (legacy behavior)
-			return TypeDVD, nil
+	for _, iso := range isos {
+		isoType, err := detectISOType(iso)
+		if err != nil || isoType == TypeDVD {
+			// An unreadable ISO is treated as a DVD.
+			found[layoutDVDISO] = true
+		} else {
+			found[layoutBlurayISO] = true
 		}
-		return isoType, nil
 	}
 
-	// Check for Blu-ray directory structure
 	m2ts, err := filepath.Glob(filepath.Join(dir, "BDMV", "STREAM", "*.m2ts"))
 	if err != nil {
 		return 0, err
 	}
 	if len(m2ts) > 0 {
-		return TypeBluray, nil
+		found[layoutBDMVFolder] = true
 	}
 
-	return 0, ErrUnknownSourceType
+	if _, ok := findVideoTSDir(dir); ok {
+		found[layoutVideoTSFolder] = true
+	}
+
+	switch len(found) {
+	case 0:
+		return 0, ErrUnknownSourceType
+	case 1:
+		for l := range found {
+			return l, nil
+		}
+	}
+	var names []string
+	for _, l := range []sourceLayout{layoutDVDISO, layoutBlurayISO, layoutBDMVFolder, layoutVideoTSFolder} {
+		if found[l] {
+			names = append(names, l.String())
+		}
+	}
+	return 0, fmt.Errorf("%w (found %s in %s)", ErrMixedSourceLayouts, strings.Join(names, ", "), dir)
+}
+
+// findISOs returns the ISO files directly in dir and one directory level below.
+func findISOs(dir string) ([]string, error) {
+	isos, err := filepath.Glob(filepath.Join(dir, "*.iso"))
+	if err != nil {
+		return nil, err
+	}
+	subIsos, err := filepath.Glob(filepath.Join(dir, "*", "*.iso"))
+	if err != nil {
+		return nil, err
+	}
+	return append(isos, subIsos...), nil
+}
+
+// findVideoTSDir locates a DVD's VIDEO_TS folder: either a VIDEO_TS
+// subdirectory of dir, or dir itself when it holds the IFO files. The returned
+// path is relative to dir ("" for dir itself). Names match case-insensitively.
+func findVideoTSDir(dir string) (string, bool) {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return "", false
+	}
+	for _, e := range entries {
+		if e.IsDir() && strings.EqualFold(e.Name(), "VIDEO_TS") && dirHasExt(filepath.Join(dir, e.Name()), ".ifo") {
+			return e.Name(), true
+		}
+	}
+	for _, e := range entries {
+		if !e.IsDir() && strings.EqualFold(e.Name(), "VIDEO_TS.IFO") {
+			return "", true
+		}
+	}
+	return "", false
+}
+
+func dirHasExt(dir, ext string) bool {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return false
+	}
+	for _, e := range entries {
+		if !e.IsDir() && strings.EqualFold(filepath.Ext(e.Name()), ext) {
+			return true
+		}
+	}
+	return false
+}
+
+// listVOBs returns the non-empty VOB files of a VIDEO_TS folder, relative to
+// sourceDir, in disc order (VIDEO_TS.VOB, then each title set's VTS_nn_0 menu
+// and VTS_nn_1..N title VOBs).
+func listVOBs(sourceDir, vtsRel string) ([]string, error) {
+	entries, err := os.ReadDir(filepath.Join(sourceDir, vtsRel))
+	if err != nil {
+		return nil, err
+	}
+	var vobs []string
+	for _, e := range entries {
+		if e.IsDir() || !strings.EqualFold(filepath.Ext(e.Name()), ".vob") {
+			continue
+		}
+		info, err := e.Info()
+		if err != nil {
+			return nil, err
+		}
+		if info.Size() > 0 {
+			vobs = append(vobs, e.Name())
+		}
+	}
+	sort.Slice(vobs, func(i, j int) bool { return strings.ToUpper(vobs[i]) < strings.ToUpper(vobs[j]) })
+	for i, name := range vobs {
+		vobs[i] = filepath.Join(vtsRel, name)
+	}
+	return vobs, nil
+}
+
+// isVOBFile returns true if the path has a .vob extension.
+func isVOBFile(path string) bool {
+	return strings.EqualFold(filepath.Ext(path), ".vob")
 }
 
 // detectISOType examines an ISO file to determine if it's a DVD or Blu-ray.
@@ -280,6 +414,12 @@ type Index struct {
 	// For MPEG-PS files, this allows reading continuous ES data.
 	ESReaders []ESReader
 
+	// FileESReaders holds one ES reader per entry in Files when ESReaders
+	// are instead matching streams spanning several files: a VIDEO_TS folder
+	// is matched as a single stream (ESReaders[0]) over all its VOBs, which
+	// also implements ESSegmenter. Nil when ESReaders line up with Files.
+	FileESReaders []ESReader
+
 	// RawReaders provides raw file reading for each file.
 	// Used when raw file indexing is enabled.
 	RawReaders []RawReader
@@ -294,6 +434,15 @@ type Index struct {
 
 	// sortOnce ensures SortLocationsByOffset runs only once.
 	sortOnce sync.Once
+}
+
+// PerFileESReaders returns one ES reader per entry in Files, for converting
+// entries that reference individual files.
+func (idx *Index) PerFileESReaders() []ESReader {
+	if idx.FileESReaders != nil {
+		return idx.FileESReaders
+	}
+	return idx.ESReaders
 }
 
 // NewIndex creates a new empty Index for the given source directory.
@@ -331,15 +480,11 @@ func EnumerateMediaFiles(dir string, sourceType Type) ([]string, error) {
 
 	switch sourceType {
 	case TypeDVD:
-		// Look for ISO files
-		isos, err := filepath.Glob(filepath.Join(dir, "*.iso"))
-		if err != nil {
-			return nil, err
+		// A VIDEO_TS folder's paths are already relative to dir.
+		if vtsRel, ok := findVideoTSDir(dir); ok {
+			return listVOBs(dir, vtsRel)
 		}
-		files = append(files, isos...)
-
-		// Also check subdirectory
-		isos, err = filepath.Glob(filepath.Join(dir, "*", "*.iso"))
+		isos, err := findISOs(dir)
 		if err != nil {
 			return nil, err
 		}
