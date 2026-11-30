@@ -57,7 +57,7 @@ jobs:
           token: ${{ secrets.BENCHMARK_PAT || github.token }}
 
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
 
       - name: Refresh vendorHash
         run: ./scripts/update-nix-vendor-hash.sh
