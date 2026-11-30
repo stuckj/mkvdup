@@ -115,11 +115,14 @@ jobs:
             echo "WARNING: BENCHMARK_PAT secret not configured. Skipping baseline update."
             exit 0
           fi
+          # Commit onto the latest main, not the pushed commit this run checked out:
+          # a run queued behind another starts behind that run's baseline commit,
+          # and both rewrite the whole file, so rebasing onto it always conflicts.
+          git fetch origin main
+          git checkout -B main origin/main
           cp benchmark-output.txt benchmarks/baseline.txt
           git config user.name "stuckj"
           git config user.email "stuckj@users.noreply.github.com"
           git add benchmarks/baseline.txt
           git diff --staged --quiet || git commit -m "Update benchmark baseline [skip ci]"
-          # Pull any changes that occurred during the workflow run
-          git pull --rebase origin main
-          git push
+          git push origin main
