@@ -150,16 +150,26 @@ func findVideoTSDir(dir string) (string, bool) {
 		return "", false
 	}
 	for _, e := range entries {
-		if e.IsDir() && strings.EqualFold(e.Name(), "VIDEO_TS") && dirHasExt(filepath.Join(dir, e.Name()), ".ifo") {
+		if isDirEntry(dir, e) && strings.EqualFold(e.Name(), "VIDEO_TS") && dirHasExt(filepath.Join(dir, e.Name()), ".ifo") {
 			return e.Name(), true
 		}
 	}
 	for _, e := range entries {
-		if !e.IsDir() && strings.EqualFold(e.Name(), "VIDEO_TS.IFO") {
+		if !isDirEntry(dir, e) && strings.EqualFold(e.Name(), "VIDEO_TS.IFO") {
 			return "", true
 		}
 	}
 	return "", false
+}
+
+// isDirEntry reports whether a directory entry is a directory, following a
+// symlink as ISO and BDMV detection do.
+func isDirEntry(dir string, e os.DirEntry) bool {
+	if e.Type()&os.ModeSymlink == 0 {
+		return e.IsDir()
+	}
+	fi, err := os.Stat(filepath.Join(dir, e.Name()))
+	return err == nil && fi.IsDir()
 }
 
 func dirHasExt(dir, ext string) bool {
@@ -168,7 +178,7 @@ func dirHasExt(dir, ext string) bool {
 		return false
 	}
 	for _, e := range entries {
-		if !e.IsDir() && strings.EqualFold(filepath.Ext(e.Name()), ext) {
+		if !isDirEntry(dir, e) && strings.EqualFold(filepath.Ext(e.Name()), ext) {
 			return true
 		}
 	}
@@ -179,20 +189,21 @@ func dirHasExt(dir, ext string) bool {
 // sourceDir, in disc order (VIDEO_TS.VOB, then each title set's VTS_nn_0 menu
 // and VTS_nn_1..N title VOBs).
 func listVOBs(sourceDir, vtsRel string) ([]string, error) {
-	entries, err := os.ReadDir(filepath.Join(sourceDir, vtsRel))
+	vtsDir := filepath.Join(sourceDir, vtsRel)
+	entries, err := os.ReadDir(vtsDir)
 	if err != nil {
 		return nil, err
 	}
 	var vobs []string
 	for _, e := range entries {
-		if e.IsDir() || !strings.EqualFold(filepath.Ext(e.Name()), ".vob") {
+		if !strings.EqualFold(filepath.Ext(e.Name()), ".vob") {
 			continue
 		}
-		info, err := e.Info()
+		info, err := os.Stat(filepath.Join(vtsDir, e.Name())) // follows symlinks
 		if err != nil {
 			return nil, err
 		}
-		if info.Size() > 0 {
+		if info.Mode().IsRegular() && info.Size() > 0 {
 			vobs = append(vobs, e.Name())
 		}
 	}

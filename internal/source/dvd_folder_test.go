@@ -179,3 +179,43 @@ func TestDetectSourceCodecsFromDir_VideoTSFolderVOBFallback(t *testing.T) {
 		t.Errorf("codecs = %+v", codecs)
 	}
 }
+
+// A symlinked VIDEO_TS directory or VOB file counts like a real one, as
+// symlinked ISOs and BDMV folders already do.
+func TestDetectType_SymlinkedVideoTS(t *testing.T) {
+	real := t.TempDir()
+	writeFiles(t, real, map[string][]byte{
+		"VIDEO_TS/VIDEO_TS.IFO": []byte("x"),
+		"VIDEO_TS/VTS_01_1.VOB": []byte("title"),
+		"elsewhere/VTS_01_2.VOB": []byte("second part"),
+		"elsewhere/empty.VOB":    {},
+	})
+	if err := os.Symlink(filepath.Join(real, "elsewhere", "VTS_01_2.VOB"), filepath.Join(real, "VIDEO_TS", "VTS_01_2.VOB")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(filepath.Join(real, "elsewhere", "empty.VOB"), filepath.Join(real, "VIDEO_TS", "VTS_01_3.VOB")); err != nil {
+		t.Fatal(err)
+	}
+
+	dir := t.TempDir()
+	if err := os.Symlink(filepath.Join(real, "VIDEO_TS"), filepath.Join(dir, "VIDEO_TS")); err != nil {
+		t.Fatal(err)
+	}
+	if typ, err := DetectType(dir); err != nil || typ != TypeDVD {
+		t.Fatalf("DetectType = %v, %v; want DVD", typ, err)
+	}
+	files, err := EnumerateMediaFiles(dir, TypeDVD)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The symlink to an empty file is skipped like an empty file.
+	if want := []string{"VIDEO_TS/VTS_01_1.VOB", "VIDEO_TS/VTS_01_2.VOB"}; !slices.Equal(files, want) {
+		t.Errorf("EnumerateMediaFiles = %v, want %v", files, want)
+	}
+
+	// Beside an ISO, the symlinked folder makes the directory mixed.
+	writeFiles(t, dir, map[string][]byte{"disc.iso": make([]byte, 64)})
+	if _, err := DetectType(dir); !errors.Is(err, ErrMixedSourceLayouts) {
+		t.Errorf("DetectType error = %v, want ErrMixedSourceLayouts", err)
+	}
+}
