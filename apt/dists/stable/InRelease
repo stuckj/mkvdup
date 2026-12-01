@@ -8,7 +8,7 @@ Codename: stable
 Architectures: amd64 arm64
 Components: main
 Description: mkvdup (current version; see the apt-history release for older versions)
-Date: Tue, 01 Dec 2026 18:14:18 +0000
+Date: Tue, 01 Dec 2026 22:52:35 +0000
 SHA256:
  8042d2eb878f2901dae72fa1249cd67f33071d84d422ce90b25ebe8ee1dcd6b4 652 main/binary-amd64/Packages
  68b94ab89f8d7121345c6874aa29f86265be4bdbb68620ba82cc092f9bfb2067 463 main/binary-amd64/Packages.gz
@@ -16,8 +16,8 @@ SHA256:
  25c281d873249a18deffae044881939142c5dbddb093c8b8dea6ea6238ea2167 464 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQ6q/TINP/n4I2RqbrNt7j4ivzL4wUCaw8OewAKCRDNt7j4ivzL
-4xBjAP4qjVksyIYKRUg3iU0zbss+D9P3EyOgCEKjKWFLYHhD1gD/W5G+oGE4KqDF
-4lIwJXUEWjOMOs8Z3d+J6FXwCNp+mQI=
-=GwG6
+iHUEARYKAB0WIQQ6q/TINP/n4I2RqbrNt7j4ivzL4wUCaw9PswAKCRDNt7j4ivzL
+41YXAQCwayOTBnwIBx5TKnND7l6Tw2wpaWzNDRkeqpIL60OEGAD8C1h0fBxlBqxt
+81t99Unr5OSH7pU3T7oSXQGkWQG1gwQ=
+=29Is
 -----END PGP SIGNATURE-----
