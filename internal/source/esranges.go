@@ -252,3 +252,12 @@ func totalESSizeFromRanges(ranges []PESPayloadRange) int64 {
 	last := ranges[len(ranges)-1]
 	return last.ESOffset + int64(last.Size)
 }
+
+// subStreamTable holds each audio sub-stream's payload ranges indexed by
+// sub-stream ID. The matcher reads sources a byte at a time, and a map lookup
+// per byte costs as much as the read itself, so parsers build this once
+// parsing is complete and use it on the per-byte read path.
+type subStreamTable struct {
+	ranges [256][]PESPayloadRange
+	lpcm   [256]bool // 16-bit LPCM, byte-swapped on read (MPEG-PS only)
+}

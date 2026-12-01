@@ -335,6 +335,11 @@ func (p *MPEGTSParser) finalizeParse() error {
 	p.splitTrueHDAC3Streams()
 	p.splitDTSHDCoreStreams()
 
+	p.audioTable = &subStreamTable{}
+	for id, ranges := range p.audioBySubStream {
+		p.audioTable.ranges[id] = ranges
+	}
+
 	return nil
 }
 

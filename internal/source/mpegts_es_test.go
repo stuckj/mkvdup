@@ -208,3 +208,33 @@ func TestMPEGTSParser_ESOffsetToFileOffset(t *testing.T) {
 		t.Errorf("ESOffsetToFileOffset(false) = %d, want -1", fo)
 	}
 }
+
+// Every audio sub-stream, including those split out of TrueHD+AC3 at the
+// end of parsing, reads the same through the per-byte path as in bulk.
+func TestMPEGTSParser_HintedReadingAllSubStreams(t *testing.T) {
+	for name, data := range map[string][]byte{"basic": buildBasicM2TSData(), "truehd+ac3": buildTrueHDAC3M2TSData()} {
+		p := NewMPEGTSParser(data)
+		if err := p.Parse(); err != nil {
+			t.Fatalf("%s: Parse() error: %v", name, err)
+		}
+		if len(p.AudioSubStreams()) == 0 {
+			t.Fatalf("%s: no audio sub-streams", name)
+		}
+		for _, id := range p.AudioSubStreams() {
+			size := p.AudioSubStreamESSize(id)
+			want, err := p.ReadAudioSubStreamData(id, 0, int(size))
+			if err != nil {
+				t.Fatalf("%s: sub-stream %d: %v", name, id, err)
+			}
+			hint := -1
+			for off := int64(0); off < size; off++ {
+				var b byte
+				var ok bool
+				b, hint, ok = p.ReadAudioByteWithHint(id, off, hint)
+				if !ok || b != want[off] {
+					t.Fatalf("%s: sub-stream %d byte %d = %x (ok %v), want %x", name, id, off, b, ok, want[off])
+				}
+			}
+		}
+	}
+}
