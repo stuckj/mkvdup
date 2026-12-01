@@ -123,8 +123,22 @@ func createBatch(manifestPath string, warnThreshold float64, skipCodecMismatch b
 	results := make([]*createResult, len(manifest.Files))
 	skipReasons := make([]string, len(manifest.Files))
 	sources := make([]batchSourceJSON, len(groups))
-	var totalIndexDuration time.Duration
+	outputErrs := make([]error, len(manifest.Files))
 	processed := 0
+
+	// finishUnprocessed records the result of a file that is not deduplicated:
+	// skipped, or failed because its output cannot be written.
+	finishUnprocessed := func(fi int) {
+		f := manifest.Files[fi]
+		if outputErrs[fi] != nil {
+			results[fi] = &createResult{MkvPath: f.MKV, Err: outputErrs[fi]}
+			printWarn("  ERROR: %v\n", outputErrs[fi])
+			return
+		}
+		results[fi] = newSkipResult(f.MKV, f.Output, skipReasons[fi])
+		printSkipStatus(results[fi])
+	}
+	var totalIndexDuration time.Duration
 
 	for gi, g := range groups {
 		sources[gi] = batchSourceJSON{SourceDir: g.sourceDir, Files: len(g.indices)}
@@ -139,11 +153,16 @@ func createBatch(manifestPath string, warnThreshold float64, skipCodecMismatch b
 			printInfo("--- Source %d/%d: %s (%d %s) ---\n", gi+1, len(groups), g.sourceDir, len(g.indices), fileWord)
 		}
 
-		// Pre-check: skip files whose output already exists (resuming interrupted batch)
+		// Pre-check: skip files whose output already exists (resuming an
+		// interrupted batch), and fail those whose output can't be written
+		// before any time is spent indexing and matching for them.
 		for _, fi := range g.indices {
 			f := manifest.Files[fi]
 			if _, err := os.Stat(f.Output); err == nil {
 				skipReasons[fi] = "output exists"
+			} else if err := checkOutputWritable(f.Output); err != nil {
+				outputErrs[fi] = err
+				skipReasons[fi] = "output not writable"
 			}
 		}
 
@@ -202,8 +221,7 @@ func createBatch(manifestPath string, warnThreshold float64, skipCodecMismatch b
 				processed++
 				f := manifest.Files[fi]
 				printInfo("\n[%d/%d] %s\n", processed, len(manifest.Files), f.MKV)
-				results[fi] = newSkipResult(f.MKV, f.Output, skipReasons[fi])
-				printSkipStatus(results[fi])
+				finishUnprocessed(fi)
 			}
 			continue
 		}
@@ -227,8 +245,7 @@ func createBatch(manifestPath string, warnThreshold float64, skipCodecMismatch b
 				f := manifest.Files[fi]
 				printInfo("\n[%d/%d] %s\n", processed, len(manifest.Files), f.MKV)
 				if skipReasons[fi] != "" {
-					results[fi] = newSkipResult(f.MKV, f.Output, skipReasons[fi])
-					printSkipStatus(results[fi])
+					finishUnprocessed(fi)
 				} else {
 					results[fi] = &createResult{MkvPath: f.MKV, Err: fmt.Errorf("index %s: %w", g.sourceDir, err)}
 				}
@@ -245,8 +262,7 @@ func createBatch(manifestPath string, warnThreshold float64, skipCodecMismatch b
 			f := manifest.Files[fi]
 			printInfo("\n[%d/%d] %s\n", processed, len(manifest.Files), f.MKV)
 			if skipReasons[fi] != "" {
-				results[fi] = newSkipResult(f.MKV, f.Output, skipReasons[fi])
-				printSkipStatus(results[fi])
+				finishUnprocessed(fi)
 				continue
 			}
 			results[fi] = createDedupWithIndex(f.MKV, f.SourceDir, f.Output, f.Name, indexer, index, 1, 4, true, skipCodecMismatch)

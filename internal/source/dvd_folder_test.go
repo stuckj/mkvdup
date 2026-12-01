@@ -8,6 +8,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/stuckj/mkvdup/internal/security"
 	"github.com/stuckj/mkvdup/internal/source/dvdtest"
 )
 
@@ -217,5 +218,67 @@ func TestDetectType_SymlinkedVideoTS(t *testing.T) {
 	writeFiles(t, dir, map[string][]byte{"disc.iso": make([]byte, 64)})
 	if _, err := DetectType(dir); !errors.Is(err, ErrMixedSourceLayouts) {
 		t.Errorf("DetectType error = %v, want ErrMixedSourceLayouts", err)
+	}
+}
+
+// As root, a source file that resolves outside the source directory is
+// rejected when the source is enumerated, before any indexing, since the
+// reader would refuse it at verification. Symlinks that stay inside the
+// directory are fine, and non-root use is unrestricted.
+func TestEnumerateMediaFiles_ConfinementAsRoot(t *testing.T) {
+	outside := t.TempDir()
+	writeFiles(t, outside, map[string][]byte{
+		"disc.iso":              make([]byte, 64),
+		"VIDEO_TS/VIDEO_TS.IFO": []byte("x"),
+		"VIDEO_TS/VTS_01_1.VOB": []byte("title"),
+	})
+	isoLink := t.TempDir()
+	if err := os.Symlink(filepath.Join(outside, "disc.iso"), filepath.Join(isoLink, "disc.iso")); err != nil {
+		t.Fatal(err)
+	}
+	vtsLink := t.TempDir()
+	if err := os.Symlink(filepath.Join(outside, "VIDEO_TS"), filepath.Join(vtsLink, "VIDEO_TS")); err != nil {
+		t.Fatal(err)
+	}
+	inside := t.TempDir()
+	writeFiles(t, inside, map[string][]byte{"store/disc.iso": make([]byte, 64)})
+	if err := os.Symlink(filepath.Join(inside, "store", "disc.iso"), filepath.Join(inside, "disc.iso")); err != nil {
+		t.Fatal(err)
+	}
+
+	enumerate := func(dir string) error {
+		typ, err := DetectType(dir)
+		if err != nil {
+			return err
+		}
+		_, err = EnumerateMediaFiles(dir, typ)
+		return err
+	}
+	oldEuid := security.Geteuid
+	defer func() { security.Geteuid = oldEuid }()
+
+	security.Geteuid = func() int { return 0 }
+	for name, dir := range map[string]string{"ISO symlink": isoLink, "VIDEO_TS symlink": vtsLink} {
+		err := enumerate(dir)
+		if err == nil || !strings.Contains(err.Error(), "escapes source dir") {
+			t.Errorf("%s as root: error = %v, want a confinement error", name, err)
+		}
+		ix, err := NewIndexer(dir, DefaultWindowSize)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := ix.Build(nil); err == nil || !strings.Contains(err.Error(), "escapes source dir") {
+			t.Errorf("%s as root: Build error = %v, want a confinement error", name, err)
+		}
+	}
+	if err := enumerate(inside); err != nil {
+		t.Errorf("symlink inside the source dir as root: %v", err)
+	}
+
+	security.Geteuid = func() int { return 1000 }
+	for name, dir := range map[string]string{"ISO symlink": isoLink, "VIDEO_TS symlink": vtsLink} {
+		if err := enumerate(dir); err != nil {
+			t.Errorf("%s as non-root: %v", name, err)
+		}
 	}
 }

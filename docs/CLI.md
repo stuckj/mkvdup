@@ -99,8 +99,8 @@ mkvdup create --non-interactive movie.mkv /media/dvd-backups movie.mkvdup
 
 **Arguments:**
 - `<mkv-file>` — Path to the MKV file to deduplicate
-- `<source-dir>` — Directory containing source media: an ISO file (or ISOs of one kind), a `BDMV` folder, or a `VIDEO_TS` folder (or a `VIDEO_TS` directory itself). A directory holding more than one kind of source is rejected.
-- `<output>` — Output `.mkvdup` file path
+- `<source-dir>` — Directory containing source media: an ISO file (or ISOs of one kind), a `BDMV` folder, or a `VIDEO_TS` folder (or a `VIDEO_TS` directory itself). A directory holding more than one kind of source is rejected. Symlinks are followed, but when mkvdup runs as root every source file must resolve to a path inside the source directory (the reader enforces this on every read, and indexing checks it up front); use the directory that actually holds the files rather than one with symlinks to them.
+- `<output>` — Output `.mkvdup` file path. Its directory must exist and be writable; this is checked before indexing.
 - `[name]` — Display name in FUSE mount (default: basename of mkv-file; `.mkv` extension auto-added if missing)
 
 **Options:**
@@ -194,6 +194,7 @@ Relative paths are resolved against the manifest file's directory.
 
 **Partial failure handling:**
 - If one file fails, processing continues for the remaining files
+- A file whose output directory is missing or not writable fails before its source is indexed
 - If indexing fails for one source, all files in that group are marked as failed and processing continues with the next source
 - If verification fails for a file, the output is renamed to `<output>.failed` and shown as FAIL in the summary
 - A summary at the end shows OK/FAIL status for each file
@@ -499,6 +500,8 @@ When multiple MKVs are provided, each source is indexed only once and all MKV ha
 - 80-100% match: Very likely the correct source
 - 40-80% match: Possible match (may be partial content or different encode settings)
 - <40% match: Unlikely to be the source
+
+A source that cannot be indexed, or an MKV that cannot be read, is reported as `ERROR` and the remaining combinations are still probed; `probe` then exits with code 1.
 
 ### reload
 

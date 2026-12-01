@@ -174,6 +174,8 @@ Relative paths are resolved against the manifest file's directory.
 
 Partial failure handling:
     If one file fails, processing continues for the remaining files.
+    A file whose output directory is missing or not writable fails before
+    its source is indexed.
     If verification fails for a file, the output is renamed to <output>.failed
     and shown as FAIL in the summary.
     Exit code is 0 if any file succeeded (including cached outputs from
@@ -207,6 +209,9 @@ Arguments:
 
 For backward compatibility, a single MKV without -- is also supported:
     mkvdup probe movie.mkv /media/disc1 /media/disc2
+
+A source that cannot be indexed, or an MKV that cannot be read, is reported
+as ERROR; the rest is still probed, and the exit code is 1.
 
 Examples:
     mkvdup probe movie.mkv /media/disc1 /media/disc2

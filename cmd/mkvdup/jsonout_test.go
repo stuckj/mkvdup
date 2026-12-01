@@ -421,3 +421,84 @@ func TestBatchCreateReportJSONOnly(t *testing.T) {
 		t.Errorf("report = %+v", got)
 	}
 }
+
+// An output that cannot be written fails its file before the source is
+// indexed; with nothing else to do for that source, it is never indexed.
+func TestBatchCreate_UnwritableOutputFailsBeforeIndexing(t *testing.T) {
+	root := t.TempDir()
+	disc := dvdtest.Build(dvdtest.Options{Seed: 3, VideoFrames: 10, AC3Frames: 20, LPCMBytes: 10_000})
+	sourceDir := filepath.Join(root, "disc")
+	if _, err := disc.WriteVideoTS(sourceDir); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "a.mkv"), disc.MKV(), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "not-a-dir"), nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	manifest := filepath.Join(root, "batch.yaml")
+	writeTestYAML(t, manifest, "source_dir: disc\nfiles:\n"+
+		"  - {mkv: a.mkv, output: missing/a.mkvdup}\n"+
+		"  - {mkv: a.mkv, output: not-a-dir/a.mkvdup}\n")
+
+	stdout, _ := withJSON(t, func() {
+		if err := createBatch(manifest, 75, false, ""); err == nil {
+			t.Error("createBatch succeeded with no writable output")
+		}
+	})
+	var got batchJSON
+	decodeJSON(t, stdout, &got)
+	for i, want := range []string{"no such file or directory", "is not a directory"} {
+		f := got.Files[i]
+		if f.Status != batchStatusFailed || !strings.Contains(f.Error, "output directory") || !strings.Contains(f.Error, want) {
+			t.Errorf("file %d = %+v, want failed with %q", i, f, want)
+		}
+	}
+	if got.Sources[0].Indexed {
+		t.Error("source was indexed although no file could be written")
+	}
+}
+
+func TestCreate_UnwritableOutputFailsFirst(t *testing.T) {
+	oldQuiet := quiet
+	quiet = true
+	defer func() { quiet = oldQuiet }()
+	out := filepath.Join(t.TempDir(), "missing", "a.mkvdup")
+	// Neither the MKV nor the source exists: the output check comes first.
+	err := createDedup("/nonexistent.mkv", "/nonexistent-source", out, "", 75, true)
+	if err == nil || !strings.Contains(err.Error(), "output directory") {
+		t.Errorf("createDedup error = %v, want an output directory error", err)
+	}
+}
+
+// probe reports a source it cannot index as an error, not as 0% matching,
+// keeps going with the other sources, and fails overall.
+func TestProbe_FailedSourceIsAnError(t *testing.T) {
+	root := t.TempDir()
+	disc := dvdtest.Build(dvdtest.Options{Seed: 6, VideoFrames: 30, AC3Frames: 60, LPCMBytes: 20_000})
+	good := filepath.Join(root, "disc")
+	if _, err := disc.WriteVideoTS(good); err != nil {
+		t.Fatal(err)
+	}
+	bad := filepath.Join(root, "empty")
+	if err := os.MkdirAll(bad, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	mkvPath := filepath.Join(root, "a.mkv")
+	if err := os.WriteFile(mkvPath, disc.MKV(), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	var probeErr error
+	stdout := captureStdout(t, func() { probeErr = probe([]string{mkvPath}, []string{good, bad}) })
+	if probeErr == nil || !strings.Contains(probeErr.Error(), "1 of 2 sources") {
+		t.Errorf("probe error = %v, want 1 of 2 sources unreadable", probeErr)
+	}
+	if !strings.Contains(stdout, bad+"  ERROR: could not index source") {
+		t.Errorf("failed source not reported as an error:\n%s", stdout)
+	}
+	if !strings.Contains(stdout, good+"  15/20 matches") {
+		t.Errorf("good source not reported as a match:\n%s", stdout)
+	}
+}

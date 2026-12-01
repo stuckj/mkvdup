@@ -11,6 +11,7 @@ import (
 	"sync"
 
 	"github.com/stuckj/mkvdup/internal/mmap"
+	"github.com/stuckj/mkvdup/internal/security"
 )
 
 // Type represents the type of source media.
@@ -485,8 +486,27 @@ func (idx *Index) SortLocationsByOffset() {
 	})
 }
 
-// EnumerateMediaFiles returns the list of media files to index based on source type.
+// EnumerateMediaFiles returns the list of media files to index based on
+// source type, as paths relative to dir.
+//
+// When running as root, every file must resolve, through any symlinks, to a
+// path inside dir: the dedup reader refuses other source files when it runs
+// as root (security.CheckPathConfinement), so indexing one would only fail
+// at verification after all the matching work.
 func EnumerateMediaFiles(dir string, sourceType Type) ([]string, error) {
+	files, err := enumerateMediaFiles(dir, sourceType)
+	if err != nil {
+		return nil, err
+	}
+	for _, rel := range files {
+		if _, err := security.CheckPathConfinement(dir, rel); err != nil {
+			return nil, fmt.Errorf("%w; when running as root, use the directory that holds the source files as the source directory instead of a symlink to them", err)
+		}
+	}
+	return files, nil
+}
+
+func enumerateMediaFiles(dir string, sourceType Type) ([]string, error) {
 	var files []string
 
 	switch sourceType {

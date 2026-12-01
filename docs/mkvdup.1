@@ -28,9 +28,12 @@ Path to the MKV file to deduplicate
 Directory containing source media: an ISO file (or ISOs of one kind), a
 \fIBDMV\fR folder, or a decrypted DVD \fIVIDEO_TS\fR folder (or a \fIVIDEO_TS\fR
 directory itself). A directory holding more than one kind of source is rejected.
+Symlinks are followed, but when running as root every source file must resolve
+to a path inside the source directory.
 .TP
 .I output
-Output .mkvdup file path.
+Output .mkvdup file path. Its directory must exist and be writable; this is
+checked before indexing.
 .TP
 .I name
 Display name in FUSE mount (default: basename of mkv-file;
@@ -87,6 +90,8 @@ Quick test to check if MKV file(s) match one or more source directories.
 When multiple MKVs are provided, each source is indexed only once.
 Useful for identifying which disc an MKV came from in multi-disc sets.
 For backward compatibility, a single MKV without \fB\-\-\fR is also supported.
+A source that cannot be indexed, or an MKV that cannot be read, is reported as
+ERROR; the rest is still probed, and the exit status is 1.
 .RS
 .TP
 .I mkv-file
@@ -586,10 +591,13 @@ indexed once per group.
 .PP
 Relative paths are resolved against the manifest file's directory.
 .PP
-If any file fails, processing continues for remaining files. If indexing
-fails for one source, all files in that group are marked as failed and
-processing continues with the next source. The exit code is 1 if any
-file failed, 0 if all succeeded.
+If any file fails, processing continues for remaining files. A file whose
+output directory is missing or not writable fails before its source is
+indexed. If indexing fails for one source, all files in that group are
+marked as failed and processing continues with the next source. The exit
+code is 0 if any file succeeded (including outputs that already existed)
+or if all files were skipped, and 1 only if every processed file failed;
+use \fB\-\-json\fR or \fB\-\-report\-json\fR for each file's outcome.
 .SH EXPAND CONFIG OUTPUT
 The
 .B expand-config

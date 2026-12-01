@@ -377,6 +377,27 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 	return result
 }
 
+// checkOutputWritable reports an output path whose file cannot be created,
+// so a missing or read-only output directory fails before indexing and
+// matching rather than after.
+func checkOutputWritable(outputPath string) error {
+	dir := filepath.Dir(outputPath)
+	info, err := os.Stat(dir)
+	if err != nil {
+		return fmt.Errorf("output directory %s: %w", dir, err)
+	}
+	if !info.IsDir() {
+		return fmt.Errorf("output directory %s is not a directory", dir)
+	}
+	f, err := os.CreateTemp(dir, ".mkvdup-write-check-*")
+	if err != nil {
+		return fmt.Errorf("output directory %s is not writable: %w", dir, err)
+	}
+	name := f.Name()
+	f.Close()
+	return os.Remove(name)
+}
+
 // handleVerifyResult runs post-write verification and handles failures.
 // On failure: removes the config file, renames .mkvdup to .mkvdup.failed,
 // and sets result.VerifyErr. Returns the (possibly updated) outputPath.
@@ -428,6 +449,10 @@ func createDedup(mkvPath, sourceDir, outputPath, virtualName string, warnThresho
 	printInfo("  Source:  %s\n", sourceDir)
 	printInfo("  Output:  %s\n", outputPath)
 	printInfoln()
+
+	if err := checkOutputWritable(outputPath); err != nil {
+		return err
+	}
 
 	// Phase 1: Quick codec compatibility check (only reads MKV track headers, not full file)
 	printInfo("Phase 1/6: Checking codec compatibility...")
