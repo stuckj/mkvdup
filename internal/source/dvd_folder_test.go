@@ -182,8 +182,14 @@ func TestDetectSourceCodecsFromDir_VideoTSFolderVOBFallback(t *testing.T) {
 }
 
 // A symlinked VIDEO_TS directory or VOB file counts like a real one, as
-// symlinked ISOs and BDMV folders already do.
+// symlinked ISOs and BDMV folders already do. The links point outside the
+// source directory, which root may not use (see
+// TestEnumerateMediaFiles_ConfinementAsRoot), so this runs as non-root.
 func TestDetectType_SymlinkedVideoTS(t *testing.T) {
+	oldEuid := security.Geteuid
+	defer func() { security.Geteuid = oldEuid }()
+	security.Geteuid = func() int { return 1000 }
+
 	real := t.TempDir()
 	writeFiles(t, real, map[string][]byte{
 		"VIDEO_TS/VIDEO_TS.IFO":  []byte("x"),
