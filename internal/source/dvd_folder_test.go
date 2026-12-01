@@ -185,8 +185,8 @@ func TestDetectSourceCodecsFromDir_VideoTSFolderVOBFallback(t *testing.T) {
 func TestDetectType_SymlinkedVideoTS(t *testing.T) {
 	real := t.TempDir()
 	writeFiles(t, real, map[string][]byte{
-		"VIDEO_TS/VIDEO_TS.IFO": []byte("x"),
-		"VIDEO_TS/VTS_01_1.VOB": []byte("title"),
+		"VIDEO_TS/VIDEO_TS.IFO":  []byte("x"),
+		"VIDEO_TS/VTS_01_1.VOB":  []byte("title"),
 		"elsewhere/VTS_01_2.VOB": []byte("second part"),
 		"elsewhere/empty.VOB":    {},
 	})
