@@ -115,6 +115,17 @@ func (s *vobSet) Segments(isVideo bool, subStreamID byte, esOffset, size int64) 
 
 // readRaw reads ES bytes as stored on disc, without the LPCM byte swap.
 func (s *vobSet) readRaw(isVideo bool, subStreamID byte, esOffset int64, size int) ([]byte, error) {
+	st := s.stream(isVideo, subStreamID)
+	if st == nil {
+		return nil, fmt.Errorf("audio sub-stream 0x%02X not found", subStreamID)
+	}
+	// Almost every read lies within one file; serve it from that file's
+	// ranges directly, zero-copy where possible and without allocating.
+	if part := locate(st.starts, esOffset); part >= 0 && esOffset+int64(size) <= st.starts[part+1] {
+		p := s.parts[part]
+		return readFromRanges(p.data, nil, p.size, st.ranges[part], esOffset-st.starts[part], size)
+	}
+
 	segs := s.Segments(isVideo, subStreamID, esOffset, int64(size))
 	var total int64
 	for _, seg := range segs {
@@ -123,7 +134,6 @@ func (s *vobSet) readRaw(isVideo bool, subStreamID byte, esOffset int64, size in
 	if total < int64(size) {
 		return nil, fmt.Errorf("ES region [%d, %d) beyond end of VOB set", esOffset, esOffset+int64(size))
 	}
-	st := s.stream(isVideo, subStreamID)
 	read := func(seg FileSegment) ([]byte, error) {
 		p := s.parts[seg.Part]
 		return readFromRanges(p.data, nil, p.size, st.ranges[seg.Part], seg.ESOffset, int(seg.Size))
@@ -187,6 +197,16 @@ func (s *vobSet) readByteWithHint(st *vobStream, esOffset int64, hint int) (byte
 	if hint >= 0 {
 		if p := hint >> vobHintShift; p < len(s.parts) && esOffset >= starts[p] && esOffset < starts[p+1] {
 			part, inner = p, hint&(1<<vobHintShift-1)
+			// Fast path: the byte lies in the hinted range, as it does for
+			// most bytes of a match expansion.
+			if ranges := st.ranges[p]; inner < len(ranges) {
+				r := &ranges[inner]
+				if rel := esOffset - starts[p] - r.ESOffset; rel >= 0 && rel < int64(r.Size) {
+					if data := s.parts[p].data; r.FileOffset+rel < int64(len(data)) {
+						return data[r.FileOffset+rel], hint, true
+					}
+				}
+			}
 		}
 	}
 	if part < 0 {
