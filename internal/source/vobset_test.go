@@ -146,7 +146,7 @@ func TestVOBSet_HintedByteReads(t *testing.T) {
 func TestVOBSet_Segments(t *testing.T) {
 	disc := testDisc(false)
 	_, set := testVOBSet(t, disc, 50, 50)
-	b1, b2 := set.video[1], set.video[2]
+	b1, b2 := set.video.starts[1], set.video.starts[2]
 
 	segs := set.Segments(true, 0, b1-10, b2-b1+30)
 	want := []FileSegment{

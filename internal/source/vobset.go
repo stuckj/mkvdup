@@ -18,10 +18,18 @@ import (
 // parsers then handle raw-offset conversion and range maps.
 type vobSet struct {
 	parts      []*MPEGPSParser
-	video      []int64          // video[i] = set ES offset where parts[i] begins; last = total
-	audio      map[byte][]int64 // same, per audio sub-stream
+	video      vobStream
+	audio      [256]*vobStream // by sub-stream ID; nil when absent
 	audioOrder []byte
-	lpcm       map[byte]bool
+}
+
+// vobStream is one track of a vobSet. The matcher reads the set a byte at a
+// time, so everything a read needs is here, indexed by part, with no map
+// lookups.
+type vobStream struct {
+	starts []int64             // starts[i] = set ES offset where parts[i] begins; last = total
+	ranges [][]PESPayloadRange // ranges[i] = parts[i]'s payload ranges for this track
+	lpcm   bool                // 16-bit LPCM, byte-swapped on read
 }
 
 // FileSegment is the part of a set-level ES region that lies in one file.
@@ -38,49 +46,45 @@ type ESSegmenter interface {
 }
 
 func newVOBSet(parts []*MPEGPSParser) *vobSet {
-	s := &vobSet{
-		parts: parts,
-		audio: make(map[byte][]int64),
-		lpcm:  make(map[byte]bool),
-	}
+	s := &vobSet{parts: parts}
+	s.video = newVOBStream(parts, func(p *MPEGPSParser) []PESPayloadRange { return p.FilteredVideoRanges() })
 	for _, p := range parts {
 		for _, id := range p.AudioSubStreams() {
-			if _, ok := s.audio[id]; !ok {
-				s.audio[id] = nil
+			if s.audio[id] == nil {
+				st := newVOBStream(parts, func(p *MPEGPSParser) []PESPayloadRange { return p.FilteredAudioRanges(id) })
+				s.audio[id] = &st
 				s.audioOrder = append(s.audioOrder, id)
 			}
 			if p.IsLPCMSubStream(id) {
-				s.lpcm[id] = true
+				s.audio[id].lpcm = true
 			}
 		}
-	}
-	s.video = cumulativeStarts(parts, func(p *MPEGPSParser) int64 { return p.TotalESSize(true) })
-	for _, id := range s.audioOrder {
-		s.audio[id] = cumulativeStarts(parts, func(p *MPEGPSParser) int64 { return p.AudioSubStreamESSize(id) })
 	}
 	return s
 }
 
-func cumulativeStarts(parts []*MPEGPSParser, size func(*MPEGPSParser) int64) []int64 {
-	starts := make([]int64, len(parts)+1)
+func newVOBStream(parts []*MPEGPSParser, ranges func(*MPEGPSParser) []PESPayloadRange) vobStream {
+	st := vobStream{starts: make([]int64, len(parts)+1), ranges: make([][]PESPayloadRange, len(parts))}
 	for i, p := range parts {
-		starts[i+1] = starts[i] + size(p)
+		st.ranges[i] = ranges(p)
+		st.starts[i+1] = st.starts[i] + totalESSizeFromRanges(st.ranges[i])
 	}
-	return starts
+	return st
 }
 
-func (s *vobSet) starts(isVideo bool, subStreamID byte) []int64 {
+// stream returns a track of the set, or nil for an absent audio sub-stream.
+func (s *vobSet) stream(isVideo bool, subStreamID byte) *vobStream {
 	if isVideo {
-		return s.video
+		return &s.video
 	}
 	return s.audio[subStreamID]
 }
 
-func (s *vobSet) ranges(part int, isVideo bool, subStreamID byte) []PESPayloadRange {
-	if isVideo {
-		return s.parts[part].FilteredVideoRanges()
+func (s *vobSet) starts(isVideo bool, subStreamID byte) []int64 {
+	if st := s.stream(isVideo, subStreamID); st != nil {
+		return st.starts
 	}
-	return s.parts[part].FilteredAudioRanges(subStreamID)
+	return nil
 }
 
 // locate returns the part holding set ES offset off, or -1.
@@ -119,9 +123,10 @@ func (s *vobSet) readRaw(isVideo bool, subStreamID byte, esOffset int64, size in
 	if total < int64(size) {
 		return nil, fmt.Errorf("ES region [%d, %d) beyond end of VOB set", esOffset, esOffset+int64(size))
 	}
+	st := s.stream(isVideo, subStreamID)
 	read := func(seg FileSegment) ([]byte, error) {
 		p := s.parts[seg.Part]
-		return readFromRanges(p.data, nil, p.size, s.ranges(seg.Part, isVideo, subStreamID), seg.ESOffset, int(seg.Size))
+		return readFromRanges(p.data, nil, p.size, st.ranges[seg.Part], seg.ESOffset, int(seg.Size))
 	}
 	if len(segs) == 1 {
 		return read(segs[0])
@@ -149,10 +154,11 @@ func (s *vobSet) ReadESData(esOffset int64, size int, isVideo bool) ([]byte, err
 // byte-swapped in pairs aligned to the start of the set's stream, as
 // MPEGPSParser does for a single file.
 func (s *vobSet) ReadAudioSubStreamData(subStreamID byte, esOffset int64, size int) ([]byte, error) {
-	if _, ok := s.audio[subStreamID]; !ok {
+	st := s.audio[subStreamID]
+	if st == nil {
 		return nil, fmt.Errorf("audio sub-stream 0x%02X not found", subStreamID)
 	}
-	if !s.lpcm[subStreamID] {
+	if !st.lpcm {
 		return s.readRaw(false, subStreamID, esOffset, size)
 	}
 	alignedOffset := esOffset &^ 1
@@ -175,8 +181,8 @@ func (s *vobSet) ReadAudioSubStreamData(subStreamID byte, esOffset int64, size i
 // own range hint.
 const vobHintShift = 32
 
-func (s *vobSet) readByteWithHint(isVideo bool, subStreamID byte, esOffset int64, hint int) (byte, int, bool) {
-	starts := s.starts(isVideo, subStreamID)
+func (s *vobSet) readByteWithHint(st *vobStream, esOffset int64, hint int) (byte, int, bool) {
+	starts := st.starts
 	part, inner := -1, -1
 	if hint >= 0 {
 		if p := hint >> vobHintShift; p < len(s.parts) && esOffset >= starts[p] && esOffset < starts[p+1] {
@@ -189,7 +195,7 @@ func (s *vobSet) readByteWithHint(isVideo bool, subStreamID byte, esOffset int64
 		}
 	}
 	p := s.parts[part]
-	b, r, ok := readByteWithHint(p.data, nil, p.size, s.ranges(part, isVideo, subStreamID), esOffset-starts[part], inner)
+	b, r, ok := readByteWithHint(p.data, nil, p.size, st.ranges[part], esOffset-starts[part], inner)
 	if !ok {
 		return 0, -1, false
 	}
@@ -201,25 +207,29 @@ func (s *vobSet) ReadESByteWithHint(esOffset int64, isVideo bool, rangeHint int)
 	if !isVideo {
 		return 0, -1, false
 	}
-	return s.readByteWithHint(true, 0, esOffset, rangeHint)
+	return s.readByteWithHint(&s.video, esOffset, rangeHint)
 }
 
 // ReadAudioByteWithHint reads one audio ES byte, byte-swapping 16-bit LPCM.
 func (s *vobSet) ReadAudioByteWithHint(subStreamID byte, esOffset int64, rangeHint int) (byte, int, bool) {
-	if s.lpcm[subStreamID] {
+	st := s.audio[subStreamID]
+	if st == nil {
+		return 0, -1, false
+	}
+	if st.lpcm {
 		esOffset ^= 1
 	}
-	return s.readByteWithHint(false, subStreamID, esOffset, rangeHint)
+	return s.readByteWithHint(st, esOffset, rangeHint)
 }
 
 // ESOffsetToFileOffset converts a set video or audio ES offset to an offset
 // in the file that holds it.
 func (s *vobSet) ESOffsetToFileOffset(esOffset int64, isVideo bool) (int64, int) {
-	part := locate(s.video, esOffset)
+	part := locate(s.video.starts, esOffset)
 	if !isVideo || part < 0 {
 		return -1, 0
 	}
-	return s.parts[part].ESOffsetToFileOffset(esOffset-s.video[part], true)
+	return s.parts[part].ESOffsetToFileOffset(esOffset-s.video.starts[part], true)
 }
 
 // TotalESSize returns the set's video ES size (0 for audio).
@@ -227,7 +237,7 @@ func (s *vobSet) TotalESSize(isVideo bool) int64 {
 	if !isVideo {
 		return 0
 	}
-	return s.video[len(s.video)-1]
+	return s.video.starts[len(s.video.starts)-1]
 }
 
 // AudioSubStreams returns the audio sub-stream IDs in order of first appearance.
@@ -235,15 +245,18 @@ func (s *vobSet) AudioSubStreams() []byte { return s.audioOrder }
 
 // AudioSubStreamESSize returns a sub-stream's ES size across the set.
 func (s *vobSet) AudioSubStreamESSize(subStreamID byte) int64 {
-	starts, ok := s.audio[subStreamID]
-	if !ok {
+	st := s.audio[subStreamID]
+	if st == nil {
 		return 0
 	}
-	return starts[len(starts)-1]
+	return st.starts[len(st.starts)-1]
 }
 
 // IsLPCMSubStream reports whether a sub-stream is 16-bit LPCM.
-func (s *vobSet) IsLPCMSubStream(subStreamID byte) bool { return s.lpcm[subStreamID] }
+func (s *vobSet) IsLPCMSubStream(subStreamID byte) bool {
+	st := s.audio[subStreamID]
+	return st != nil && st.lpcm
+}
 
 // vobPartView indexes one file of a vobSet: ranges and raw data come from the
 // file's own parser, while reads go through the set so that hash windows can
