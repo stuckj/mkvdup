@@ -8,16 +8,16 @@ Codename: stable
 Architectures: amd64 arm64
 Components: main
 Description: mkvdup (current version; see the apt-history release for older versions)
-Date: Tue, 01 Dec 2026 22:52:35 +0000
+Date: Wed, 02 Dec 2026 03:12:20 +0000
 SHA256:
- 8042d2eb878f2901dae72fa1249cd67f33071d84d422ce90b25ebe8ee1dcd6b4 652 main/binary-amd64/Packages
- 68b94ab89f8d7121345c6874aa29f86265be4bdbb68620ba82cc092f9bfb2067 463 main/binary-amd64/Packages.gz
- 12096c40aad2aa7982f62799b08ed44a73c3310d4e90736a83475df4d2ff38d3 652 main/binary-arm64/Packages
- 25c281d873249a18deffae044881939142c5dbddb093c8b8dea6ea6238ea2167 464 main/binary-arm64/Packages.gz
+ 567ed7cf682848f42afad7a1f74b1adfb4b33256d9138cc46571ecdd9dbff4da 654 main/binary-amd64/Packages
+ 41755d82a353628ecd080425b33d142bfbd64fe5480a1803d67845d6802cdf7d 464 main/binary-amd64/Packages.gz
+ 79c189ad20c1c2bdeee1962d5c51f2011283cbe465a04b1a79ce6ee08bbd09ee 654 main/binary-arm64/Packages
+ 4f30e6d4bd50cda468e69a4173cc42bff975801340292f60fe165794ec8b4bb1 467 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQ6q/TINP/n4I2RqbrNt7j4ivzL4wUCaw9PswAKCRDNt7j4ivzL
-41YXAQCwayOTBnwIBx5TKnND7l6Tw2wpaWzNDRkeqpIL60OEGAD8C1h0fBxlBqxt
-81t99Unr5OSH7pU3T7oSXQGkWQG1gwQ=
-=29Is
+iHUEARYKAB0WIQQ6q/TINP/n4I2RqbrNt7j4ivzL4wUCaw+MlQAKCRDNt7j4ivzL
+475mAP9ZXxN7sd1+1GGUVJlRdNZHJ/Ztn9+Hc3u5vane8CrcngD/XEnZoRSnO55M
+u+GpwocsOuH51n+b5r5b5rJcNM1l1gY=
+=Z+/o
 -----END PGP SIGNATURE-----
