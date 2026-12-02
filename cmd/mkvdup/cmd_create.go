@@ -45,26 +45,27 @@ func parseMKVWithProgress(mkvPath, phasePrefix string) (*mkv.Parser, time.Durati
 
 // createResult holds per-file statistics from a create operation.
 type createResult struct {
-	MkvPath        string
-	OutputPath     string
-	VirtualName    string
-	MkvSize        int64
-	DedupSize      int64
-	MatchedBytes   int64
-	UnmatchedBytes int64
-	MatchedPackets int
-	TotalPackets   int
-	IndexEntries   int
-	Savings        float64
-	Duration       time.Duration
-	ParseDuration  time.Duration // phase timings; zero for phases not reached
-	MatchDuration  time.Duration
-	WriteDuration  time.Duration // includes range map encoding and the config file
-	VerifyDuration time.Duration
-	Err            error
-	VerifyErr      error  // non-nil if post-create verification failed
-	Skipped        bool   // true when file was skipped (e.g., codec mismatch, output exists)
-	SkipReason     string // reason for skipping (shown in summary)
+	MkvPath          string
+	OutputPath       string
+	VirtualName      string
+	MkvSize          int64
+	DedupSize        int64
+	MatchedBytes     int64
+	UnmatchedBytes   int64
+	MatchedPackets   int
+	TotalPackets     int
+	IndexEntries     int
+	Savings          float64
+	Duration         time.Duration
+	ParseDuration    time.Duration // phase timings; zero for phases not reached
+	ChecksumDuration time.Duration
+	MatchDuration    time.Duration
+	WriteDuration    time.Duration // includes range map encoding and the config file
+	VerifyDuration   time.Duration
+	Err              error
+	VerifyErr        error  // non-nil if post-create verification failed
+	Skipped          bool   // true when file was skipped (e.g., codec mismatch, output exists)
+	SkipReason       string // reason for skipping (shown in summary)
 }
 
 // buildSourceIndex indexes a source directory and returns the indexer and index.
@@ -170,12 +171,14 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 
 	// Calculate MKV checksum
 	printInfo("  Calculating MKV checksum...")
+	checksumStart := time.Now()
 	mkvChecksum, err := calculateFileChecksum(mkvPath)
+	result.ChecksumDuration = time.Since(checksumStart)
 	if err != nil {
 		result.Err = fmt.Errorf("calculate MKV checksum: %w", err)
 		return result
 	}
-	printInfo(" done\n")
+	printInfo(" done (%s)\n", formatDuration(result.ChecksumDuration))
 
 	// Match packets
 	matchStart := time.Now()

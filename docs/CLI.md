@@ -779,6 +779,7 @@ If a command fails before it has anything to report (for example, the arguments 
       "unmatched_bytes": 1000000,
       "timings": {
         "parse_seconds": 2.1,
+        "checksum_seconds": 1.6,
         "match_seconds": 41.7,
         "write_seconds": 0.9,
         "verify_seconds": 6.3,
@@ -821,7 +822,7 @@ If a command fails before it has anything to report (for example, the arguments 
 | `failed` | An error stopped processing (`error` says why), including failure to index the file's source directory | `not_run` |
 | `skipped-codec-mismatch` | Skipped by `--skip-codec-mismatch` | `not_run` |
 
-Sizes, savings and matched bytes are filled in for `ok`, `verify-failed` and `cached` files and are zero otherwise. `timings` is present for files that were processed; a phase that was not reached is 0, and the phases need not add up to `total_seconds`, which also covers codec checks and the MKV checksum. `sources` lists each source directory once, with the time spent indexing it; `indexed` is false when all of its files were skipped or indexing failed (then `error` is set). The size and savings totals cover `ok` and `cached` files.
+Sizes, savings and matched bytes are filled in for `ok`, `verify-failed` and `cached` files and are zero otherwise. `timings` is present for files that were processed; a phase that was not reached is 0, and the phases need not add up to `total_seconds`, which also covers codec checks and other overhead outside the timed phases. `sources` lists each source directory once, with the time spent indexing it; `indexed` is false when all of its files were skipped or indexing failed (then `error` is set). The size and savings totals cover `ok` and `cached` files.
 
 ### verify JSON
 

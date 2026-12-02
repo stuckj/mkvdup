@@ -360,6 +360,20 @@ files:
 		ok.Timings == nil || ok.Timings.Total <= 0 {
 		t.Errorf("ok file = %+v (timings %+v)", ok, ok.Timings)
 	}
+	if !strings.Contains(stdout, `"checksum_seconds"`) {
+		t.Error("batch-create JSON missing checksum_seconds")
+	}
+	if ok.Timings != nil {
+		// Checksum runs for every processed file; synthetic MKVs may round to 0 ms.
+		if ok.Timings.Checksum < 0 || ok.Timings.Parse < 0 || ok.Timings.Match < 0 ||
+			ok.Timings.Write < 0 || ok.Timings.Verify < 0 {
+			t.Errorf("ok timings have negative phase: %+v", ok.Timings)
+		}
+		sum := ok.Timings.Parse + ok.Timings.Checksum + ok.Timings.Match + ok.Timings.Write + ok.Timings.Verify
+		if sum > ok.Timings.Total+0.05 {
+			t.Errorf("phase sum %.3f exceeds total_seconds %.3f: %+v", sum, ok.Timings.Total, ok.Timings)
+		}
+	}
 	if v := got.Files[1]; v.Error != "data mismatch at offset 7" || v.DedupSize == 0 {
 		t.Errorf("verify-failed file = %+v", v)
 	}

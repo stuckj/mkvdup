@@ -480,13 +480,14 @@ type batchFileJSON struct {
 }
 
 // batchTimingJSON holds per-file phase times in seconds. The phases do not
-// add up to total: total also covers codec checks and the MKV checksum.
+// add up to total: total also covers codec checks and other overhead.
 type batchTimingJSON struct {
-	Parse  float64 `json:"parse_seconds"`
-	Match  float64 `json:"match_seconds"`
-	Write  float64 `json:"write_seconds"`
-	Verify float64 `json:"verify_seconds"`
-	Total  float64 `json:"total_seconds"`
+	Parse    float64 `json:"parse_seconds"`
+	Checksum float64 `json:"checksum_seconds"`
+	Match    float64 `json:"match_seconds"`
+	Write    float64 `json:"write_seconds"`
+	Verify   float64 `json:"verify_seconds"`
+	Total    float64 `json:"total_seconds"`
 }
 
 // batchSourceJSON is one source directory, indexed once for all its files.
@@ -573,11 +574,12 @@ func batchReport(manifestPath string, files []dedup.BatchManifestFile, results [
 		}
 		if r.Duration > 0 {
 			entry.Timings = &batchTimingJSON{
-				Parse:  seconds(r.ParseDuration),
-				Match:  seconds(r.MatchDuration),
-				Write:  seconds(r.WriteDuration),
-				Verify: seconds(r.VerifyDuration),
-				Total:  seconds(r.Duration),
+				Parse:    seconds(r.ParseDuration),
+				Checksum: seconds(r.ChecksumDuration),
+				Match:    seconds(r.MatchDuration),
+				Write:    seconds(r.WriteDuration),
+				Verify:   seconds(r.VerifyDuration),
+				Total:    seconds(r.Duration),
 			}
 		}
 		report.Files = append(report.Files, entry)
