@@ -39,6 +39,8 @@ Options:
   --no-progress      Disable progress bars (still show status messages)
   --log-file PATH    Duplicate output to a log file (non-TTY style)
   --log-verbose      Enable verbose output in log file only
+  --json             Write the result as JSON to stdout (stats, info,
+                     batch-create, verify, check); other output goes to stderr
   -h, --help         Show help
   --version          Show version
 `)
@@ -96,7 +98,8 @@ Create a dedup file from an MKV and its source media.
 
 Arguments:
     <mkv-file>    Path to the MKV file to deduplicate
-    <source-dir>  Directory containing source media (ISO files or BDMV folders)
+    <source-dir>  Directory containing source media (ISO files, or a BDMV or
+                  VIDEO_TS folder)
     <output>      Output .mkvdup file path
     [name]        Display name in FUSE mount (default: basename of mkv-file;
                   .mkv extension auto-added if missing)
@@ -143,6 +146,8 @@ Options:
     --log-verbose          Enable verbose output in log file only
     --warn-threshold N     Minimum space savings percentage to avoid warning (default: 75)
     --skip-codec-mismatch  Skip MKVs with codec mismatch instead of processing them
+    --json                 Write per-file results as JSON to stdout
+    --report-json FILE     Write the same JSON to FILE, keeping normal output
 
 Manifest format:
     source_dir: /media/dvd-backups/disc1   # default for all files (optional)
@@ -169,16 +174,25 @@ Relative paths are resolved against the manifest file's directory.
 
 Partial failure handling:
     If one file fails, processing continues for the remaining files.
+    A file whose output directory is missing or not writable fails before
+    its source is indexed.
     If verification fails for a file, the output is renamed to <output>.failed
     and shown as FAIL in the summary.
     Exit code is 0 if any file succeeded (including cached outputs from
     prior runs), or if all files were skipped.
     Exit code is 1 only if all processed files failed.
 
+JSON results (--json, --report-json):
+    Each file has a status: ok, cached (the output already existed, so
+    nothing was done for this MKV), failed, verify-failed or
+    skipped-codec-mismatch, plus sizes, savings and phase timings. Totals
+    count files by status. See docs/CLI.md for the full schema.
+
 Examples:
     mkvdup batch-create episodes.yaml
     mkvdup batch-create --warn-threshold 50 episodes.yaml
     mkvdup batch-create --skip-codec-mismatch episodes.yaml
+    mkvdup batch-create --report-json results.json episodes.yaml
 `)
 }
 
@@ -195,6 +209,9 @@ Arguments:
 
 For backward compatibility, a single MKV without -- is also supported:
     mkvdup probe movie.mkv /media/disc1 /media/disc2
+
+A source that cannot be indexed, or an MKV that cannot be read, is reported
+as ERROR; the rest is still probed, and the exit code is 1.
 
 Examples:
     mkvdup probe movie.mkv /media/disc1 /media/disc2
@@ -288,10 +305,12 @@ Arguments:
 
 Options:
     --hide-unused-files  Hide source files not referenced by any index entry
+    --json               Write the information as JSON to stdout
 
 Examples:
     mkvdup info movie.mkvdup
     mkvdup info --hide-unused-files movie.mkvdup
+    mkvdup info --json movie.mkvdup
 `)
 }
 
@@ -305,8 +324,12 @@ Arguments:
     <source-dir>    Directory containing the source media
     <original-mkv>  Path to the original MKV for comparison
 
+Options:
+    --json  Write the result as JSON to stdout (status, error, mismatch offset)
+
 Examples:
     mkvdup verify movie.mkvdup /media/dvd-backups original.mkv
+    mkvdup verify --json movie.mkvdup /media/dvd-backups original.mkv
 `)
 }
 
@@ -336,6 +359,7 @@ Arguments:
 
 Options:
     --source-checksums  Verify source file checksums (slow, reads entire files)
+    --json              Write the result per source file as JSON to stdout
 
 Checks performed:
     - Dedup file header validity (magic, version, structure)
@@ -360,6 +384,7 @@ Arguments:
 
 Options:
     --config-dir   Treat config argument as directory of YAML files (.yaml, .yml)
+    --json         Write the statistics as JSON to stdout
 
 Output includes per-file statistics (original size, dedup file size, space
 savings, source type) and a rollup summary when multiple files are present.
@@ -368,6 +393,7 @@ Examples:
     mkvdup stats config.yaml
     mkvdup stats --config-dir /etc/mkvdup.d/
     mkvdup stats movie1.yaml movie2.yaml
+    mkvdup stats --json --config-dir /etc/mkvdup.d/
 `)
 }
 
@@ -569,7 +595,8 @@ func printIndexSourceUsage() {
 Index a source directory and display statistics (debugging).
 
 Arguments:
-    <source-dir>  Directory containing source media (ISO files or BDMV folders)
+    <source-dir>  Directory containing source media (ISO files, or a BDMV or
+                  VIDEO_TS folder)
 
 Examples:
     mkvdup index-source /media/dvd-backups

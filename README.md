@@ -17,11 +17,12 @@ This tool is intended for personal backup and archival of legally owned media. I
 
 ## Features
 
-- **DVD support** - Works with ISO files containing VOB (MPEG-PS) content
+- **DVD support** - Works with DVD ISO files and decrypted `VIDEO_TS` folders (such as a MakeMKV backup) containing VOB (MPEG-PS) content
 - **Blu-ray support** - Works with BDMV directory structures and Blu-ray ISO files
 - **FUSE filesystem** - Mount deduplicated files and access them transparently
 - **Permission & timestamp customization** - `chmod`/`chown`/`touch` support with persistent metadata storage (file mtimes are derived from the dedup file and overridable)
 - **Verification** - Byte-for-byte verification of reconstructed files
+- **Scriptable output** - `--json` on `stats`, `info`, `batch-create`, `verify` and `check` for automation
 
 ## Installation
 

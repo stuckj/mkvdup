@@ -18,6 +18,7 @@ type ProbeResult struct {
 	MatchCount   int
 	TotalSamples int
 	MatchPercent float64
+	Error        string // set when the source could not be indexed
 }
 
 // mkvProbeData holds the pre-computed probe hashes for a single MKV file.
@@ -68,6 +69,7 @@ func probe(mkvPaths []string, sourceDirs []string) error {
 	// Phase 2: For each source, index once and check all MKV hash sets
 	// results[mkvIdx] = []ProbeResult for that MKV
 	results := make([][]ProbeResult, len(mkvData))
+	failedSources := 0
 	for i := range results {
 		results[i] = make([]ProbeResult, 0, len(sourceDirs))
 	}
@@ -78,6 +80,7 @@ func probe(mkvPaths []string, sourceDirs []string) error {
 		indexer, err := source.NewIndexer(sourceDir, windowSize)
 		if err != nil {
 			fmt.Printf("  Error: %v\n", err)
+			failedSources++
 			for i, md := range mkvData {
 				if md.Error != "" {
 					continue
@@ -86,6 +89,7 @@ func probe(mkvPaths []string, sourceDirs []string) error {
 					MKVPath:      md.Path,
 					SourcePath:   sourceDir,
 					TotalSamples: md.HashCount,
+					Error:        err.Error(),
 				})
 			}
 			continue
@@ -94,6 +98,7 @@ func probe(mkvPaths []string, sourceDirs []string) error {
 
 		if err := indexer.Build(nil); err != nil {
 			fmt.Printf("  Error building index: %v\n", err)
+			failedSources++
 			for i, md := range mkvData {
 				if md.Error != "" {
 					continue
@@ -102,6 +107,7 @@ func probe(mkvPaths []string, sourceDirs []string) error {
 					MKVPath:      md.Path,
 					SourcePath:   sourceDir,
 					TotalSamples: md.HashCount,
+					Error:        err.Error(),
 				})
 			}
 			continue
@@ -174,6 +180,14 @@ func probe(mkvPaths []string, sourceDirs []string) error {
 		})
 
 		for _, r := range results[i] {
+			if r.Error != "" {
+				if len(mkvPaths) > 1 {
+					fmt.Printf("    %s  ERROR: could not index source\n", r.SourcePath)
+				} else {
+					fmt.Printf("  %s  ERROR: could not index source\n", r.SourcePath)
+				}
+				continue
+			}
 			indicator := ""
 			if r.MatchPercent >= 80 {
 				indicator = " ← likely match"
@@ -196,6 +210,17 @@ func probe(mkvPaths []string, sourceDirs []string) error {
 	fmt.Println("  40-80%:  Possible match (may be partial content)")
 	fmt.Println("  <40%:    Unlikely to be the source")
 
+	failedMKVs := 0
+	for _, md := range mkvData {
+		if md.Error != "" {
+			failedMKVs++
+		}
+	}
+	if failedSources > 0 || failedMKVs > 0 {
+		return fmt.Errorf("probe incomplete: %d of %d %s and %d of %d MKV %s could not be read",
+			failedSources, len(sourceDirs), plural(len(sourceDirs), "source", "sources"),
+			failedMKVs, len(mkvPaths), plural(len(mkvPaths), "file", "files"))
+	}
 	return nil
 }
 

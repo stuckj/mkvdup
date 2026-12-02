@@ -121,6 +121,10 @@ func (idx *Indexer) Build(progress ProgressFunc) error {
 		idx.index.UsesESOffsets = true
 	}
 
+	if idx.sourceType == TypeDVD && !idx.useRawIndexing && isVOBFile(files[0]) {
+		return idx.indexVOBSet(files, totalSize, progress)
+	}
+
 	var processedSize int64
 
 	// Process each file
@@ -289,4 +293,83 @@ func (idx *Indexer) indexMPEGPSFile(fileIndex uint16, path string, size int64, p
 // Index returns the built index. Must call Build first.
 func (idx *Indexer) Index() *Index {
 	return idx.index
+}
+
+// indexVOBSet indexes the VOBs of a VIDEO_TS folder as one stream (see vobSet).
+// Every file is parsed and checksummed first, since a file's position in the
+// set's streams depends on the sizes of the files before it.
+func (idx *Indexer) indexVOBSet(files []string, totalSize int64, progress ProgressFunc) error {
+	report := func(done int64) {
+		if progress != nil {
+			progress(done, totalSize)
+		}
+	}
+
+	// Parsing and checksumming all files is the first two thirds of the
+	// progress; hash indexing is the last third.
+	parts := make([]*MPEGPSParser, len(files))
+	sizes := make([]int64, len(files))
+	var processedSize int64
+	for i, relPath := range files {
+		fullPath := filepath.Join(idx.sourceDir, relPath)
+		mmapFile, err := mmap.Open(fullPath)
+		if err != nil {
+			return fmt.Errorf("index file %s: mmap open: %w", relPath, err)
+		}
+		idx.index.MmapFiles = append(idx.index.MmapFiles, mmapFile)
+		size := int64(len(mmapFile.Data()))
+		sizes[i] = size
+
+		parser := NewMPEGPSParser(mmapFile.Data())
+		if err := parser.ParseWithProgress(func(processed, _ int64) {
+			report(2 * (processedSize + processed/2) / 3)
+		}); err != nil {
+			return fmt.Errorf("index file %s: parse MPEG-PS: %w", relPath, err)
+		}
+		checksum := checksumWithProgress(mmapFile.Data(), func(processed int64) {
+			report(2 * (processedSize + size/2 + processed/2) / 3)
+		})
+		parts[i] = parser
+		idx.index.FileESReaders = append(idx.index.FileESReaders, parser)
+		idx.index.Files = append(idx.index.Files, File{
+			RelativePath: relPath,
+			Size:         size,
+			Checksum:     checksum,
+		})
+		processedSize += size
+	}
+
+	set := newVOBSet(parts)
+	idx.index.ESReaders = []ESReader{set}
+
+	var indexedSize int64
+	for i, parser := range parts {
+		view := vobPartView{MPEGPSParser: parser, set: set, part: i}
+		base := 2*totalSize/3 + indexedSize/3
+		if parser.TotalESSize(true) > 0 {
+			esSize := set.TotalESSize(true) - view.esBase(true, 0)
+			if err := idx.indexESData(0, view, true, esSize, func(fileOffset int64) {
+				report(base + fileOffset/3)
+			}); err != nil {
+				return fmt.Errorf("index file %s: index video ES: %w", files[i], err)
+			}
+		}
+		for _, subStreamID := range parser.AudioSubStreams() {
+			if parser.AudioSubStreamESSize(subStreamID) == 0 {
+				continue
+			}
+			esSize := set.AudioSubStreamESSize(subStreamID) - view.esBase(false, subStreamID)
+			finder := FindAudioSyncPoints
+			if parser.IsLPCMSubStream(subStreamID) {
+				finder = FindLPCMIndexSyncPoints
+			}
+			if err := idx.indexSubStream(0, view, subStreamID, esSize, finder); err != nil {
+				return fmt.Errorf("index file %s: index audio sub-stream 0x%02X: %w", files[i], subStreamID, err)
+			}
+		}
+		indexedSize += sizes[i]
+		report(2*totalSize/3 + indexedSize/3)
+	}
+	report(totalSize)
+	return nil
 }

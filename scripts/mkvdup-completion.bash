@@ -117,7 +117,7 @@ _mkvdup() {
 
         batch-create)
             # batch-create [options] <manifest.yaml>
-            local batch_create_opts="--warn-threshold --skip-codec-mismatch"
+            local batch_create_opts="--warn-threshold --skip-codec-mismatch --json --report-json"
             if [[ "$cur" == -* ]]; then
                 COMPREPLY=($(compgen -W "$batch_create_opts $global_opts" -- "$cur"))
                 return
@@ -125,6 +125,10 @@ _mkvdup() {
             case "$prev" in
                 --warn-threshold)
                     # Numeric value; no useful completion to offer
+                    return
+                    ;;
+                --report-json)
+                    _filedir
                     return
                     ;;
             esac
@@ -184,7 +188,7 @@ _mkvdup() {
 
         info)
             # info [--hide-unused-files] <dedup-file>
-            local info_opts="--hide-unused-files"
+            local info_opts="--hide-unused-files --json"
             if [[ "$cur" == -* ]]; then
                 COMPREPLY=($(compgen -W "$info_opts $global_opts" -- "$cur"))
             else
@@ -193,7 +197,11 @@ _mkvdup() {
             ;;
 
         verify)
-            # verify <dedup-file> <source-dir> <original-mkv>
+            # verify [--json] <dedup-file> <source-dir> <original-mkv>
+            if [[ "$cur" == -* ]]; then
+                COMPREPLY=($(compgen -W "--json $global_opts" -- "$cur"))
+                return
+            fi
             _filedir
             ;;
 
@@ -204,7 +212,7 @@ _mkvdup() {
 
         check)
             # check <dedup-file> <source-dir> [--source-checksums]
-            local check_opts="--source-checksums"
+            local check_opts="--source-checksums --json"
             if [[ "$cur" == -* ]]; then
                 COMPREPLY=($(compgen -W "$check_opts $global_opts" -- "$cur"))
                 return
@@ -214,7 +222,7 @@ _mkvdup() {
 
         stats)
             # stats [options] <config.yaml...>
-            local stats_opts="--config-dir"
+            local stats_opts="--config-dir --json"
             if [[ "$cur" == -* ]]; then
                 COMPREPLY=($(compgen -W "$stats_opts $global_opts" -- "$cur"))
                 return

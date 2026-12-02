@@ -23,12 +23,26 @@ This system deduplicates MKV files ripped from DVDs or Blu-rays against their so
 | Type | Structure | Container Format |
 |------|-----------|------------------|
 | DVD | Single `.iso` file (ISO 9660) | VOB (MPEG-PS) |
+| DVD folder | Directory with VIDEO_TS structure | VOB (MPEG-PS) |
 | Blu-ray | Directory with BDMV structure | M2TS (MPEG-TS) |
 | Blu-ray ISO | Single `.iso` file (UDF) | M2TS (MPEG-TS) |
 
 All source types are referenced via a **source directory** which contains either:
 - A single ISO file — DVD (ISO 9660) or Blu-ray (UDF)
+- A decrypted DVD backup directory structure (`VIDEO_TS/*.IFO`, `*.VOB`), or a
+  `VIDEO_TS` directory itself
 - A Blu-ray backup directory structure (BDMV/STREAM/*.m2ts)
+
+A source directory holds one kind of source. One that holds more (an ISO beside
+a BDMV or VIDEO_TS folder, or DVD and Blu-ray ISOs together) is rejected rather
+than guessed at.
+
+A DVD folder's VOB files are separate source files in the dedup file, but the
+indexer presents them to the matcher as one continuous stream per track — for
+the title VOBs, the same stream an ISO of the disc yields — and the matcher splits each match at
+VOB boundaries into per-file entries. Matching is therefore unaffected by how
+the disc is split into files, while everything after matching (file format,
+reader, FUSE) sees ordinary per-file entries.
 
 ## Architecture
 
@@ -118,7 +132,7 @@ All source types are referenced via a **source directory** which contains either
 │        ▼           ▼           ▼                                    │
 │   ┌─────────┐ ┌─────────┐ ┌─────────┐                              │
 │   │   DVD   │ │ Blu-ray │ │ BD ISO  │                               │
-│   │  (ISO)  │ │  (dir)  │ │ (UDF)   │                               │
+│   │(ISO/dir)│ │  (dir)  │ │ (UDF)   │                               │
 │   └────┬────┘ └────┬────┘ └────┬────┘                               │
 │        │           │           │                                    │
 │        ▼           ▼           ▼                                    │

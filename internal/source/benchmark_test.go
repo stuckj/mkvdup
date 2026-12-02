@@ -3,6 +3,8 @@ package source
 import (
 	"math/rand/v2"
 	"testing"
+
+	"github.com/stuckj/mkvdup/internal/source/dvdtest"
 )
 
 // createVideoDataWithStartCodes creates test data with video start codes (00 00 01 XX)
@@ -126,5 +128,118 @@ func BenchmarkFindAllSyncPoints_Large(b *testing.B) {
 		if len(offsets) == 0 {
 			b.Fatal("expected to find sync points")
 		}
+	}
+}
+
+// BenchmarkHintedByteRead measures the matcher's per-byte read path, reading
+// each stream sequentially through a single-file parser and through a vobSet
+// of four files over the same disc. The two should cost about the same.
+func BenchmarkHintedByteRead(b *testing.B) {
+	disc := dvdtest.Build(dvdtest.Options{Seed: 8, VideoFrames: 2000, AC3Frames: 4000, LPCMBytes: 4_000_000})
+	whole := NewMPEGPSParser(disc.Stream())
+	if err := whole.Parse(); err != nil {
+		b.Fatal(err)
+	}
+	n := len(disc.Packs) / 4
+	var parts []*MPEGPSParser
+	for _, f := range disc.Split(n, n, n) {
+		p := NewMPEGPSParser(f)
+		if err := p.Parse(); err != nil {
+			b.Fatal(err)
+		}
+		parts = append(parts, p)
+	}
+	set := newVOBSet(parts)
+
+	type hinted interface {
+		ReadESByteWithHint(esOffset int64, isVideo bool, rangeHint int) (byte, int, bool)
+		ReadAudioByteWithHint(subStreamID byte, esOffset int64, rangeHint int) (byte, int, bool)
+	}
+	readers := []struct {
+		name string
+		r    hinted
+	}{{"parser", whole}, {"vobset", set}}
+	streams := []struct {
+		name string
+		id   byte
+		size int64
+	}{
+		{"video", 0, whole.TotalESSize(true)},
+		{"ac3", dvdtest.AC3SubStream, whole.AudioSubStreamESSize(dvdtest.AC3SubStream)},
+		{"lpcm", dvdtest.LPCMSubStream, whole.AudioSubStreamESSize(dvdtest.LPCMSubStream) &^ 1},
+	}
+	for _, st := range streams {
+		for _, rd := range readers {
+			b.Run(st.name+"/"+rd.name, func(b *testing.B) {
+				hint := -1
+				var ok bool
+				for i := 0; i < b.N; i++ {
+					off := int64(i) % st.size
+					if st.name == "video" {
+						_, hint, ok = rd.r.ReadESByteWithHint(off, true, hint)
+					} else {
+						_, hint, ok = rd.r.ReadAudioByteWithHint(st.id, off, hint)
+					}
+					if !ok {
+						b.Fatalf("read at %d failed", off)
+					}
+				}
+			})
+		}
+	}
+}
+
+// BenchmarkESRead measures the short reads the matcher makes to verify each
+// candidate match, at random offsets, through a single-file parser and
+// through a vobSet of four files over the same disc.
+func BenchmarkESRead(b *testing.B) {
+	disc := dvdtest.Build(dvdtest.Options{Seed: 8, VideoFrames: 2000, AC3Frames: 4000, LPCMBytes: 4_000_000})
+	whole := NewMPEGPSParser(disc.Stream())
+	if err := whole.Parse(); err != nil {
+		b.Fatal(err)
+	}
+	n := len(disc.Packs) / 4
+	var parts []*MPEGPSParser
+	for _, f := range disc.Split(n, n, n) {
+		p := NewMPEGPSParser(f)
+		if err := p.Parse(); err != nil {
+			b.Fatal(err)
+		}
+		parts = append(parts, p)
+	}
+	set := newVOBSet(parts)
+
+	type esReader interface {
+		ReadESData(esOffset int64, size int, isVideo bool) ([]byte, error)
+		ReadAudioSubStreamData(subStreamID byte, esOffset int64, size int) ([]byte, error)
+	}
+	const readLen = 64
+	rng := rand.New(rand.NewPCG(3, 4))
+	videoOffs := make([]int64, 4096)
+	audioOffs := make([]int64, 4096)
+	for i := range videoOffs {
+		videoOffs[i] = rng.Int64N(whole.TotalESSize(true) - readLen)
+		audioOffs[i] = rng.Int64N(whole.AudioSubStreamESSize(dvdtest.AC3SubStream) - readLen)
+	}
+	for _, rd := range []struct {
+		name string
+		r    esReader
+	}{{"parser", whole}, {"vobset", set}} {
+		b.Run("video/"+rd.name, func(b *testing.B) {
+			b.ReportAllocs()
+			for i := 0; i < b.N; i++ {
+				if _, err := rd.r.ReadESData(videoOffs[i%len(videoOffs)], readLen, true); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
+		b.Run("ac3/"+rd.name, func(b *testing.B) {
+			b.ReportAllocs()
+			for i := 0; i < b.N; i++ {
+				if _, err := rd.r.ReadAudioSubStreamData(dvdtest.AC3SubStream, audioOffs[i%len(audioOffs)], readLen); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
 	}
 }

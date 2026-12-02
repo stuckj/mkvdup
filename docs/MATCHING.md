@@ -21,10 +21,15 @@ The matching process involves five stages:
 
 The source type is detected by scanning the directory structure:
 - **DVD**: Contains `*.iso` file(s) with ISO 9660 filesystem
+- **DVD (directory)**: Contains `VIDEO_TS/*.IFO`, or is a `VIDEO_TS` directory (holds `VIDEO_TS.IFO`); names match case-insensitively. Every non-empty `*.VOB` is a source file, in name order (`VIDEO_TS.VOB`, then each title set's `VTS_nn_0.VOB`, `VTS_nn_1.VOB`, ...)
 - **Blu-ray (directory)**: Contains `BDMV/STREAM/*.m2ts` files
 - **Blu-ray (ISO)**: Contains `*.iso` file(s) with UDF filesystem
 
 For ISO files, detection first attempts ISO 9660 (DVD). If the ISO does not contain a valid ISO 9660 primary volume descriptor, it falls back to UDF parsing for Blu-ray ISOs.
+
+A directory that matches more than one of these (for example an ISO next to a `BDMV` or `VIDEO_TS` folder, or a DVD ISO and a Blu-ray ISO) is rejected with an error naming what was found.
+
+For codec pre-checks, a DVD folder's `VTS_nn_0.IFO` files are read directly, falling back to scanning the start of each `VTS_nn_1.VOB`.
 
 ### Codec Detection
 
@@ -76,6 +81,14 @@ File offset:          47                            1314
 ```
 
 The parser maintains a mapping of ES offsets to file offsets for each PES payload range.
+
+### DVD folders: one stream across VOB files
+
+In a `VIDEO_TS` folder a title set's video is split across `VTS_nn_1.VOB` … `VTS_nn_N.VOB`, and frames and audio frames run across those file boundaries. Indexing each VOB as an independent stream would cut every match at a boundary.
+
+Instead, each VOB is parsed on its own — VOB files split on 2048-byte pack boundaries, and user_data filtering and audio header stripping work one PES payload at a time — and a composite reader (`vobSet`) joins the per-file streams into one ES per track. For the title VOBs that stream holds the same bytes as the parser yields for an ISO of the same disc, so matches are the same as for the ISO. The two differ only where the ISO parse goes wrong: an ISO also holds the IFO and BUP files between VOBs, and the parser can read bytes of an IFO as a packet header whose length runs into the next VOB, usually a title set's menu VOB (`VTS_nn_0.VOB`), losing that VOB's first few kilobytes and adding IFO bytes to the stream. Parsed on its own, each VOB is free of this.
+
+After matching, each matched region is split at VOB boundaries into entries that reference one VOB at that file's own ES offset. From there on (ES-to-raw conversion, LPCM range maps, the reader and FUSE) a VOB is an ordinary source file. The one exception is 16-bit LPCM: the reader byte-swaps pairs aligned to each entry's start, so where a boundary falls at an odd distance from the start of an LPCM match, the 2-byte pair that straddles it is stored in the delta.
 
 ## ES-Aware Indexing (Blu-ray)
 

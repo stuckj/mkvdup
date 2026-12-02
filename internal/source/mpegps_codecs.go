@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"strings"
 )
 
@@ -12,7 +13,7 @@ import (
 func detectDVDCodecs(index *Index) (*SourceCodecs, error) {
 	codecs := &SourceCodecs{}
 
-	for _, esReader := range index.ESReaders {
+	for _, esReader := range index.PerFileESReaders() {
 		parser, ok := esReader.(*MPEGPSParser)
 		if !ok {
 			continue
@@ -224,4 +225,87 @@ func findContentVOBs(f *os.File) []isoFileExtent {
 		}
 	}
 	return vobs
+}
+
+// detectDVDCodecsFromFolder detects codecs from a VIDEO_TS folder, reading each
+// title set's VTS_nn_0.IFO and falling back to scanning the start of each
+// VTS_nn_1.VOB, as detectDVDCodecsFromFile does inside an ISO.
+func detectDVDCodecsFromFolder(vtsDir string) (*SourceCodecs, error) {
+	entries, err := os.ReadDir(vtsDir)
+	if err != nil {
+		return nil, fmt.Errorf("read VIDEO_TS folder: %w", err)
+	}
+	var ifos, vobs []string
+	for _, e := range entries {
+		if e.IsDir() {
+			continue
+		}
+		name := strings.ToUpper(e.Name())
+		if !strings.HasPrefix(name, "VTS_") || len(name) != 12 {
+			continue
+		}
+		switch {
+		case name[7] == '0' && strings.HasSuffix(name, ".IFO"):
+			ifos = append(ifos, filepath.Join(vtsDir, e.Name()))
+		case name[7] == '1' && strings.HasSuffix(name, ".VOB"):
+			vobs = append(vobs, filepath.Join(vtsDir, e.Name()))
+		}
+	}
+
+	merged := &SourceCodecs{}
+	anySuccess := false
+	for _, path := range ifos {
+		data, err := readFilePrefix(path, 0x244)
+		if err != nil {
+			continue
+		}
+		codecs, err := parseDVDIFOCodecs(data)
+		if err != nil {
+			continue
+		}
+		mergeSourceCodecs(merged, codecs)
+		anySuccess = true
+	}
+	if anySuccess {
+		return merged, nil
+	}
+
+	var lastErr error
+	for _, path := range vobs {
+		f, err := os.Open(path)
+		if err != nil {
+			lastErr = err
+			continue
+		}
+		codecs, err := scanDVDRegion(f, 0)
+		f.Close()
+		if err != nil {
+			lastErr = err
+			continue
+		}
+		mergeSourceCodecs(merged, codecs)
+		anySuccess = true
+	}
+	if !anySuccess {
+		if lastErr != nil {
+			return nil, fmt.Errorf("no DVD codecs detected in %s: %w", vtsDir, lastErr)
+		}
+		return nil, fmt.Errorf("no title set IFO or VOB files in %s", vtsDir)
+	}
+	return merged, nil
+}
+
+// readFilePrefix reads up to n bytes from the start of a file.
+func readFilePrefix(path string, n int) ([]byte, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	buf := make([]byte, n)
+	read, err := io.ReadFull(f, buf)
+	if err == io.ErrUnexpectedEOF || err == io.EOF {
+		return buf[:read], nil
+	}
+	return buf, err
 }

@@ -2,6 +2,8 @@ package source
 
 import (
 	"testing"
+
+	"github.com/stuckj/mkvdup/internal/source/dvdtest"
 )
 
 func TestRawRangesForESRegion_SingleRange(t *testing.T) {
@@ -611,5 +613,36 @@ func TestReadESByteWithHint_OutOfBounds(t *testing.T) {
 	_, _, ok := p.ReadESByteWithHint(1000, true, 0)
 	if ok {
 		t.Error("expected failure for out of bounds ES offset")
+	}
+}
+
+// A packet that runs past a 4 MB parse chunk must not have its payload
+// scanned for start codes when the next chunk begins.
+func TestParse_ChunkBoundaryDoesNotRescanPayload(t *testing.T) {
+	disc := dvdtest.Build(dvdtest.Options{Seed: 4, VideoFrames: 1400, AC3Frames: 10, LPCMBytes: 2000})
+	data := disc.Stream()
+	// The second chunk ends 3 bytes before this offset, and used to resume
+	// 6 bytes before it, inside the payload of the pack ending here.
+	const packEnd = 2048 * 4096
+	if len(data) < packEnd+2048 {
+		t.Fatalf("stream is only %d bytes", len(data))
+	}
+	last := data[packEnd-2048 : packEnd]
+	if pesLen := int(last[18])<<8 | int(last[19]); 14+6+pesLen != 2048 {
+		t.Fatalf("pack before %d is padded; the fake start code would not be in a payload", packEnd)
+	}
+	copy(data[packEnd-6:], []byte{0, 0, 1, 0xE0, 0x07, 0xFF})
+
+	p := NewMPEGPSParser(data)
+	if err := p.Parse(); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := len(p.Packets()), len(disc.Packs); got != want {
+		t.Errorf("parsed %d packets from %d packs", got, want)
+	}
+	for _, pkt := range p.Packets() {
+		if pkt.Offset == packEnd-6 {
+			t.Fatalf("payload bytes at %d parsed as a packet", pkt.Offset)
+		}
 	}
 }

@@ -407,6 +407,7 @@ func (m *Matcher) Match(mkvPath string, packets []mkv.Packet, tracks []mkv.Track
 
 	// Merge overlapping regions and build final entries
 	m.mergeRegions()
+	m.splitRegionsByFile()
 	var buildErr error
 	result.Entries, result.DeltaFile, buildErr = m.buildEntries()
 	if buildErr != nil {

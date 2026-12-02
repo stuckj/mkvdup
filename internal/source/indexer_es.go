@@ -28,6 +28,7 @@ func (idx *Indexer) indexESData(fileIndex uint16, parser esDataProvider, isVideo
 	}
 
 	dataSize := parser.DataSize()
+	esBase := esBaseOf(parser, isVideo, 0)
 	syncPointCount := 0
 	var indexFastPath, indexSlowPath, indexSkipped int
 
@@ -59,7 +60,7 @@ func (idx *Indexer) indexESData(fileIndex uint16, parser esDataProvider, isVideo
 
 				idx.index.HashToLocations[hash] = append(idx.index.HashToLocations[hash], Location{
 					FileIndex: fileIndex,
-					Offset:    syncESOffset,
+					Offset:    esBase + syncESOffset,
 					IsVideo:   isVideo,
 				})
 				syncPointCount++
@@ -75,7 +76,7 @@ func (idx *Indexer) indexESData(fileIndex uint16, parser esDataProvider, isVideo
 
 				idx.index.HashToLocations[hash] = append(idx.index.HashToLocations[hash], Location{
 					FileIndex: fileIndex,
-					Offset:    syncESOffset,
+					Offset:    esBase + syncESOffset,
 					IsVideo:   isVideo,
 				})
 				syncPointCount++
@@ -117,6 +118,7 @@ func (idx *Indexer) indexSubStream(fileIndex uint16, parser esDataProvider, subS
 	}
 
 	dataSize := parser.DataSize()
+	esBase := esBaseOf(parser, false, subStreamID)
 	isLPCM := parser.IsLPCMSubStream(subStreamID)
 
 	// Iterate through each PES payload range (zero-copy when within one region)
@@ -148,7 +150,7 @@ func (idx *Indexer) indexSubStream(fileIndex uint16, parser esDataProvider, subS
 
 				idx.index.HashToLocations[hash] = append(idx.index.HashToLocations[hash], Location{
 					FileIndex:        fileIndex,
-					Offset:           syncESOffset,
+					Offset:           esBase + syncESOffset,
 					IsVideo:          false,
 					AudioSubStreamID: subStreamID,
 				})
@@ -162,7 +164,7 @@ func (idx *Indexer) indexSubStream(fileIndex uint16, parser esDataProvider, subS
 
 				idx.index.HashToLocations[hash] = append(idx.index.HashToLocations[hash], Location{
 					FileIndex:        fileIndex,
-					Offset:           syncESOffset,
+					Offset:           esBase + syncESOffset,
 					IsVideo:          false,
 					AudioSubStreamID: subStreamID,
 				})

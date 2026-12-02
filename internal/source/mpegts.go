@@ -28,6 +28,9 @@ type MPEGTSParser struct {
 	videoRanges         []PESPayloadRange
 	filteredVideoRanges []PESPayloadRange // excludes user_data for MPEG-2 only
 	audioBySubStream    map[byte][]PESPayloadRange
+	// audioTable mirrors audioBySubStream for ReadAudioByteWithHint; nil
+	// until parsing completes.
+	audioTable *subStreamTable
 
 	// Audio PID → sub-stream ID mapping
 	audioSubStreams []byte             // sequential IDs: 0, 1, 2, ...
@@ -191,7 +194,13 @@ func (p *MPEGTSParser) ReadESByteWithHint(esOffset int64, isVideo bool, rangeHin
 
 // ReadAudioByteWithHint reads a single byte from an audio sub-stream with a range hint.
 func (p *MPEGTSParser) ReadAudioByteWithHint(subStreamID byte, esOffset int64, rangeHint int) (byte, int, bool) {
-	return readByteWithHint(p.data, p.multiRegion, p.size, p.audioBySubStream[subStreamID], esOffset, rangeHint)
+	var ranges []PESPayloadRange
+	if p.audioTable != nil {
+		ranges = p.audioTable.ranges[subStreamID]
+	} else {
+		ranges = p.audioBySubStream[subStreamID]
+	}
+	return readByteWithHint(p.data, p.multiRegion, p.size, ranges, esOffset, rangeHint)
 }
 
 // IsLPCMSubStream always returns false for MPEG-TS (LPCM is DVD-only).

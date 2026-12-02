@@ -58,6 +58,9 @@ type MPEGPSParser struct {
 	// LPCM sub-stream tracking
 	lpcmSubStreams map[byte]bool            // which sub-streams are LPCM
 	lpcmInfo       map[byte]LPCMFrameHeader // parsed header per LPCM sub-stream
+	// audioTable mirrors filteredAudioBySubStream and lpcmSubStreams for
+	// ReadAudioByteWithHint; nil until parsing completes.
+	audioTable *subStreamTable
 }
 
 // NewMPEGPSParser creates a parser for the given memory-mapped data.
@@ -105,6 +108,11 @@ func (p *MPEGPSParser) ParseWithProgress(progress MPEGPSProgressFunc) error {
 		if len(chunkData) < 4 {
 			break
 		}
+
+		// The next chunk starts 3 bytes early to catch a start code split by
+		// the boundary, or after the last packet if that runs past the chunk,
+		// so a packet's payload is never scanned for start codes.
+		resume := pos + int64(len(chunkData)) - 3
 
 		// Scan for start codes within this chunk
 		i := 0
@@ -201,13 +209,12 @@ func (p *MPEGPSParser) ParseWithProgress(progress MPEGPSProgressFunc) error {
 			// Move forward by the packet size (or 1 if unknown)
 			newPos := startCodePos + advance
 			i = int(newPos - pos)
+			if newPos > resume {
+				resume = newPos
+			}
 		}
 
-		// Move to next chunk, but back up slightly to catch start codes at boundaries
-		pos += int64(len(chunkData)) - 3
-		if pos < 0 {
-			pos = 0
-		}
+		pos = resume
 
 		// Report progress
 		if progress != nil && pos-lastProgress > 100*1024*1024 { // Every 100MB
@@ -233,6 +240,12 @@ func (p *MPEGPSParser) ParseWithProgress(progress MPEGPSProgressFunc) error {
 	}
 
 	p.filterUserData = true
+
+	p.audioTable = &subStreamTable{}
+	for id, ranges := range p.filteredAudioBySubStream {
+		p.audioTable.ranges[id] = ranges
+		p.audioTable.lpcm[id] = p.lpcmSubStreams[id]
+	}
 
 	return nil
 }
@@ -712,12 +725,18 @@ func (p *MPEGPSParser) ReadESByteWithHint(esOffset int64, isVideo bool, rangeHin
 // ReadAudioByteWithHint reads a single byte from an audio sub-stream, using a range hint.
 // For LPCM sub-streams (16-bit only), swaps even/odd byte positions to convert big-endian to little-endian.
 func (p *MPEGPSParser) ReadAudioByteWithHint(subStreamID byte, esOffset int64, rangeHint int) (byte, int, bool) {
-	if p.lpcmSubStreams[subStreamID] {
-		// Swap even/odd byte position: XOR with 1
-		swappedOffset := esOffset ^ 1
-		return readByteWithHint(p.data, nil, p.size, p.filteredAudioBySubStream[subStreamID], swappedOffset, rangeHint)
+	var ranges []PESPayloadRange
+	var lpcm bool
+	if p.audioTable != nil {
+		ranges, lpcm = p.audioTable.ranges[subStreamID], p.audioTable.lpcm[subStreamID]
+	} else {
+		ranges, lpcm = p.filteredAudioBySubStream[subStreamID], p.lpcmSubStreams[subStreamID]
 	}
-	return readByteWithHint(p.data, nil, p.size, p.filteredAudioBySubStream[subStreamID], esOffset, rangeHint)
+	if lpcm {
+		// Swap even/odd byte position: XOR with 1
+		esOffset ^= 1
+	}
+	return readByteWithHint(p.data, nil, p.size, ranges, esOffset, rangeHint)
 }
 
 // Video start codes that should be KEPT (not user_data)

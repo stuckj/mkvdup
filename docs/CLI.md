@@ -24,6 +24,9 @@ mkvdup --log-file /path/to/logfile <command> [args...]
 # Enable verbose diagnostics in log file only (not on console)
 mkvdup --log-verbose --log-file /path/to/logfile <command> [args...]
 
+# Write the result as JSON to stdout (stats, info, batch-create, verify, check)
+mkvdup --json <command> [args...]
+
 # Show help, either overall or for a specific command
 mkvdup -h
 mkvdup --help
@@ -70,6 +73,14 @@ mkvdup --log-verbose --log-file out.log create video.mkv /source/dir video.mkvdu
 - When `--verbose` is also set, `--verbose` takes precedence (diagnostics go to both stderr and log file)
 - Useful for background or headless runs where you want diagnostics captured for later review without cluttering the console
 
+**JSON mode (`--json`):**
+- Supported by `stats`, `info`, `batch-create`, `verify` and `check`; other commands reject it
+- Stdout carries a single JSON document (see [JSON Output](#json-output)); progress bars, status lines and warnings go to stderr
+- Progress bars are drawn when stderr is a terminal, so `mkvdup stats --json ... | jq` still shows progress
+- `stats` and `info` print no text in JSON mode, since the document replaces it
+- Exit codes are the same as without `--json`
+- Like the other global options, it may appear anywhere on the command line
+
 ## Commands
 
 ### create
@@ -88,8 +99,8 @@ mkvdup create --non-interactive movie.mkv /media/dvd-backups movie.mkvdup
 
 **Arguments:**
 - `<mkv-file>` — Path to the MKV file to deduplicate
-- `<source-dir>` — Directory containing source media (ISO files or BDMV folders)
-- `<output>` — Output `.mkvdup` file path
+- `<source-dir>` — Directory containing source media: an ISO file (or ISOs of one kind), a `BDMV` folder, or a `VIDEO_TS` folder (or a `VIDEO_TS` directory itself). A directory holding more than one kind of source is rejected. Symlinks are followed, but when mkvdup runs as root every source file must resolve to a path inside the source directory (the reader enforces this on every read, and indexing checks it up front); use the directory that actually holds the files rather than one with symlinks to them.
+- `<output>` — Output `.mkvdup` file path. Its directory must exist and be writable; this is checked before indexing.
 - `[name]` — Display name in FUSE mount (default: basename of mkv-file; `.mkv` extension auto-added if missing)
 
 **Options:**
@@ -121,6 +132,8 @@ mkvdup batch-create [options] <manifest.yaml>
 mkvdup batch-create episodes.yaml
 mkvdup batch-create --warn-threshold 50 episodes.yaml
 mkvdup batch-create --skip-codec-mismatch episodes.yaml
+mkvdup batch-create --json episodes.yaml > results.json
+mkvdup batch-create --report-json results.json episodes.yaml
 ```
 
 **Arguments:**
@@ -132,6 +145,8 @@ mkvdup batch-create --skip-codec-mismatch episodes.yaml
 |--------|-------------|
 | `--warn-threshold N` | Minimum space savings percentage to avoid warning (default: `75`) |
 | `--skip-codec-mismatch` | Skip MKVs with codec mismatch instead of processing them |
+| `--json` | Write per-file results as JSON to stdout ([schema](#batch-create-json)); other output goes to stderr |
+| `--report-json FILE` | Write the same JSON document to `FILE`, leaving the normal output unchanged |
 
 **Manifest format:**
 
@@ -179,10 +194,11 @@ Relative paths are resolved against the manifest file's directory.
 
 **Partial failure handling:**
 - If one file fails, processing continues for the remaining files
+- A file whose output directory is missing or not writable fails before its source is indexed
 - If indexing fails for one source, all files in that group are marked as failed and processing continues with the next source
 - If verification fails for a file, the output is renamed to `<output>.failed` and shown as FAIL in the summary
 - A summary at the end shows OK/FAIL status for each file
-- Exit code is 0 if any file succeeded (including cached outputs from prior runs) or if all files were skipped; exit code is 1 only if all processed files failed
+- Exit code is 0 if any file succeeded (including cached outputs from prior runs) or if all files were skipped; exit code is 1 only if all processed files failed. A script that needs each file's outcome should read the JSON report (`--json` or `--report-json`) rather than the exit code; there, a pre-existing output is reported as `cached`, distinct from `ok`
 
 ### mount
 
@@ -274,11 +290,16 @@ file; see [Timestamps](FUSE.md#timestamps) for details.
 Verify an existing dedup file against the original MKV.
 
 ```bash
-mkvdup verify <dedup-file> <source-dir> <original-mkv>
+mkvdup verify [options] <dedup-file> <source-dir> <original-mkv>
 
 # Example:
 mkvdup verify movie.mkvdup /media/dvd-backups original.mkv
+mkvdup verify --json movie.mkvdup /media/dvd-backups original.mkv
 ```
+
+| Option | Description |
+|--------|-------------|
+| `--json` | Write the result as JSON to stdout ([schema](#verify-json)) |
 
 ### check
 
@@ -298,6 +319,7 @@ mkvdup check --source-checksums <dedup-file> <source-dir>
 | Option | Description |
 |--------|-------------|
 | `--source-checksums` | Verify source file checksums (reads entire source files) |
+| `--json` | Write the result for each source file as JSON to stdout ([schema](#check-json)) |
 
 **Checks performed:**
 1. Dedup file integrity: index and delta internal checksums
@@ -334,6 +356,7 @@ mkvdup stats --config-dir /etc/mkvdup.d/
 | Option | Description |
 |--------|-------------|
 | `--config-dir` | Treat config argument as directory of YAML files (`.yaml`, `.yml`) |
+| `--json` | Write the statistics as JSON to stdout ([schema](#stats-json)) |
 
 **Output:**
 
@@ -428,6 +451,7 @@ mkvdup info --hide-unused-files movie.mkvdup
 | Option | Description |
 |--------|-------------|
 | `--hide-unused-files` | Hide source files not referenced by any index entry |
+| `--json` | Write the information as JSON to stdout ([schema](#info-json)) |
 
 Source files are listed with their sizes. For V7/V8 dedup files, unused source files are marked `(unused)`. Use `--hide-unused-files` to omit them entirely.
 
@@ -476,6 +500,8 @@ When multiple MKVs are provided, each source is indexed only once and all MKV ha
 - 80-100% match: Very likely the correct source
 - 40-80% match: Possible match (may be partial content or different encode settings)
 - <40% match: Unlikely to be the source
+
+A source that cannot be indexed, or an MKV that cannot be read, is reported as `ERROR` and the remaining combinations are still probed; `probe` then exits with code 1.
 
 ### reload
 
@@ -658,6 +684,184 @@ mkvdup index-source /path/to/source_dir
 mkvdup match video.mkv /path/to/source_dir
 ```
 
+## JSON Output
+
+With `--json`, `stats`, `info`, `batch-create`, `verify` and `check` write one JSON document to stdout. `batch-create --report-json FILE` writes the same document to a file.
+
+Every document starts with `schema_version` (currently `1`) and `command`. The version changes only when a field is removed or changes meaning; new fields may be added without a version change, so ignore fields you don't recognise. Sizes are in bytes, times in seconds, and percentages run from 0 to 100.
+
+If a command fails before it has anything to report (for example, the arguments are invalid or a manifest can't be read), it prints an error to stderr, writes no JSON and exits with code 1.
+
+### stats JSON
+
+```json
+{
+  "schema_version": 1,
+  "command": "stats",
+  "files": [
+    {
+      "name": "Movie.mkv",
+      "config": "/etc/mkvdup.d/movie.yaml",
+      "dedup_file": "/data/movie.mkvdup",
+      "source_dir": "/media/dvd-backups/movie",
+      "source_type": "DVD",
+      "source_files": 9,
+      "index_entries": 2139988,
+      "mkv_size": 3420000000,
+      "dedup_size": 52700000,
+      "savings_bytes": 3367300000,
+      "savings_percent": 98.46
+    }
+  ],
+  "totals": {
+    "files": 1,
+    "failed": 0,
+    "mkv_size": 3420000000,
+    "dedup_size": 52700000,
+    "savings_bytes": 3367300000,
+    "savings_percent": 98.46,
+    "unique_sources": 1
+  }
+}
+```
+
+`source_type` is `DVD`, `Blu-ray` or `Unknown`. A file that cannot be read, or a config that fails to load, still appears in `files`, with an `error` field; only its name and path fields are meaningful, and it is counted in `totals.failed` and left out of the other totals. `config` is the config file as given on the command line, or as found under `--config-dir`.
+
+### info JSON
+
+```json
+{
+  "schema_version": 1,
+  "command": "info",
+  "dedup_file": "movie.mkvdup",
+  "format_version": 7,
+  "creator_version": "mkvdup 1.10.0",
+  "mkv_size": 3420000000,
+  "mkv_checksum": "1f2e3d4c5b6a7980",
+  "dedup_size": 52700000,
+  "savings_bytes": 3367300000,
+  "savings_percent": 98.46,
+  "source_type": "DVD",
+  "uses_es_offsets": false,
+  "has_range_maps": false,
+  "source_file_count": 2,
+  "index_entries": 2139988,
+  "delta_size": 1500000,
+  "source_files": [
+    { "path": "VIDEO_TS/VTS_01_1.VOB", "size": 1073709056, "used": true },
+    { "path": "VIDEO_TS/VTS_01_2.VOB", "size": 1073709056, "used": false }
+  ]
+}
+```
+
+`creator_version` is empty for files written before 0.9.0. `used` is left out for dedup files older than format V7/V8, which do not record it. `--hide-unused-files` also filters `source_files`; `source_file_count` always counts all of them.
+
+### batch-create JSON
+
+```json
+{
+  "schema_version": 1,
+  "command": "batch-create",
+  "manifest": "episodes.yaml",
+  "files": [
+    {
+      "mkv": "/media/rips/episode1.mkv",
+      "output": "/data/episode1.mkvdup",
+      "name": "Show/S01/Episode 1",
+      "source_dir": "/media/dvd-backups/disc1",
+      "status": "ok",
+      "verification": "passed",
+      "mkv_size": 1200000000,
+      "dedup_size": 20000000,
+      "savings_bytes": 1180000000,
+      "savings_percent": 98.33,
+      "matched_bytes": 1199000000,
+      "unmatched_bytes": 1000000,
+      "timings": {
+        "parse_seconds": 2.1,
+        "match_seconds": 41.7,
+        "write_seconds": 0.9,
+        "verify_seconds": 6.3,
+        "total_seconds": 53.4
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_dir": "/media/dvd-backups/disc1",
+      "files": 1,
+      "indexed": true,
+      "index_seconds": 28.2
+    }
+  ],
+  "totals": {
+    "files": 1,
+    "ok": 1,
+    "cached": 0,
+    "failed": 0,
+    "verify_failed": 0,
+    "skipped_codec_mismatch": 0,
+    "mkv_size": 1200000000,
+    "dedup_size": 20000000,
+    "savings_bytes": 1180000000,
+    "savings_percent": 98.33,
+    "index_seconds": 28.2,
+    "total_seconds": 82.0
+  }
+}
+```
+
+`files` follows manifest order. `status` is one of:
+
+| Status | Meaning | `verification` |
+|--------|---------|----------------|
+| `ok` | Dedup file written and verified | `passed` |
+| `verify-failed` | Written, but reconstruction did not match the MKV; `output` is the renamed `.mkvdup.failed` file and `error` says why | `failed` |
+| `cached` | The output already existed, so nothing was done for this MKV. Sizes describe the existing file; it says nothing about whether it matches this MKV | `not_run` |
+| `failed` | An error stopped processing (`error` says why), including failure to index the file's source directory | `not_run` |
+| `skipped-codec-mismatch` | Skipped by `--skip-codec-mismatch` | `not_run` |
+
+Sizes, savings and matched bytes are filled in for `ok`, `verify-failed` and `cached` files and are zero otherwise. `timings` is present for files that were processed; a phase that was not reached is 0, and the phases need not add up to `total_seconds`, which also covers codec checks and the MKV checksum. `sources` lists each source directory once, with the time spent indexing it; `indexed` is false when all of its files were skipped or indexing failed (then `error` is set). The size and savings totals cover `ok` and `cached` files.
+
+### verify JSON
+
+```json
+{
+  "schema_version": 1,
+  "command": "verify",
+  "dedup_file": "movie.mkvdup",
+  "source_dir": "/media/dvd-backups",
+  "mkv": "original.mkv",
+  "status": "failed",
+  "error": "data mismatch at offset 1048576",
+  "mismatch_offset": 1048576
+}
+```
+
+`status` is `passed` or `failed`. `mismatch_offset` is present when the reconstruction differs from the MKV; other failures (a missing source file, a damaged dedup file) only set `error`. The exit code is 1 on failure, as without `--json`.
+
+### check JSON
+
+```json
+{
+  "schema_version": 1,
+  "command": "check",
+  "dedup_file": "movie.mkvdup",
+  "source_dir": "/media/dvd-backups",
+  "status": "failed",
+  "integrity": "ok",
+  "source_checksums": true,
+  "source_files": [
+    { "path": "VIDEO_TS/VTS_01_1.VOB", "size": 1073709056, "status": "ok", "checksum": "ok" },
+    { "path": "VIDEO_TS/VTS_01_2.VOB", "size": 1073709056, "actual_size": 524288, "status": "size_mismatch", "checksum": "not_checked" }
+  ],
+  "errors": 1,
+  "error": "check FAILED: 1 error found"
+}
+```
+
+`integrity` is `ok`, `failed` or `not_checked` (the dedup file could not be opened). A source file's `status` is `ok`, `missing`, `size_mismatch`, `checksum_mismatch` or `error`, and `checksum` is `ok`, `mismatch`, `error` or `not_checked`; checksums are only computed with `--source-checksums` and when every file passed the size check. `actual_size` is present for `size_mismatch`.
+
 ## Exit Codes
 
 | Code | Meaning |
@@ -707,7 +911,7 @@ Phase 3/6: Parsing MKV file...
 Phase 3/6: Parsing MKV file... done (00:00:27)
 ```
 
-Use `--no-progress` to disable progress bars manually (phase labels and completion times are still shown). Use `--quiet` to suppress all informational output on stdout. Use `--log-file PATH` to capture output to a file (always uses non-TTY milestone style, written even when `--quiet` is set).
+Use `--no-progress` to disable progress bars manually (phase labels and completion times are still shown). Use `--quiet` to suppress all informational output on stdout. With `--json`, all of this output goes to stderr instead, and progress bars follow whether stderr is a terminal. Use `--log-file PATH` to capture output to a file (always uses non-TTY milestone style, written even when `--quiet` is set).
 
 ## Warning Threshold
 

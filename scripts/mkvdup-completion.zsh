@@ -31,6 +31,8 @@ _mkvdup_batch_create() {
         '--version[Show version]' \
         '--warn-threshold=[Minimum space savings percentage to avoid warning]:percentage' \
         '--skip-codec-mismatch[Skip MKVs with codec mismatch instead of processing them]' \
+        '--json[Write per-file results as JSON to stdout]' \
+        '--report-json[Write per-file results as JSON to a file]: :_files' \
         '1:Manifest file:_files -g "*.y(a|)ml(-.)"'
 }
 
@@ -85,6 +87,7 @@ _mkvdup_info() {
         '(-h --help)'{-h,--help}'[Show help]' \
         '--version[Show version]' \
         '--hide-unused-files[Hide unused source files]' \
+        '--json[Write the information as JSON to stdout]' \
         '1:Dedup file:_files -g "*.mkvdup(-.)"'
 }
 
@@ -97,6 +100,7 @@ _mkvdup_verify() {
         '--log-verbose[Enable verbose output in log file only]' \
         '(-h --help)'{-h,--help}'[Show help]' \
         '--version[Show version]' \
+        '--json[Write the result as JSON to stdout]' \
         '1:Dedup file:_files -g "*.mkvdup(-.)"' \
         '2:Source directory:_files -/' \
         '3:Original MKV:_files -g "*.mkv(-.)"'
@@ -126,6 +130,7 @@ _mkvdup_check() {
         '(-h --help)'{-h,--help}'[Show help]' \
         '--version[Show version]' \
         '--source-checksums[Verify source file checksums]' \
+        '--json[Write the result as JSON to stdout]' \
         '1:Dedup file:_files -g "*.mkvdup(-.)"' \
         '2:Source directory:_files -/'
 }
@@ -140,6 +145,7 @@ _mkvdup_stats() {
         '(-h --help)'{-h,--help}'[Show help]' \
         '--version[Show version]' \
         '--config-dir[Treat config argument as directory of YAML files]' \
+        '--json[Write the statistics as JSON to stdout]' \
         '*:Config files:_files -g "*.y(a|)ml(-.)"'
 }
 
@@ -264,6 +270,7 @@ _mkvdup() {
         '--log-verbose[Enable verbose output in log file only]' \
         '(-h --help)'{-h,--help}'[Show help]' \
         '--version[Show version]' \
+        '--json[Write the result as JSON (stats, info, batch-create, verify, check)]' \
         '1:command:->command' \
         '*::arg:->args'
 

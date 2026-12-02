@@ -26,7 +26,8 @@ var logFile *os.File
 //
 // When showProgress is false (non-TTY), milestone percentages are printed at
 // 10% intervals so redirected logs still show progress.
-// When quiet is true, nothing is printed to stdout (log file still receives output).
+// Output goes to infoOut (stdout, or stderr under --json). When quiet is
+// true, nothing is printed there (the log file still receives output).
 type progressBar struct {
 	prefix        string
 	total         int64
@@ -51,7 +52,7 @@ func newProgressBar(prefix string, total int64, unit string) *progressBar {
 		startTime: time.Now(),
 	}
 	if !quiet {
-		fmt.Println(prefix)
+		fmt.Fprintln(infoOut(), prefix)
 	}
 	if logFile != nil {
 		fmt.Fprintln(logFile, prefix)
@@ -66,7 +67,7 @@ func (p *progressBar) Update(processed int64) {
 	}
 	p.processed = processed
 
-	// Milestone progress for non-TTY stdout and/or log file
+	// Milestone progress when bars are off, and/or for the log file
 	if (!showProgress && !quiet) || logFile != nil {
 		p.updateMilestone()
 	}
@@ -83,7 +84,7 @@ func (p *progressBar) Update(processed int64) {
 }
 
 // updateMilestone prints percentage milestones at 10% intervals.
-// Output goes to stdout (when non-TTY) and/or the log file.
+// Output goes to infoOut (when not drawing bars) and/or the log file.
 func (p *progressBar) updateMilestone() {
 	if p.total <= 0 {
 		return
@@ -103,7 +104,7 @@ func (p *progressBar) updateMilestone() {
 	line := fmt.Sprintf("  %d%% (%s)\n", milestone*10, formatDuration(elapsed))
 
 	if !showProgress && !quiet {
-		fmt.Print(line)
+		fmt.Fprint(infoOut(), line)
 	}
 	if logFile != nil {
 		fmt.Fprint(logFile, line)
@@ -120,7 +121,7 @@ func (p *progressBar) Cancel() {
 	p.done = true
 	if !quiet && showProgress {
 		// Clear partial bar line and move to next line
-		fmt.Print("\r\033[2K\n")
+		fmt.Fprint(infoOut(), "\r\033[2K\n")
 	}
 }
 
@@ -135,9 +136,9 @@ func (p *progressBar) Finish() {
 	if !quiet {
 		if showProgress {
 			// Clear the bar line, move up, and overwrite the prefix line with completion
-			fmt.Printf("\r\033[2K\033[A\r\033[2K%s done (%s)\n", p.prefix, formatDuration(elapsed))
+			fmt.Fprintf(infoOut(), "\r\033[2K\033[A\r\033[2K%s done (%s)\n", p.prefix, formatDuration(elapsed))
 		} else {
-			fmt.Printf("%s done (%s)\n", p.prefix, formatDuration(elapsed))
+			fmt.Fprintf(infoOut(), "%s done (%s)\n", p.prefix, formatDuration(elapsed))
 		}
 	}
 	if logFile != nil {
@@ -177,7 +178,7 @@ func (p *progressBar) draw() {
 
 	line := fmt.Sprintf("  [%s] %3.0f%%  %s  ETA: %s", bar, pct*100, stats, eta)
 
-	fmt.Printf("\r\033[2K%s", line)
+	fmt.Fprintf(infoOut(), "\r\033[2K%s", line)
 }
 
 // eta calculates the estimated time remaining.
@@ -226,11 +227,11 @@ func formatSize(n int64) string {
 	}
 }
 
-// printInfo prints informational output, suppressed on stdout when quiet is true.
+// printInfo prints informational output to infoOut, suppressed when quiet is true.
 // Always written to logFile if one is open.
 func printInfo(format string, a ...any) {
 	if !quiet {
-		fmt.Printf(format, a...)
+		fmt.Fprintf(infoOut(), format, a...)
 	}
 	if logFile != nil {
 		fmt.Fprintf(logFile, format, a...)
@@ -256,11 +257,11 @@ func verboseWriter() io.Writer {
 	return nil
 }
 
-// printInfoln prints informational output with a newline, suppressed on stdout when quiet is true.
+// printInfoln prints informational output with a newline to infoOut, suppressed when quiet is true.
 // Always written to logFile if one is open.
 func printInfoln(a ...any) {
 	if !quiet {
-		fmt.Println(a...)
+		fmt.Fprintln(infoOut(), a...)
 	}
 	if logFile != nil {
 		fmt.Fprintln(logFile, a...)

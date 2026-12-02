@@ -57,6 +57,10 @@ type createResult struct {
 	IndexEntries   int
 	Savings        float64
 	Duration       time.Duration
+	ParseDuration  time.Duration // phase timings; zero for phases not reached
+	MatchDuration  time.Duration
+	WriteDuration  time.Duration // includes range map encoding and the config file
+	VerifyDuration time.Duration
 	Err            error
 	VerifyErr      error  // non-nil if post-create verification failed
 	Skipped        bool   // true when file was skipped (e.g., codec mismatch, output exists)
@@ -128,13 +132,15 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 		OutputPath:  outputPath,
 		VirtualName: virtualName,
 	}
+	defer func() { result.Duration = time.Since(start) }()
 
 	phaseLabel := func(offset int, label string) string {
 		return fmt.Sprintf("Phase %d/%d: %s", phaseStart+offset, phaseTotal, label)
 	}
 
 	// Parse MKV
-	parser, _, err := parseMKVWithProgress(mkvPath, phaseLabel(0, "Parsing MKV file..."))
+	parser, parseDuration, err := parseMKVWithProgress(mkvPath, phaseLabel(0, "Parsing MKV file..."))
+	result.ParseDuration = parseDuration
 	if err != nil {
 		result.Err = err
 		return result
@@ -172,6 +178,7 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 	printInfo(" done\n")
 
 	// Match packets
+	matchStart := time.Now()
 	m, err := matcher.NewMatcher(index)
 	if err != nil {
 		result.Err = fmt.Errorf("create matcher: %w", err)
@@ -191,6 +198,8 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 	}
 	defer matchResult.Close()
 	matchBar.Finish()
+	result.MatchDuration = time.Since(matchStart)
+	writeStart := time.Now()
 
 	// Write dedup file
 	writer, err := dedup.NewWriter(outputPath)
@@ -210,8 +219,11 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 	// V4 is used for Blu-ray (TS packet structure makes V3 impractical) and for DVDs
 	// with LPCM audio (byte-swap pairs can straddle PES boundaries, requiring contiguous
 	// ES reads that only range maps provide). Non-LPCM DVDs use V3 for fastest reads.
+	// Match entries reference individual source files, so convert them with
+	// the per-file readers.
+	fileReaders := index.PerFileESReaders()
 	var esConverters []source.ESRangeConverter
-	if index.UsesESOffsets && len(index.ESReaders) > 0 {
+	if index.UsesESOffsets && len(fileReaders) > 0 {
 		// Check if any matched entry uses LPCM (requires range maps for correct byte-swap).
 		hasLPCM := false
 		for _, e := range matchResult.Entries {
@@ -253,10 +265,10 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 			var rangeMaps []dedup.RangeMapData
 			for _, fi := range sortedFiles {
 				i := int(fi)
-				if i >= len(index.ESReaders) {
+				if i >= len(fileReaders) {
 					continue
 				}
-				reader := index.ESReaders[i]
+				reader := fileReaders[i]
 				provider, ok := reader.(source.PESRangeProvider)
 				if !ok {
 					continue
@@ -286,15 +298,15 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 			}
 			if vw := verboseWriter(); vw != nil {
 				fmt.Fprintf(vw, "  Range maps: %d/%d source files used, %d streams referenced\n",
-					len(usedFiles), len(index.ESReaders), len(usedStreams))
+					len(usedFiles), len(fileReaders), len(usedStreams))
 			}
 			if len(rangeMaps) > 0 {
 				writer.SetRangeMaps(rangeMaps)
 			}
 		} else {
 			// V3: convert ES offsets to raw offsets for DVDs
-			esConverters = make([]source.ESRangeConverter, len(index.ESReaders))
-			for i, r := range index.ESReaders {
+			esConverters = make([]source.ESRangeConverter, len(fileReaders))
+			for i, r := range fileReaders {
 				if converter, ok := r.(source.ESRangeConverter); ok {
 					esConverters[i] = converter
 				}
@@ -341,9 +353,13 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 		printInfo("  Config: %s\n", configPath)
 	}
 
+	result.WriteDuration = time.Since(writeStart)
+
 	// Verify reconstruction
+	verifyStart := time.Now()
 	verifyPrefix := phaseLabel(3, "Verifying reconstruction...")
 	outputPath = handleVerifyResult(outputPath, sourceDir, mkvPath, index, verifyPrefix, result)
+	result.VerifyDuration = time.Since(verifyStart)
 
 	// Populate result
 	result.MkvSize = parser.Size()
@@ -358,9 +374,28 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 		result.DedupSize = dedupInfo.Size()
 		result.Savings = float64(result.MkvSize-result.DedupSize) / float64(result.MkvSize) * 100
 	}
-	result.Duration = time.Since(start)
-
 	return result
+}
+
+// checkOutputWritable reports an output path whose file cannot be created,
+// so a missing or read-only output directory fails before indexing and
+// matching rather than after.
+func checkOutputWritable(outputPath string) error {
+	dir := filepath.Dir(outputPath)
+	info, err := os.Stat(dir)
+	if err != nil {
+		return fmt.Errorf("output directory %s: %w", dir, err)
+	}
+	if !info.IsDir() {
+		return fmt.Errorf("output directory %s is not a directory", dir)
+	}
+	f, err := os.CreateTemp(dir, ".mkvdup-write-check-*")
+	if err != nil {
+		return fmt.Errorf("output directory %s is not writable: %w", dir, err)
+	}
+	name := f.Name()
+	f.Close()
+	return os.Remove(name)
 }
 
 // handleVerifyResult runs post-write verification and handles failures.
@@ -414,6 +449,10 @@ func createDedup(mkvPath, sourceDir, outputPath, virtualName string, warnThresho
 	printInfo("  Source:  %s\n", sourceDir)
 	printInfo("  Output:  %s\n", outputPath)
 	printInfoln()
+
+	if err := checkOutputWritable(outputPath); err != nil {
+		return err
+	}
 
 	// Phase 1: Quick codec compatibility check (only reads MKV track headers, not full file)
 	printInfo("Phase 1/6: Checking codec compatibility...")
