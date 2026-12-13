@@ -14,7 +14,7 @@ pkgs.buildGoModule rec {
   # Version is updated by the release workflow before tagging
   version = "1.10.0";
   src = ./.;
-  vendorHash = "sha256-rOMvnTSf1DaqudsXWeUz0VYZ0ZXENTZp6ihKiiT2VYI=";
+  vendorHash = "sha256-/nArn9yb0hIO0ChE4UXJTW+2n5eRf27yLy2lAoBCF/o=";
   subPackages = [ "cmd/mkvdup" ];
   ldflags = [
     "-s"

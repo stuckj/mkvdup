@@ -33,7 +33,7 @@
             pname = command;
             inherit version;
             src = ./.;
-            vendorHash = "sha256-rOMvnTSf1DaqudsXWeUz0VYZ0ZXENTZp6ihKiiT2VYI=";
+            vendorHash = "sha256-/nArn9yb0hIO0ChE4UXJTW+2n5eRf27yLy2lAoBCF/o=";
             subPackages = [ "cmd/mkvdup" ];
             ldflags = [
               "-s"
