@@ -1,7 +1,6 @@
 package source
 
 import (
-	"bytes"
 	"errors"
 	"fmt"
 	"log"
@@ -70,24 +69,24 @@ func (p *MPEGTSParser) parseContiguous(progress MPEGTSProgressFunc, hasher *xxha
 
 	// Step 3: Scan packets and build PES ranges
 	ss := p.initScanState()
-	if hasher == nil {
-		p.scanPackets(p.data, startOffset, 0, ss, progress)
-	} else {
-		const chunkSize = 16 * 1024 * 1024
-		pos := startOffset
-		for hashed := 0; hashed < len(p.data); {
-			end := min(hashed+chunkSize, len(p.data))
-			pos = p.scanPackets(p.data[:end], pos, 0, ss, progress)
-			hasher.Write(p.data[hashed:end])
-			hashed = end
+	sp := newScanSplitter(p)
+	pos := startOffset
+	for done := 0; done < len(p.data); {
+		end := min(done+scanChunkSize, len(p.data))
+		pos = p.scanPackets(p.data[:end], pos, 0, ss, progress)
+		sp.feed(false)
+		if hasher != nil {
+			hasher.Write(p.data[done:end])
 		}
+		done = end
 	}
+	sp.feed(true)
 
 	if progress != nil {
 		progress(p.size, p.size)
 	}
 
-	return p.finalizeParse()
+	return p.finalizeParse(sp)
 }
 
 // parseMultiRegion handles parsing when data comes from multiple non-contiguous
@@ -128,6 +127,7 @@ func (p *MPEGTSParser) parseMultiRegion(progress MPEGTSProgressFunc) error {
 
 	// Step 3: Scan packets across all regions
 	ss := p.initScanState()
+	sp := newScanSplitter(p)
 
 	var carryover []byte
 	for i, reg := range mr.regions {
@@ -162,8 +162,12 @@ func (p *MPEGTSParser) parseMultiRegion(progress MPEGTSProgressFunc) error {
 		// Process complete packets in this region
 		available := len(chunk) - chunkStart
 		nComplete := (available / p.packetSize) * p.packetSize
-		if nComplete > 0 {
-			p.scanPackets(chunk[chunkStart:chunkStart+nComplete], 0, logicalBase+int64(chunkStart), ss, progress)
+		for done := 0; done < nComplete; {
+			n := min(scanChunkSize/p.packetSize*p.packetSize, nComplete-done)
+			start := chunkStart + done
+			p.scanPackets(chunk[start:start+n], 0, logicalBase+int64(start), ss, progress)
+			sp.feed(false)
+			done += n
 		}
 
 		// Save any remainder for the next region
@@ -177,12 +181,13 @@ func (p *MPEGTSParser) parseMultiRegion(progress MPEGTSProgressFunc) error {
 	if len(carryover) > 0 {
 		log.Printf("mpegts: warning: discarding %d carryover bytes at end of multi-region data (incomplete TS packet)", len(carryover))
 	}
+	sp.feed(true)
 
 	if progress != nil {
 		progress(p.size, p.size)
 	}
 
-	return p.finalizeParse()
+	return p.finalizeParse(sp)
 }
 
 // pesState tracks PES header parsing state across TS packets.
@@ -382,20 +387,23 @@ func (p *MPEGTSParser) scanPackets(data []byte, startPos int, logicalBase int64,
 	return pos
 }
 
-// finalizeParse performs post-scan processing: video range filtering and
-// TrueHD+AC3 stream splitting. Shared by contiguous and multi-region paths.
-func (p *MPEGTSParser) finalizeParse() error {
+// finalizeParse performs post-scan processing: it puts the filtered video
+// ranges and split audio streams that sp produced in place. It must not read
+// the clip's data, which would be another pass over the file. Shared by
+// contiguous and multi-region paths.
+func (p *MPEGTSParser) finalizeParse(sp *scanSplitter) error {
 	if p.videoPID == 0 && len(p.audioPIDs) == 0 {
 		return ErrNoMediaStreams
 	}
 
-	if err := p.buildFilteredVideoRanges(); err != nil {
-		return fmt.Errorf("build filtered video ranges: %w", err)
+	if sp.filterVideo {
+		p.filteredVideoRanges = sp.videoRanges
+	} else {
+		p.filteredVideoRanges = p.videoRanges
 	}
-
 	p.filterUserData = true
-	p.splitTrueHDAC3Streams()
-	p.splitDTSHDCoreStreams()
+	p.splitTrueHDAC3Streams(sp)
+	p.splitDTSHDCoreStreams(sp)
 
 	for id, hdr := range p.lpcmHeaders {
 		sample, frame := blurayLPCMFormat(hdr)
@@ -591,86 +599,4 @@ func pmtPIDFromPAT(patSection []byte) uint16 {
 		return uint16(patSection[j+2]&0x1F)<<8 | uint16(patSection[j+3])
 	}
 	return 0
-}
-
-// buildFilteredVideoRanges creates filtered video ranges.
-// For MPEG-2 video, this excludes user_data (00 00 01 B2) sections.
-// For H.264/H.265, filtered ranges are the same as raw ranges (no filtering needed).
-func (p *MPEGTSParser) buildFilteredVideoRanges() error {
-	if len(p.videoRanges) == 0 {
-		return nil
-	}
-
-	// Only MPEG-2 needs user_data filtering
-	if p.videoCodec != CodecMPEG2Video {
-		// For H.264/H.265/etc, no filtering needed — use raw ranges directly
-		p.filteredVideoRanges = p.videoRanges
-		return nil
-	}
-
-	// MPEG-2: scan for user_data sections and exclude them
-	// Same algorithm as MPEGPSParser.buildFilteredVideoRanges
-	filteredRanges := make([]PESPayloadRange, 0, len(p.videoRanges))
-	var filteredESOffset int64
-
-	for _, rawRange := range p.videoRanges {
-		endOffset := rawRange.FileOffset + int64(rawRange.Size)
-		if endOffset > p.size {
-			continue
-		}
-		data := p.dataSlice(rawRange.FileOffset, endOffset)
-
-		i := 2
-		rangeStart := 0
-		for i < len(data)-1 {
-			idx := bytes.IndexByte(data[i:], 0x01)
-			if idx < 0 {
-				break
-			}
-			pos := i + idx
-
-			if pos >= 2 && pos < len(data)-1 &&
-				data[pos-1] == 0x00 && data[pos-2] == 0x00 && data[pos+1] == UserDataStartCode {
-				startCodePos := pos - 2
-				if startCodePos > rangeStart {
-					filteredRanges = append(filteredRanges, PESPayloadRange{
-						FileOffset: rawRange.FileOffset + int64(rangeStart),
-						Size:       startCodePos - rangeStart,
-						ESOffset:   filteredESOffset,
-					})
-					filteredESOffset += int64(startCodePos - rangeStart)
-				}
-
-				i = pos + 2
-				for i < len(data)-1 {
-					idx := bytes.IndexByte(data[i:], 0x01)
-					if idx < 0 {
-						i = len(data)
-						break
-					}
-					nextPos := i + idx
-					if nextPos >= 2 && data[nextPos-1] == 0x00 && data[nextPos-2] == 0x00 {
-						i = nextPos - 2
-						break
-					}
-					i = nextPos + 1
-				}
-				rangeStart = i
-			} else {
-				i = pos + 1
-			}
-		}
-
-		if rangeStart < len(data) {
-			filteredRanges = append(filteredRanges, PESPayloadRange{
-				FileOffset: rawRange.FileOffset + int64(rangeStart),
-				Size:       len(data) - rangeStart,
-				ESOffset:   filteredESOffset,
-			})
-			filteredESOffset += int64(len(data) - rangeStart)
-		}
-	}
-
-	p.filteredVideoRanges = filteredRanges
-	return nil
 }

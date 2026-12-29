@@ -1,43 +1,30 @@
 package source
 
-// splitTrueHDAC3Streams detects combined TrueHD+AC3 audio streams and splits
-// them into separate sub-streams. On Blu-ray, TrueHD streams (PMT type 0x83)
-// interleave an AC3 compatibility core in the same PID. Video extraction tools split
-// these into separate MKV tracks, so we must split them here to match.
-func (p *MPEGTSParser) splitTrueHDAC3Streams() {
+// splitTrueHDAC3Streams replaces each combined TrueHD+AC3 audio stream with
+// separate sub-streams. On Blu-ray, TrueHD streams (PMT type 0x83) interleave
+// an AC3 compatibility core in the same PID. Video extraction tools split
+// these into separate MKV tracks, so we must split them here to match. The
+// splitting itself was done during the scan (see scanSplitter).
+func (p *MPEGTSParser) splitTrueHDAC3Streams(sp *scanSplitter) {
 	for _, subID := range p.audioSubStreams {
-		if p.subStreamCodec[subID] != CodecTrueHDAudio {
+		t := sp.truehd[subID]
+		if t == nil {
 			continue
 		}
-		ranges := p.audioBySubStream[subID]
-		if len(ranges) == 0 {
-			continue
-		}
-
-		// Check if this stream actually has interleaved AC3
-		if !p.detectCombinedTrueHDAC3(ranges) {
+		t.finish()
+		if len(t.ac3Ranges) == 0 {
 			continue
 		}
 
-		// Split the combined ranges
-		ac3Ranges, truehdRanges := p.splitCombinedAudioRanges(ranges)
-		if len(ac3Ranges) == 0 {
-			continue
-		}
-
-		// Merge adjacent ranges to reduce count
-		ac3Ranges = mergeAdjacentRanges(ac3Ranges)
-		truehdRanges = mergeAdjacentRanges(truehdRanges)
-
-		// Replace original sub-stream with TrueHD-only ranges
-		p.audioBySubStream[subID] = truehdRanges
+		// Replace original sub-stream with TrueHD-only ranges, merging
+		// adjacent ones to reduce their count
+		p.audioBySubStream[subID] = mergeAdjacentRanges(t.truehdRanges)
 
 		// Add AC3 as a new sub-stream
 		newSubID := byte(len(p.audioSubStreams))
-		p.audioBySubStream[newSubID] = ac3Ranges
+		p.audioBySubStream[newSubID] = mergeAdjacentRanges(t.ac3Ranges)
 		p.subStreamCodec[newSubID] = CodecAC3Audio
 		p.audioSubStreams = append(p.audioSubStreams, newSubID)
-
 	}
 }
 
@@ -91,74 +78,90 @@ func (p *MPEGTSParser) detectCombinedTrueHDAC3(ranges []PESPayloadRange) bool {
 // determine the AU size. This avoids false-positive AC3 detection inside TrueHD
 // AU data, which the previous byte-scan approach was susceptible to.
 func (p *MPEGTSParser) splitCombinedAudioRanges(ranges []PESPayloadRange) (ac3Ranges, truehdRanges []PESPayloadRange) {
-	var ac3ES, truehdES int64
-	ac3Remaining := 0    // bytes remaining in current AC3 frame
-	truehdRemaining := 0 // bytes remaining in current TrueHD AU
+	s := &truehdSplitter{p: p}
+	s.feed(ranges)
+	s.finish()
+	return s.ac3Ranges, s.truehdRanges
+}
+
+// splitPending is a run of buffered header bytes not yet attributed to a unit.
+type splitPending struct {
+	fileOffset int64
+	size       int
+}
+
+// truehdSplitter is the state of splitCombinedAudioRanges, which can be fed a
+// stream's ranges a few at a time, in order.
+type truehdSplitter struct {
+	p                       *MPEGTSParser
+	ac3Ranges, truehdRanges []PESPayloadRange
+
+	ac3ES, truehdES int64
+	ac3Remaining    int // bytes remaining in current AC3 frame
+	truehdRemaining int // bytes remaining in current TrueHD AU
 
 	// Cross-boundary header buffer. At unit boundaries, we need 2 bytes
 	// to determine type (AC3 vs TrueHD), or 5 bytes if starting with
 	// AC3 sync 0B 77 (to read fscod+frmsizecod at byte 4).
-	var headerBuf [5]byte
-	headerBufLen := 0
+	headerBuf     [5]byte
+	headerBufLen  int
+	pendingRanges []splitPending
+}
 
-	type pendingRange struct {
-		fileOffset int64
-		size       int
-	}
-	var pendingRanges []pendingRange
-
+// feed splits the next ranges of the stream.
+func (s *truehdSplitter) feed(ranges []PESPayloadRange) {
 	for _, r := range ranges {
 		endOffset := r.FileOffset + int64(r.Size)
-		if endOffset > p.size {
+		if endOffset > s.p.size {
 			continue
 		}
-		data := p.dataSlice(r.FileOffset, endOffset)
+		data := s.p.dataSlice(r.FileOffset, endOffset)
 		pos := 0
 
 		// Resolve buffered header bytes from previous range
-		if headerBufLen > 0 && ac3Remaining == 0 && truehdRemaining == 0 {
+		if s.headerBufLen > 0 && s.ac3Remaining == 0 && s.truehdRemaining == 0 {
 			// Determine how many total bytes we need
 			needTotal := 2
-			if headerBufLen >= 2 && headerBuf[0] == 0x0B && headerBuf[1] == 0x77 {
+			if s.headerBufLen >= 2 && s.headerBuf[0] == 0x0B && s.headerBuf[1] == 0x77 {
 				needTotal = 5
 			}
-			need := needTotal - headerBufLen
+			need := needTotal - s.headerBufLen
 			available := len(data) - pos
 			if need > available {
 				// Still not enough data — buffer more
-				copy(headerBuf[headerBufLen:], data[pos:])
-				headerBufLen += available
-				pendingRanges = append(pendingRanges, pendingRange{r.FileOffset + int64(pos), available})
+				copy(s.headerBuf[s.headerBufLen:], data[pos:])
+				s.headerBufLen += available
+				s.pendingRanges = append(s.pendingRanges, splitPending{r.FileOffset + int64(pos), available})
 				continue
 			}
 
-			copy(headerBuf[headerBufLen:], data[pos:pos+need])
+			copy(s.headerBuf[s.headerBufLen:], data[pos:pos+need])
 			consumedFromCurrent := need
-			headerBufLen += need
+			s.headerBufLen += need
 
 			// Re-check: we may now have 0B 77 and need more bytes
-			if headerBufLen >= 2 && headerBuf[0] == 0x0B && headerBuf[1] == 0x77 && headerBufLen < 5 {
-				moreNeed := 5 - headerBufLen
+			if s.headerBufLen >= 2 && s.headerBuf[0] == 0x0B && s.headerBuf[1] == 0x77 && s.headerBufLen < 5 {
+				moreNeed := 5 - s.headerBufLen
 				moreAvail := len(data) - pos - consumedFromCurrent
 				if moreNeed > moreAvail {
 					// Still not enough for full AC3 header
-					copy(headerBuf[headerBufLen:], data[pos+consumedFromCurrent:])
-					pendingRanges = append(pendingRanges, pendingRange{r.FileOffset + int64(pos), consumedFromCurrent + moreAvail})
-					headerBufLen += moreAvail
+					copy(s.headerBuf[s.headerBufLen:], data[pos+consumedFromCurrent:])
+					s.pendingRanges = append(s.pendingRanges, splitPending{r.FileOffset + int64(pos), consumedFromCurrent + moreAvail})
+					s.headerBufLen += moreAvail
 					continue
 				}
-				copy(headerBuf[headerBufLen:], data[pos+consumedFromCurrent:pos+consumedFromCurrent+moreNeed])
+				copy(s.headerBuf[s.headerBufLen:], data[pos+consumedFromCurrent:pos+consumedFromCurrent+moreNeed])
 				consumedFromCurrent += moreNeed
-				headerBufLen += moreNeed
+				s.headerBufLen += moreNeed
 			}
 
 			// Classify the unit
 			isAC3 := false
 			unitSize := 0
 
-			if headerBuf[0] == 0x0B && headerBuf[1] == 0x77 && headerBufLen >= 5 {
-				fscod := (headerBuf[4] >> 6) & 0x03
-				frmsizecod := headerBuf[4] & 0x3F
+			if s.headerBuf[0] == 0x0B && s.headerBuf[1] == 0x77 && s.headerBufLen >= 5 {
+				fscod := (s.headerBuf[4] >> 6) & 0x03
+				frmsizecod := s.headerBuf[4] & 0x3F
 				frameSize := AC3FrameSize(fscod, frmsizecod)
 				if frameSize > 0 {
 					isAC3 = true
@@ -167,7 +170,7 @@ func (p *MPEGTSParser) splitCombinedAudioRanges(ranges []PESPayloadRange) (ac3Ra
 			}
 
 			if !isAC3 {
-				auLen := ParseTrueHDAULength(headerBuf[:2])
+				auLen := ParseTrueHDAULength(s.headerBuf[:2])
 				if auLen >= 4 {
 					unitSize = auLen
 				}
@@ -176,90 +179,90 @@ func (p *MPEGTSParser) splitCombinedAudioRanges(ranges []PESPayloadRange) (ac3Ra
 			if unitSize > 0 {
 				// Attribute pending ranges + consumed bytes from current range
 				if isAC3 {
-					for _, pr := range pendingRanges {
-						ac3Ranges = append(ac3Ranges, PESPayloadRange{
+					for _, pr := range s.pendingRanges {
+						s.ac3Ranges = append(s.ac3Ranges, PESPayloadRange{
 							FileOffset: pr.fileOffset,
 							Size:       pr.size,
-							ESOffset:   ac3ES,
+							ESOffset:   s.ac3ES,
 						})
-						ac3ES += int64(pr.size)
+						s.ac3ES += int64(pr.size)
 					}
 					if consumedFromCurrent > 0 {
-						ac3Ranges = append(ac3Ranges, PESPayloadRange{
+						s.ac3Ranges = append(s.ac3Ranges, PESPayloadRange{
 							FileOffset: r.FileOffset + int64(pos),
 							Size:       consumedFromCurrent,
-							ESOffset:   ac3ES,
+							ESOffset:   s.ac3ES,
 						})
-						ac3ES += int64(consumedFromCurrent)
+						s.ac3ES += int64(consumedFromCurrent)
 					}
-					ac3Remaining = unitSize - headerBufLen
+					s.ac3Remaining = unitSize - s.headerBufLen
 				} else {
-					for _, pr := range pendingRanges {
-						truehdRanges = append(truehdRanges, PESPayloadRange{
+					for _, pr := range s.pendingRanges {
+						s.truehdRanges = append(s.truehdRanges, PESPayloadRange{
 							FileOffset: pr.fileOffset,
 							Size:       pr.size,
-							ESOffset:   truehdES,
+							ESOffset:   s.truehdES,
 						})
-						truehdES += int64(pr.size)
+						s.truehdES += int64(pr.size)
 					}
 					if consumedFromCurrent > 0 {
-						truehdRanges = append(truehdRanges, PESPayloadRange{
+						s.truehdRanges = append(s.truehdRanges, PESPayloadRange{
 							FileOffset: r.FileOffset + int64(pos),
 							Size:       consumedFromCurrent,
-							ESOffset:   truehdES,
+							ESOffset:   s.truehdES,
 						})
-						truehdES += int64(consumedFromCurrent)
+						s.truehdES += int64(consumedFromCurrent)
 					}
-					truehdRemaining = unitSize - headerBufLen
+					s.truehdRemaining = unitSize - s.headerBufLen
 				}
 			} else {
 				// Unrecognized — attribute all buffered bytes to TrueHD
-				for _, pr := range pendingRanges {
-					truehdRanges = append(truehdRanges, PESPayloadRange{
+				for _, pr := range s.pendingRanges {
+					s.truehdRanges = append(s.truehdRanges, PESPayloadRange{
 						FileOffset: pr.fileOffset,
 						Size:       pr.size,
-						ESOffset:   truehdES,
+						ESOffset:   s.truehdES,
 					})
-					truehdES += int64(pr.size)
+					s.truehdES += int64(pr.size)
 				}
 				if consumedFromCurrent > 0 {
-					truehdRanges = append(truehdRanges, PESPayloadRange{
+					s.truehdRanges = append(s.truehdRanges, PESPayloadRange{
 						FileOffset: r.FileOffset + int64(pos),
 						Size:       consumedFromCurrent,
-						ESOffset:   truehdES,
+						ESOffset:   s.truehdES,
 					})
-					truehdES += int64(consumedFromCurrent)
+					s.truehdES += int64(consumedFromCurrent)
 				}
 			}
 
 			pos += consumedFromCurrent
-			headerBufLen = 0
-			pendingRanges = nil
+			s.headerBufLen = 0
+			s.pendingRanges = nil
 		}
 
 		for pos < len(data) {
-			if ac3Remaining > 0 {
-				consume := min(ac3Remaining, len(data)-pos)
-				ac3Ranges = append(ac3Ranges, PESPayloadRange{
+			if s.ac3Remaining > 0 {
+				consume := min(s.ac3Remaining, len(data)-pos)
+				s.ac3Ranges = append(s.ac3Ranges, PESPayloadRange{
 					FileOffset: r.FileOffset + int64(pos),
 					Size:       consume,
-					ESOffset:   ac3ES,
+					ESOffset:   s.ac3ES,
 				})
-				ac3ES += int64(consume)
-				ac3Remaining -= consume
+				s.ac3ES += int64(consume)
+				s.ac3Remaining -= consume
 				pos += consume
 				continue
 			}
 
-			if truehdRemaining > 0 {
-				consume := min(truehdRemaining, len(data)-pos)
-				truehdRanges = append(truehdRanges, PESPayloadRange{
+			if s.truehdRemaining > 0 {
+				consume := min(s.truehdRemaining, len(data)-pos)
+				s.truehdRanges = append(s.truehdRanges, PESPayloadRange{
 					FileOffset: r.FileOffset + int64(pos),
 					Size:       consume,
-					ESOffset:   truehdES,
+					ESOffset:   s.truehdES,
 				})
-				truehdES += int64(consume)
-				truehdRemaining -= consume
+				s.truehdES += int64(consume)
+				s.truehdRemaining -= consume
 				pos += consume
 				continue
 			}
@@ -269,9 +272,9 @@ func (p *MPEGTSParser) splitCombinedAudioRanges(ranges []PESPayloadRange) (ac3Ra
 
 			// Need at least 2 bytes to determine type
 			if available < 2 {
-				copy(headerBuf[:], data[pos:])
-				headerBufLen = available
-				pendingRanges = []pendingRange{{r.FileOffset + int64(pos), available}}
+				copy(s.headerBuf[:], data[pos:])
+				s.headerBufLen = available
+				s.pendingRanges = []splitPending{{r.FileOffset + int64(pos), available}}
 				pos = len(data)
 				continue
 			}
@@ -280,9 +283,9 @@ func (p *MPEGTSParser) splitCombinedAudioRanges(ranges []PESPayloadRange) (ac3Ra
 			if data[pos] == 0x0B && data[pos+1] == 0x77 {
 				if available < 5 {
 					// Need more bytes for AC3 header
-					copy(headerBuf[:], data[pos:pos+available])
-					headerBufLen = available
-					pendingRanges = []pendingRange{{r.FileOffset + int64(pos), available}}
+					copy(s.headerBuf[:], data[pos:pos+available])
+					s.headerBufLen = available
+					s.pendingRanges = []splitPending{{r.FileOffset + int64(pos), available}}
 					pos = len(data)
 					continue
 				}
@@ -291,7 +294,7 @@ func (p *MPEGTSParser) splitCombinedAudioRanges(ranges []PESPayloadRange) (ac3Ra
 				frmsizecod := data[pos+4] & 0x3F
 				frameSize := AC3FrameSize(fscod, frmsizecod)
 				if frameSize > 0 {
-					ac3Remaining = frameSize
+					s.ac3Remaining = frameSize
 					continue
 				}
 			}
@@ -299,32 +302,33 @@ func (p *MPEGTSParser) splitCombinedAudioRanges(ranges []PESPayloadRange) (ac3Ra
 			// TrueHD AU: parse length from first 2 bytes
 			auLen := ParseTrueHDAULength(data[pos:])
 			if auLen >= 4 {
-				truehdRemaining = auLen
+				s.truehdRemaining = auLen
 				continue
 			}
 
 			// Unrecognized — consume byte-by-byte as TrueHD
-			truehdRanges = append(truehdRanges, PESPayloadRange{
+			s.truehdRanges = append(s.truehdRanges, PESPayloadRange{
 				FileOffset: r.FileOffset + int64(pos),
 				Size:       1,
-				ESOffset:   truehdES,
+				ESOffset:   s.truehdES,
 			})
-			truehdES++
+			s.truehdES++
 			pos++
 		}
 	}
+}
 
+// finish accounts for bytes still buffered at the end of the stream.
+func (s *truehdSplitter) finish() {
 	// Attribute remaining buffered bytes to TrueHD
-	if headerBufLen > 0 {
-		for _, pr := range pendingRanges {
-			truehdRanges = append(truehdRanges, PESPayloadRange{
+	if s.headerBufLen > 0 {
+		for _, pr := range s.pendingRanges {
+			s.truehdRanges = append(s.truehdRanges, PESPayloadRange{
 				FileOffset: pr.fileOffset,
 				Size:       pr.size,
-				ESOffset:   truehdES,
+				ESOffset:   s.truehdES,
 			})
-			truehdES += int64(pr.size)
+			s.truehdES += int64(pr.size)
 		}
 	}
-
-	return ac3Ranges, truehdRanges
 }

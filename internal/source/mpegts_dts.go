@@ -11,34 +11,23 @@ import "log"
 //
 // Unlike TrueHD+AC3 where the original is replaced, here we keep the original
 // combined sub-stream (for A_DTS/LOSSLESS matching) and add a new core-only
-// sub-stream (for A_DTS matching).
-func (p *MPEGTSParser) splitDTSHDCoreStreams() {
+// sub-stream (for A_DTS matching). The cores were extracted during the scan
+// (see scanSplitter).
+func (p *MPEGTSParser) splitDTSHDCoreStreams(sp *scanSplitter) {
 	for _, subID := range p.audioSubStreams {
-		if p.subStreamCodec[subID] != CodecDTSHDAudio {
+		d := sp.dts[subID]
+		if d == nil {
 			continue
 		}
-		ranges := p.audioBySubStream[subID]
-		if len(ranges) == 0 {
+		d.finish()
+		if len(d.coreRanges) == 0 {
 			continue
 		}
-
-		// Check if this stream actually has both DTS core and DTS-HD extension
-		if !p.detectCombinedDTSHDCore(ranges) {
-			continue
-		}
-
-		// Split out the DTS core ranges
-		coreRanges := p.splitDTSHDCoreRanges(ranges)
-		if len(coreRanges) == 0 {
-			continue
-		}
-
-		coreRanges = mergeAdjacentRanges(coreRanges)
 
 		// Keep original combined sub-stream for A_DTS/LOSSLESS matching.
 		// Add DTS core as a new sub-stream for A_DTS matching.
 		newSubID := byte(len(p.audioSubStreams))
-		p.audioBySubStream[newSubID] = coreRanges
+		p.audioBySubStream[newSubID] = mergeAdjacentRanges(d.coreRanges)
 		p.subStreamCodec[newSubID] = CodecDTSAudio
 		p.audioSubStreams = append(p.audioSubStreams, newSubID)
 	}
@@ -95,7 +84,7 @@ func (p *MPEGTSParser) detectCombinedDTSHDCore(ranges []PESPayloadRange) bool {
 // Returns the actual core frame size in bytes, or 0 if it cannot be determined.
 func (p *MPEGTSParser) detectActualDTSCoreSize(ranges []PESPayloadRange) int {
 	// Read up to 32KB of ES data — enough for several frames at any bitrate.
-	const maxRead = 32 * 1024
+	const maxRead = splitDetectSize
 	buf := make([]byte, 0, maxRead)
 	for _, r := range ranges {
 		if len(buf) >= maxRead {
@@ -205,96 +194,117 @@ func (p *MPEGTSParser) detectActualDTSCoreSize(ranges []PESPayloadRange) int {
 // (core + extension), not the core-only size. We detect the actual core size
 // by scanning for the ExSS boundary in detectActualDTSCoreSize.
 func (p *MPEGTSParser) splitDTSHDCoreRanges(ranges []PESPayloadRange) []PESPayloadRange {
-	// Detect actual core frame size by scanning the stream.
-	actualCoreSize := p.detectActualDTSCoreSize(ranges)
-	if actualCoreSize <= 0 {
+	s := p.newDTSCoreSplitter(ranges)
+	if s == nil {
 		return nil
 	}
+	s.feed(ranges)
+	s.finish()
+	return s.coreRanges
+}
 
-	var coreRanges []PESPayloadRange
-	var coreES int64   // cumulative ES offset for core output
-	coreRemaining := 0 // bytes remaining in current DTS core frame
+// dtsCoreSplitter is the state of splitDTSHDCoreRanges, which can be fed a
+// stream's ranges a few at a time, in order.
+type dtsCoreSplitter struct {
+	p              *MPEGTSParser
+	actualCoreSize int
+	coreRanges     []PESPayloadRange
+	coreES         int64 // cumulative ES offset for core output
+	coreRemaining  int   // bytes remaining in current DTS core frame
 
 	// Buffer for DTS core header detection across range boundaries.
 	// We need bytes 0-6: 4-byte sync word + 3 bytes for frame size field.
-	var headerBuf [7]byte
-	headerBufLen := 0
-	var headerPendingRanges []PESPayloadRange
+	headerBuf           [7]byte
+	headerBufLen        int
+	headerPendingRanges []PESPayloadRange
+}
 
+// newDTSCoreSplitter returns a splitter for the stream that starts with
+// ranges, or nil if its actual core frame size can't be determined.
+func (p *MPEGTSParser) newDTSCoreSplitter(ranges []PESPayloadRange) *dtsCoreSplitter {
+	size := p.detectActualDTSCoreSize(ranges)
+	if size <= 0 {
+		return nil
+	}
+	return &dtsCoreSplitter{p: p, actualCoreSize: size}
+}
+
+// feed extracts the cores in the next ranges of the stream.
+func (s *dtsCoreSplitter) feed(ranges []PESPayloadRange) {
 	for _, r := range ranges {
 		endOffset := r.FileOffset + int64(r.Size)
-		if endOffset > p.size {
+		if endOffset > s.p.size {
 			continue
 		}
-		data := p.dataSlice(r.FileOffset, endOffset)
+		data := s.p.dataSlice(r.FileOffset, endOffset)
 		pos := 0
 
 		// Handle header bytes buffered from previous range
-		if headerBufLen > 0 && coreRemaining == 0 {
-			need := 7 - headerBufLen
+		if s.headerBufLen > 0 && s.coreRemaining == 0 {
+			need := 7 - s.headerBufLen
 			if need > len(data) {
 				// This range doesn't have enough bytes to complete the
 				// 7-byte header. Buffer these bytes and continue accumulating
 				// across subsequent ranges until we have a full 7-byte header.
-				copy(headerBuf[headerBufLen:], data)
-				headerBufLen += len(data)
-				headerPendingRanges = append(headerPendingRanges, r)
+				copy(s.headerBuf[s.headerBufLen:], data)
+				s.headerBufLen += len(data)
+				s.headerPendingRanges = append(s.headerPendingRanges, r)
 				// Move to the next range; do not rescan these bytes individually.
 				continue
 			} else {
-				copy(headerBuf[headerBufLen:], data[:need])
-				if DTSCoreFrameSize(headerBuf[:7]) > 0 {
+				copy(s.headerBuf[s.headerBufLen:], data[:need])
+				if DTSCoreFrameSize(s.headerBuf[:7]) > 0 {
 					// Valid DTS core frame spanning range boundary.
 					// Add any intermediate pending ranges to core.
-					for _, pr := range headerPendingRanges {
-						coreRanges = append(coreRanges, PESPayloadRange{
+					for _, pr := range s.headerPendingRanges {
+						s.coreRanges = append(s.coreRanges, PESPayloadRange{
 							FileOffset: pr.FileOffset,
 							Size:       pr.Size,
-							ESOffset:   coreES,
+							ESOffset:   s.coreES,
 						})
-						coreES += int64(pr.Size)
+						s.coreES += int64(pr.Size)
 					}
-					headerPendingRanges = nil
-					coreRanges = append(coreRanges, PESPayloadRange{
+					s.headerPendingRanges = nil
+					s.coreRanges = append(s.coreRanges, PESPayloadRange{
 						FileOffset: r.FileOffset,
 						Size:       need,
-						ESOffset:   coreES,
+						ESOffset:   s.coreES,
 					})
-					coreES += int64(need)
+					s.coreES += int64(need)
 					// Use detected core size, not FSIZE. Subtract the 7 header
 					// bytes already consumed (from buffer + current range).
-					coreRemaining = actualCoreSize - 7
+					s.coreRemaining = s.actualCoreSize - 7
 					pos = need
-					headerBufLen = 0
+					s.headerBufLen = 0
 					goto scanLoop
 				}
 				// Not a valid DTS core header — discard buffered bytes (they're extension data).
 				// Re-attribute the optimistic core range back (remove it).
-				if len(coreRanges) > 0 {
-					last := coreRanges[len(coreRanges)-1]
-					coreRanges = coreRanges[:len(coreRanges)-1]
-					coreES -= int64(last.Size)
+				if len(s.coreRanges) > 0 {
+					last := s.coreRanges[len(s.coreRanges)-1]
+					s.coreRanges = s.coreRanges[:len(s.coreRanges)-1]
+					s.coreES -= int64(last.Size)
 				}
-				headerPendingRanges = nil
-				headerBufLen = 0
+				s.headerPendingRanges = nil
+				s.headerBufLen = 0
 			}
 		}
 
 	scanLoop:
 		for pos < len(data) {
-			if coreRemaining > 0 {
+			if s.coreRemaining > 0 {
 				// Inside a DTS core frame — consume bytes
-				consume := coreRemaining
+				consume := s.coreRemaining
 				if consume > len(data)-pos {
 					consume = len(data) - pos
 				}
-				coreRanges = append(coreRanges, PESPayloadRange{
+				s.coreRanges = append(s.coreRanges, PESPayloadRange{
 					FileOffset: r.FileOffset + int64(pos),
 					Size:       consume,
-					ESOffset:   coreES,
+					ESOffset:   s.coreES,
 				})
-				coreES += int64(consume)
-				coreRemaining -= consume
+				s.coreES += int64(consume)
+				s.coreRemaining -= consume
 				pos += consume
 				continue
 			}
@@ -304,8 +314,8 @@ func (p *MPEGTSParser) splitDTSHDCoreRanges(ranges []PESPayloadRange) []PESPaylo
 				data[pos] == 0x7F && data[pos+1] == 0xFE &&
 				data[pos+2] == 0x80 && data[pos+3] == 0x01 {
 				if DTSCoreFrameSize(data[pos:pos+7]) > 0 {
-					coreRemaining = actualCoreSize
-					continue // will be consumed in coreRemaining branch
+					s.coreRemaining = s.actualCoreSize
+					continue // will be consumed in s.coreRemaining branch
 				}
 			}
 
@@ -325,7 +335,7 @@ func (p *MPEGTSParser) splitDTSHDCoreRanges(ranges []PESPayloadRange) []PESPaylo
 		}
 
 		// After processing, check if trailing bytes could be a partial DTS core header
-		if coreRemaining == 0 && len(data) > 0 {
+		if s.coreRemaining == 0 && len(data) > 0 {
 			// Look for 0x7F (start of DTS sync word) near end of range.
 			// We need up to 7 bytes (4-byte sync + 3 bytes) for DTSCoreFrameSize(),
 			// so search the last 6 bytes in case the sync word starts at len(data)-6
@@ -343,27 +353,28 @@ func (p *MPEGTSParser) splitDTSHDCoreRanges(ranges []PESPayloadRange) []PESPaylo
 			}
 			if bufStart >= 0 {
 				tailLen := len(data) - bufStart
-				copy(headerBuf[:], data[bufStart:])
-				headerBufLen = tailLen
+				copy(s.headerBuf[:], data[bufStart:])
+				s.headerBufLen = tailLen
 				// Add trimmed bytes to core optimistically
-				coreRanges = append(coreRanges, PESPayloadRange{
+				s.coreRanges = append(s.coreRanges, PESPayloadRange{
 					FileOffset: r.FileOffset + int64(bufStart),
 					Size:       tailLen,
-					ESOffset:   coreES,
+					ESOffset:   s.coreES,
 				})
-				coreES += int64(tailLen)
+				s.coreES += int64(tailLen)
 			}
 		}
 	}
+}
 
+// finish drops bytes still buffered at the end of the stream.
+func (s *dtsCoreSplitter) finish() {
 	// If we ended with buffered bytes, they weren't a valid DTS core header — remove
-	if headerBufLen > 0 {
-		if len(coreRanges) > 0 {
-			last := coreRanges[len(coreRanges)-1]
-			coreRanges = coreRanges[:len(coreRanges)-1]
-			coreES -= int64(last.Size)
+	if s.headerBufLen > 0 {
+		if len(s.coreRanges) > 0 {
+			last := s.coreRanges[len(s.coreRanges)-1]
+			s.coreRanges = s.coreRanges[:len(s.coreRanges)-1]
+			s.coreES -= int64(last.Size)
 		}
 	}
-
-	return coreRanges
 }

@@ -140,7 +140,7 @@ Unlike DVDs where audio is multiplexed in Private Stream 1 with sub-stream IDs, 
 
 An M2TS in a BDMV folder is read twice, however many tracks it has:
 
-1. **Parse and checksum:** one sequential pass builds the PES range tables and hashes every byte of the file for its source checksum.
+1. **Parse and checksum:** one sequential pass builds the PES range tables and hashes every byte of the file for its source checksum. Work that needs the streams' contents (separating AC3 from TrueHD, extracting DTS cores, dropping MPEG-2 user_data) is done on each 16 MiB chunk right after it is scanned, while it is still in memory.
 2. **Index:** one pass indexes the sync points of every track. Each track's ranges are already in file order, so they are merged by file offset, through a min-heap of tracks, into a single front-to-back walk.
 
 Progress covers both passes. A Blu-ray ISO takes three: each M2TS region is parsed, the whole ISO is checksummed (its checksum covers bytes outside the regions too), and then each region is indexed in one merged walk.
@@ -161,7 +161,7 @@ PES payload: [AC3 frame][TrueHD AU(s)][AC3 frame][TrueHD AU(s)]...
 
 Video extraction tools split these into separate MKV tracks: one for TrueHD-only data, one for the AC3 core. If we index them as a single combined sub-stream, the interleaved AC3+TrueHD bytes don't match either MKV track.
 
-**Solution:** After parsing all PES payloads, detect combined TrueHD+AC3 streams by scanning the first 16KB of ES data for both AC3 sync words (`0B 77`) and TrueHD major sync words (`F8 72 6F BA`). When both are found, split the ranges using **AU-aware boundary parsing**:
+**Solution:** During the parse pass, detect combined TrueHD+AC3 streams by scanning the first 16KB of ES data for both AC3 sync words (`0B 77`) and TrueHD major sync words (`F8 72 6F BA`). When both are found, split the ranges using **AU-aware boundary parsing**:
 
 The interleaved stream alternates between AC3 frames and TrueHD access units at unit boundaries. At each boundary, the parser determines the unit type and size:
 
