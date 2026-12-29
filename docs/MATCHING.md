@@ -145,7 +145,7 @@ A transport stream has a payload range for nearly every 192-byte packet, about 2
 An M2TS in a BDMV folder is read twice, however many tracks it has:
 
 1. **Parse and checksum:** one sequential pass builds the PES range tables and hashes every byte of the file for its source checksum. Work that needs the streams' contents (separating AC3 from TrueHD, extracting DTS cores, dropping MPEG-2 user_data) is done on each 16 MiB chunk right after it is scanned, while it is still in memory.
-2. **Index:** one pass indexes the sync points of every track. Each track's ranges are already in file order, so they are merged by file offset, through a min-heap of tracks, into a single front-to-back walk.
+2. **Index:** one pass indexes the sync points of every track. Each track's ranges are already in file order, so they are merged by file offset, through a min-heap of tracks, into a single front-to-back walk. Batches of ranges from that walk are searched and hashed on all CPUs, and their results are added in file order, so the index does not depend on how the work was divided.
 
 Progress covers both passes. A Blu-ray ISO takes three: each M2TS region is parsed, the whole ISO is checksummed (its checksum covers bytes outside the regions too), and then each region is indexed in one merged walk.
 

@@ -78,7 +78,8 @@ func FindVideoNALStarts(data []byte) []int {
 		return nil
 	}
 
-	offsets := make([]int, 0, len(data)/2048+1)
+	// Not pre-allocated: most TS packets hold no start code.
+	var offsets []int
 
 	i := 2
 	for i < len(data)-1 {
