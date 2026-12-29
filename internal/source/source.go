@@ -458,9 +458,10 @@ func (idx *Index) PerFileESReaders() []ESReader {
 }
 
 // LPCMSampleSize returns the size in bytes of the samples at loc when it is
-// in an LPCM stream that reads return byte-swapped to little-endian, or 0.
-// A match against it must cover whole samples, and its entry is flagged so
-// that reconstruction swaps the bytes stored on disc in the same way.
+// in an LPCM stream, or 0: 2 for any DVD LPCM sub-stream (0xA0-0xA7), and
+// for Blu-ray the size of a stream that reads return byte-swapped to
+// little-endian. A match against it must cover whole samples, and its entry
+// is flagged so that reconstruction swaps the bytes stored on disc.
 func (idx *Index) LPCMSampleSize(loc Location) int {
 	if loc.IsVideo {
 		return 0
