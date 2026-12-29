@@ -8,7 +8,7 @@ Codename: stable
 Architectures: amd64 arm64
 Components: main
 Description: mkvdup (current version; see the apt-history release for older versions)
-Date: Tue, 29 Dec 2026 01:59:43 +0000
+Date: Tue, 29 Dec 2026 03:13:50 +0000
 SHA256:
  d2fd02d8e178b5c9c08e207b50108056ac8d1b085f797b6011a965ef4af1a9bc 654 main/binary-amd64/Packages
  e0016d0a51c58c200b769c79ddd48d7484b08319533ec579bfeb921e905d45b2 467 main/binary-amd64/Packages.gz
@@ -16,8 +16,8 @@ SHA256:
  47ddea0b66b28913a1dd8d2427da542641e4d1843760c37afa1e9a8b66a06e76 465 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQ6q/TINP/n4I2RqbrNt7j4ivzL4wUCazMUDwAKCRDNt7j4ivzL
-4ylxAQDrCByZfyjfDVlQOlQ9DtafzFkOgOvXHHOFNkLrfzZlvQD/ThJ8Rj8AErpN
-3jFRJRScnF4dUBMlDMtrTyU6oSigeQE=
-=iNKt
+iHUEARYKAB0WIQQ6q/TINP/n4I2RqbrNt7j4ivzL4wUCazMlbgAKCRDNt7j4ivzL
+457eAP9QskbkKTpN+dXkaQrWKsRopjRF8b3Vfk/7XX2Qf0BA4QD+I2j/0kn3E7kN
+F9Q0/jsZ4OtnWLlNtcsR5TROFy6QIAI=
+=CvNa
 -----END PGP SIGNATURE-----
