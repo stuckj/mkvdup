@@ -382,8 +382,8 @@ type ESReader interface {
 // PESRangeProvider provides access to PES payload ranges for building range maps.
 // Both MPEGPSParser and MPEGTSParser implement this.
 type PESRangeProvider interface {
-	FilteredVideoRanges() []PESPayloadRange
-	FilteredAudioRanges(subStreamID byte) []PESPayloadRange
+	VideoRangeList() RangeList
+	AudioRangeList(subStreamID byte) RangeList
 	AudioSubStreams() []byte
 }
 

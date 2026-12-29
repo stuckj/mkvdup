@@ -81,7 +81,7 @@ func TestFindDefaults(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			gotGap, gotSize := findDefaults(tt.ranges)
+			gotGap, gotSize := findDefaults(source.NewRangeList(tt.ranges))
 			if gotGap != tt.wantGap {
 				t.Errorf("defaultGap = %d, want %d", gotGap, tt.wantGap)
 			}
@@ -104,12 +104,12 @@ func TestEncodeDecodeRoundTrip_UniformEntries(t *testing.T) {
 		}
 	}
 
-	defGap, defSize := findDefaults(ranges)
+	defGap, defSize := findDefaults(source.NewRangeList(ranges))
 	if defGap != 8 || defSize != 184 {
 		t.Fatalf("findDefaults = (%d, %d), want (8, 184)", defGap, defSize)
 	}
 
-	compressed := encodeCompressedRanges(ranges, defGap, defSize, nil)
+	compressed := encodeCompressedRanges(source.NewRangeList(ranges), defGap, defSize, nil)
 	t.Logf("Compressed %d uniform entries: %d bytes (%.1f bytes/entry)",
 		count, len(compressed), float64(len(compressed))/float64(count))
 
@@ -194,12 +194,12 @@ func TestEncodeDecodeRoundTrip_MixedEntries(t *testing.T) {
 		{FileOffset: 1850, Size: 184, ESOffset: 1638}, // default
 	}
 
-	defGap, defSize := findDefaults(ranges)
+	defGap, defSize := findDefaults(source.NewRangeList(ranges))
 	if defGap != 8 || defSize != 184 {
 		t.Fatalf("findDefaults = (%d, %d), want (8, 184)", defGap, defSize)
 	}
 
-	compressed := encodeCompressedRanges(ranges, defGap, defSize, nil)
+	compressed := encodeCompressedRanges(source.NewRangeList(ranges), defGap, defSize, nil)
 	t.Logf("Compressed %d mixed entries: %d bytes", len(ranges), len(compressed))
 
 	sm, err := buildStreamRangeMap(compressed, len(ranges), defGap, defSize)
@@ -239,8 +239,8 @@ func TestEncodeDecodeRoundTrip_SingleEntry(t *testing.T) {
 		{FileOffset: 42, Size: 100, ESOffset: 0},
 	}
 
-	defGap, defSize := findDefaults(ranges)
-	compressed := encodeCompressedRanges(ranges, defGap, defSize, nil)
+	defGap, defSize := findDefaults(source.NewRangeList(ranges))
+	compressed := encodeCompressedRanges(source.NewRangeList(ranges), defGap, defSize, nil)
 
 	sm, err := buildStreamRangeMap(compressed, 1, defGap, defSize)
 	if err != nil {
@@ -277,8 +277,8 @@ func TestEncodeDecodeRoundTrip_AllExplicit(t *testing.T) {
 		{FileOffset: 1000, Size: 90, ESOffset: 450},
 	}
 
-	defGap, defSize := findDefaults(ranges)
-	compressed := encodeCompressedRanges(ranges, defGap, defSize, nil)
+	defGap, defSize := findDefaults(source.NewRangeList(ranges))
+	compressed := encodeCompressedRanges(source.NewRangeList(ranges), defGap, defSize, nil)
 	t.Logf("Compressed %d all-explicit entries: %d bytes (defGap=%d, defSize=%d)",
 		len(ranges), len(compressed), defGap, defSize)
 
@@ -311,7 +311,7 @@ func TestEncodeRangeMapSection_RoundTrip(t *testing.T) {
 	rmData := []RangeMapData{
 		{
 			FileIndex: 0,
-			VideoRanges: func() []source.PESPayloadRange {
+			VideoRanges: source.NewRangeList(func() []source.PESPayloadRange {
 				ranges := make([]source.PESPayloadRange, 100)
 				for i := range 100 {
 					ranges[i] = source.PESPayloadRange{
@@ -321,11 +321,11 @@ func TestEncodeRangeMapSection_RoundTrip(t *testing.T) {
 					}
 				}
 				return ranges
-			}(),
+			}()),
 			AudioStreams: []AudioRangeData{
 				{
 					SubStreamID: 0x80,
-					Ranges: func() []source.PESPayloadRange {
+					Ranges: source.NewRangeList(func() []source.PESPayloadRange {
 						ranges := make([]source.PESPayloadRange, 50)
 						for i := range 50 {
 							ranges[i] = source.PESPayloadRange{
@@ -335,7 +335,7 @@ func TestEncodeRangeMapSection_RoundTrip(t *testing.T) {
 							}
 						}
 						return ranges
-					}(),
+					}()),
 				},
 			},
 		},
@@ -390,8 +390,8 @@ func TestCoarseIndex_LargeRLERun(t *testing.T) {
 		}
 	}
 
-	defGap, defSize := findDefaults(ranges)
-	compressed := encodeCompressedRanges(ranges, defGap, defSize, nil)
+	defGap, defSize := findDefaults(source.NewRangeList(ranges))
+	compressed := encodeCompressedRanges(source.NewRangeList(ranges), defGap, defSize, nil)
 
 	sm, err := buildStreamRangeMap(compressed, count, defGap, defSize)
 	if err != nil {
@@ -448,8 +448,8 @@ func TestReadData_SpanningManyEntries(t *testing.T) {
 		}
 	}
 
-	defGap, defSize := findDefaults(ranges)
-	compressed := encodeCompressedRanges(ranges, defGap, defSize, nil)
+	defGap, defSize := findDefaults(source.NewRangeList(ranges))
+	compressed := encodeCompressedRanges(source.NewRangeList(ranges), defGap, defSize, nil)
 
 	sm, err := buildStreamRangeMap(compressed, count, defGap, defSize)
 	if err != nil {
@@ -503,8 +503,8 @@ func TestCompressedEncoding_ZeroDeltas(t *testing.T) {
 		{FileOffset: 316, Size: 100, ESOffset: 300}, // gap=8, size=100 (not default)
 	}
 
-	defGap, defSize := findDefaults(ranges)
-	compressed := encodeCompressedRanges(ranges, defGap, defSize, nil)
+	defGap, defSize := findDefaults(source.NewRangeList(ranges))
+	compressed := encodeCompressedRanges(source.NewRangeList(ranges), defGap, defSize, nil)
 
 	// Verify no 0x00 bytes appear as token starters (after the first entry)
 	// The first entry is two uvarints, then subsequent tokens should not start with 0x00
@@ -532,10 +532,10 @@ func TestEncodeCompressedRanges_OffsetFunc(t *testing.T) {
 		{FileOffset: 580, Size: 184, ESOffset: 552},
 	}
 
-	defGap, defSize := findDefaults(ranges)
+	defGap, defSize := findDefaults(source.NewRangeList(ranges))
 
 	// Encode with offset function
-	compressed := encodeCompressedRanges(ranges, defGap, defSize, offsetFunc)
+	compressed := encodeCompressedRanges(source.NewRangeList(ranges), defGap, defSize, offsetFunc)
 
 	// Encode the same ranges but with manually-adjusted offsets and no offsetFunc
 	adjustedRanges := make([]source.PESPayloadRange, len(ranges))
@@ -546,7 +546,7 @@ func TestEncodeCompressedRanges_OffsetFunc(t *testing.T) {
 			ESOffset:   r.ESOffset,
 		}
 	}
-	compressedManual := encodeCompressedRanges(adjustedRanges, defGap, defSize, nil)
+	compressedManual := encodeCompressedRanges(source.NewRangeList(adjustedRanges), defGap, defSize, nil)
 
 	// Both should produce identical compressed output
 	if len(compressed) != len(compressedManual) {
@@ -599,18 +599,18 @@ func TestEncodeRangeMapSection_OffsetFunc(t *testing.T) {
 	rmData := []RangeMapData{
 		{
 			FileIndex: 0,
-			VideoRanges: []source.PESPayloadRange{
+			VideoRanges: source.NewRangeList([]source.PESPayloadRange{
 				{FileOffset: 4, Size: 184, ESOffset: 0},
 				{FileOffset: 196, Size: 184, ESOffset: 184},
 				{FileOffset: 388, Size: 184, ESOffset: 368},
-			},
+			}),
 			AudioStreams: []AudioRangeData{
 				{
 					SubStreamID: 0x80,
-					Ranges: []source.PESPayloadRange{
+					Ranges: source.NewRangeList([]source.PESPayloadRange{
 						{FileOffset: 1000, Size: 184, ESOffset: 0},
 						{FileOffset: 1192, Size: 184, ESOffset: 184},
-					},
+					}),
 				},
 			},
 			OffsetFunc: offsetFunc,

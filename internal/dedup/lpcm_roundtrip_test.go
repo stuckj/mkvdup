@@ -53,13 +53,13 @@ func TestLPCM_RoundTrip_ByteSwap(t *testing.T) {
 			AudioStreams: []AudioRangeData{
 				{
 					SubStreamID: 0xA0,
-					Ranges: []source.PESPayloadRange{
+					Ranges: source.NewRangeList([]source.PESPayloadRange{
 						{
 							FileOffset: int64(fileHeaderSize),
 							Size:       sourceDataSize,
 							ESOffset:   0,
 						},
-					},
+					}),
 				},
 			},
 		},
@@ -240,7 +240,7 @@ func TestLPCM_RoundTrip_MultiPES(t *testing.T) {
 		{
 			FileIndex: 0,
 			AudioStreams: []AudioRangeData{
-				{SubStreamID: 0xA0, Ranges: pesRanges},
+				{SubStreamID: 0xA0, Ranges: source.NewRangeList(pesRanges)},
 			},
 		},
 	}

@@ -12,17 +12,16 @@ func (p *MPEGTSParser) splitTrueHDAC3Streams(sp *scanSplitter) {
 			continue
 		}
 		t.finish()
-		if len(t.ac3Ranges) == 0 {
+		if t.ac3Ranges.len() == 0 {
 			continue
 		}
 
-		// Replace original sub-stream with TrueHD-only ranges, merging
-		// adjacent ones to reduce their count
-		p.audioBySubStream[subID] = mergeAdjacentRanges(t.truehdRanges)
+		// Replace original sub-stream with TrueHD-only ranges
+		p.audioBySubStream[subID] = &t.truehdRanges
 
 		// Add AC3 as a new sub-stream
 		newSubID := byte(len(p.audioSubStreams))
-		p.audioBySubStream[newSubID] = mergeAdjacentRanges(t.ac3Ranges)
+		p.audioBySubStream[newSubID] = &t.ac3Ranges
 		p.subStreamCodec[newSubID] = CodecAC3Audio
 		p.audioSubStreams = append(p.audioSubStreams, newSubID)
 	}
@@ -81,7 +80,7 @@ func (p *MPEGTSParser) splitCombinedAudioRanges(ranges []PESPayloadRange) (ac3Ra
 	s := &truehdSplitter{p: p}
 	s.feed(ranges)
 	s.finish()
-	return s.ac3Ranges, s.truehdRanges
+	return s.ac3Ranges.prefix(s.ac3ES), s.truehdRanges.prefix(s.truehdES)
 }
 
 // splitPending is a run of buffered header bytes not yet attributed to a unit.
@@ -94,7 +93,7 @@ type splitPending struct {
 // stream's ranges a few at a time, in order.
 type truehdSplitter struct {
 	p                       *MPEGTSParser
-	ac3Ranges, truehdRanges []PESPayloadRange
+	ac3Ranges, truehdRanges rangeRuns
 
 	ac3ES, truehdES int64
 	ac3Remaining    int // bytes remaining in current AC3 frame
@@ -180,7 +179,7 @@ func (s *truehdSplitter) feed(ranges []PESPayloadRange) {
 				// Attribute pending ranges + consumed bytes from current range
 				if isAC3 {
 					for _, pr := range s.pendingRanges {
-						s.ac3Ranges = append(s.ac3Ranges, PESPayloadRange{
+						s.ac3Ranges.appendMerged(PESPayloadRange{
 							FileOffset: pr.fileOffset,
 							Size:       pr.size,
 							ESOffset:   s.ac3ES,
@@ -188,7 +187,7 @@ func (s *truehdSplitter) feed(ranges []PESPayloadRange) {
 						s.ac3ES += int64(pr.size)
 					}
 					if consumedFromCurrent > 0 {
-						s.ac3Ranges = append(s.ac3Ranges, PESPayloadRange{
+						s.ac3Ranges.appendMerged(PESPayloadRange{
 							FileOffset: r.FileOffset + int64(pos),
 							Size:       consumedFromCurrent,
 							ESOffset:   s.ac3ES,
@@ -198,7 +197,7 @@ func (s *truehdSplitter) feed(ranges []PESPayloadRange) {
 					s.ac3Remaining = unitSize - s.headerBufLen
 				} else {
 					for _, pr := range s.pendingRanges {
-						s.truehdRanges = append(s.truehdRanges, PESPayloadRange{
+						s.truehdRanges.appendMerged(PESPayloadRange{
 							FileOffset: pr.fileOffset,
 							Size:       pr.size,
 							ESOffset:   s.truehdES,
@@ -206,7 +205,7 @@ func (s *truehdSplitter) feed(ranges []PESPayloadRange) {
 						s.truehdES += int64(pr.size)
 					}
 					if consumedFromCurrent > 0 {
-						s.truehdRanges = append(s.truehdRanges, PESPayloadRange{
+						s.truehdRanges.appendMerged(PESPayloadRange{
 							FileOffset: r.FileOffset + int64(pos),
 							Size:       consumedFromCurrent,
 							ESOffset:   s.truehdES,
@@ -218,7 +217,7 @@ func (s *truehdSplitter) feed(ranges []PESPayloadRange) {
 			} else {
 				// Unrecognized — attribute all buffered bytes to TrueHD
 				for _, pr := range s.pendingRanges {
-					s.truehdRanges = append(s.truehdRanges, PESPayloadRange{
+					s.truehdRanges.appendMerged(PESPayloadRange{
 						FileOffset: pr.fileOffset,
 						Size:       pr.size,
 						ESOffset:   s.truehdES,
@@ -226,7 +225,7 @@ func (s *truehdSplitter) feed(ranges []PESPayloadRange) {
 					s.truehdES += int64(pr.size)
 				}
 				if consumedFromCurrent > 0 {
-					s.truehdRanges = append(s.truehdRanges, PESPayloadRange{
+					s.truehdRanges.appendMerged(PESPayloadRange{
 						FileOffset: r.FileOffset + int64(pos),
 						Size:       consumedFromCurrent,
 						ESOffset:   s.truehdES,
@@ -243,7 +242,7 @@ func (s *truehdSplitter) feed(ranges []PESPayloadRange) {
 		for pos < len(data) {
 			if s.ac3Remaining > 0 {
 				consume := min(s.ac3Remaining, len(data)-pos)
-				s.ac3Ranges = append(s.ac3Ranges, PESPayloadRange{
+				s.ac3Ranges.appendMerged(PESPayloadRange{
 					FileOffset: r.FileOffset + int64(pos),
 					Size:       consume,
 					ESOffset:   s.ac3ES,
@@ -256,7 +255,7 @@ func (s *truehdSplitter) feed(ranges []PESPayloadRange) {
 
 			if s.truehdRemaining > 0 {
 				consume := min(s.truehdRemaining, len(data)-pos)
-				s.truehdRanges = append(s.truehdRanges, PESPayloadRange{
+				s.truehdRanges.appendMerged(PESPayloadRange{
 					FileOffset: r.FileOffset + int64(pos),
 					Size:       consume,
 					ESOffset:   s.truehdES,
@@ -307,7 +306,7 @@ func (s *truehdSplitter) feed(ranges []PESPayloadRange) {
 			}
 
 			// Unrecognized — consume byte-by-byte as TrueHD
-			s.truehdRanges = append(s.truehdRanges, PESPayloadRange{
+			s.truehdRanges.appendMerged(PESPayloadRange{
 				FileOffset: r.FileOffset + int64(pos),
 				Size:       1,
 				ESOffset:   s.truehdES,
@@ -323,7 +322,7 @@ func (s *truehdSplitter) finish() {
 	// Attribute remaining buffered bytes to TrueHD
 	if s.headerBufLen > 0 {
 		for _, pr := range s.pendingRanges {
-			s.truehdRanges = append(s.truehdRanges, PESPayloadRange{
+			s.truehdRanges.appendMerged(PESPayloadRange{
 				FileOffset: pr.fileOffset,
 				Size:       pr.size,
 				ESOffset:   s.truehdES,

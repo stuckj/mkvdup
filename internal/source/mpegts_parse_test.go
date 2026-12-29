@@ -36,7 +36,7 @@ func TestMPEGTSParser_BasicParsing(t *testing.T) {
 	}
 
 	// Verify video ranges
-	vr := p.FilteredVideoRanges()
+	vr := collectRanges(p.VideoRangeList())
 	if len(vr) != 3 {
 		t.Fatalf("video ranges count = %d, want 3", len(vr))
 	}
@@ -52,14 +52,14 @@ func TestMPEGTSParser_BasicParsing(t *testing.T) {
 	}
 
 	// Verify audio ranges
-	ar := p.FilteredAudioRanges(0)
+	ar := collectRanges(p.AudioRangeList(0))
 	if len(ar) != 1 || ar[0] != (PESPayloadRange{FileOffset: 785, Size: 175, ESOffset: 0}) {
 		t.Errorf("audioRanges[0] = %+v, want {785, 175, 0}", ar[0])
 	}
 
 	// H.264 should not filter user_data — filtered == raw
-	if &p.filteredVideoRanges[0] != &p.videoRanges[0] {
-		t.Error("H.264 filteredVideoRanges should be same slice as videoRanges")
+	if p.filteredVideoRanges != p.videoRanges {
+		t.Error("H.264 filteredVideoRanges should be the same list as videoRanges")
 	}
 }
 
@@ -133,7 +133,7 @@ func TestMPEGTSParser_AdaptFieldOnly(t *testing.T) {
 	}
 
 	// Only 2 ranges (adapt-only packet skipped)
-	if got := len(p.FilteredVideoRanges()); got != 2 {
+	if got := len(collectRanges(p.VideoRangeList())); got != 2 {
 		t.Errorf("video ranges count = %d, want 2", got)
 	}
 	if got := p.TotalESSize(true); got != 359 {
@@ -282,7 +282,7 @@ func TestMPEGTSParser_StandardTS188(t *testing.T) {
 	}
 
 	// Verify file offsets differ from M2TS (no 4-byte timestamp prefix)
-	vr := p.FilteredVideoRanges()
+	vr := collectRanges(p.VideoRangeList())
 	if len(vr) != 2 {
 		t.Fatalf("video ranges count = %d, want 2", len(vr))
 	}

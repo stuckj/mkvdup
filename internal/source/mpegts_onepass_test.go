@@ -126,8 +126,8 @@ func TestParse_ReadsDataOnce(t *testing.T) {
 // compareParsed checks that got found the same streams and ranges as want.
 func compareParsed(t *testing.T, got, want *MPEGTSParser) {
 	t.Helper()
-	if !equalRanges(got.FilteredVideoRanges(), want.FilteredVideoRanges()) {
-		t.Errorf("video ranges differ: %d, want %d", len(got.FilteredVideoRanges()), len(want.FilteredVideoRanges()))
+	if !equalRanges(collectRanges(got.VideoRangeList()), collectRanges(want.VideoRangeList())) {
+		t.Errorf("video ranges differ: %d, want %d", len(collectRanges(got.VideoRangeList())), len(collectRanges(want.VideoRangeList())))
 	}
 	if !bytes.Equal(got.AudioSubStreams(), want.AudioSubStreams()) {
 		t.Fatalf("audio sub-streams = %v, want %v", got.AudioSubStreams(), want.AudioSubStreams())
@@ -136,7 +136,7 @@ func compareParsed(t *testing.T, got, want *MPEGTSParser) {
 		if got.SubStreamCodec(id) != want.SubStreamCodec(id) {
 			t.Errorf("sub-stream %d: codec %v, want %v", id, got.SubStreamCodec(id), want.SubStreamCodec(id))
 		}
-		if g, w := got.FilteredAudioRanges(id), want.FilteredAudioRanges(id); !equalRanges(g, w) {
+		if g, w := collectRanges(got.AudioRangeList(id)), collectRanges(want.AudioRangeList(id)); !equalRanges(g, w) {
 			t.Errorf("sub-stream %d: ranges differ: %d (%d bytes), want %d (%d bytes)",
 				id, len(g), totalESSizeFromRanges(g), len(w), totalESSizeFromRanges(w))
 		}

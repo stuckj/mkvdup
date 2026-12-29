@@ -19,6 +19,9 @@ func (p *MPEGTSParser) Parse() error {
 
 // ParseWithProgress scans the M2TS file with progress reporting.
 func (p *MPEGTSParser) ParseWithProgress(progress MPEGTSProgressFunc) error {
+	if p.size >= maxRunsOffset {
+		return fmt.Errorf("clip of %d bytes is too large", p.size)
+	}
 	if p.multiRegion != nil {
 		return p.parseMultiRegion(progress)
 	}
@@ -30,6 +33,9 @@ func (p *MPEGTSParser) ParseWithProgress(progress MPEGTSProgressFunc) error {
 func (p *MPEGTSParser) ParseAndChecksum(progress MPEGTSProgressFunc) (uint64, error) {
 	if p.multiRegion != nil {
 		return 0, fmt.Errorf("checksum of multi-region data is not supported")
+	}
+	if p.size >= maxRunsOffset {
+		return 0, fmt.Errorf("clip of %d bytes is too large", p.size)
 	}
 	h := xxhash.New()
 	if err := p.parseContiguous(progress, h); err != nil {
@@ -219,14 +225,11 @@ func (p *MPEGTSParser) initScanState() *scanState {
 		trackedPIDs[pid] = true
 	}
 
-	// Pre-allocate range slices
-	estimatedPackets := int(p.size) / p.packetSize
 	if p.videoPID != 0 {
-		p.videoRanges = make([]PESPayloadRange, 0, estimatedPackets*7/10)
+		p.videoRanges = &rangeRuns{}
 	}
 	for _, pid := range p.audioPIDs {
-		subID := p.pidToSubStream[pid]
-		p.audioBySubStream[subID] = make([]PESPayloadRange, 0, estimatedPackets/10/len(p.audioPIDs))
+		p.audioBySubStream[p.pidToSubStream[pid]] = &rangeRuns{}
 	}
 
 	pesStates := make(map[uint16]*pesState)
@@ -324,7 +327,7 @@ func (p *MPEGTSParser) scanPackets(data []byte, startPos int, logicalBase int64,
 			fileOffset := logPayloadOff + int64(pesHeaderSize)
 
 			if pid == p.videoPID {
-				p.videoRanges = append(p.videoRanges, PESPayloadRange{
+				p.videoRanges.append(PESPayloadRange{
 					FileOffset: fileOffset,
 					Size:       len(esPayload),
 					ESOffset:   ss.videoESOffset,
@@ -332,7 +335,7 @@ func (p *MPEGTSParser) scanPackets(data []byte, startPos int, logicalBase int64,
 				ss.videoESOffset += int64(len(esPayload))
 			} else {
 				subID := p.pidToSubStream[pid]
-				p.audioBySubStream[subID] = append(p.audioBySubStream[subID], PESPayloadRange{
+				p.audioBySubStream[subID].append(PESPayloadRange{
 					FileOffset: fileOffset,
 					Size:       len(esPayload),
 					ESOffset:   ss.audioESOffsets[subID],
@@ -360,7 +363,7 @@ func (p *MPEGTSParser) scanPackets(data []byte, startPos int, logicalBase int64,
 			}
 
 			if pid == p.videoPID {
-				p.videoRanges = append(p.videoRanges, PESPayloadRange{
+				p.videoRanges.append(PESPayloadRange{
 					FileOffset: fileOffset,
 					Size:       len(esPayload),
 					ESOffset:   ss.videoESOffset,
@@ -368,7 +371,7 @@ func (p *MPEGTSParser) scanPackets(data []byte, startPos int, logicalBase int64,
 				ss.videoESOffset += int64(len(esPayload))
 			} else {
 				subID := p.pidToSubStream[pid]
-				p.audioBySubStream[subID] = append(p.audioBySubStream[subID], PESPayloadRange{
+				p.audioBySubStream[subID].append(PESPayloadRange{
 					FileOffset: fileOffset,
 					Size:       len(esPayload),
 					ESOffset:   ss.audioESOffsets[subID],
@@ -397,7 +400,7 @@ func (p *MPEGTSParser) finalizeParse(sp *scanSplitter) error {
 	}
 
 	if sp.filterVideo {
-		p.filteredVideoRanges = sp.videoRanges
+		p.filteredVideoRanges = &sp.videoRanges
 	} else {
 		p.filteredVideoRanges = p.videoRanges
 	}
@@ -410,9 +413,9 @@ func (p *MPEGTSParser) finalizeParse(sp *scanSplitter) error {
 		p.lpcmSample[id], p.lpcmFrame[id] = uint8(sample), uint8(frame)
 	}
 
-	p.audioTable = &subStreamTable{}
+	p.audioTable = &[256]*rangeRuns{}
 	for id, ranges := range p.audioBySubStream {
-		p.audioTable.ranges[id] = ranges
+		p.audioTable[id] = ranges
 	}
 
 	return nil

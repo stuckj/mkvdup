@@ -16,22 +16,22 @@ const splitDetectSize = 32 * 1024
 // that the clip is still read only once.
 type scanSplitter struct {
 	p      *MPEGTSParser
-	next   map[byte]int  // per combined stream: ranges already split
-	decide map[byte]bool // streams that may be combined, not yet known
+	iters  map[byte]*RangeIter // per combined stream: up to where it is split
+	decide map[byte]bool       // streams that may be combined, not yet known
 
 	truehd map[byte]*truehdSplitter
 	dts    map[byte]*dtsCoreSplitter
 
 	filterVideo bool // MPEG-2: videoRanges replaces the parser's
-	nextVideo   int
-	videoRanges []PESPayloadRange
+	videoIter   RangeIter
+	videoRanges rangeRuns
 	videoES     int64
 }
 
 func newScanSplitter(p *MPEGTSParser) *scanSplitter {
 	s := &scanSplitter{
 		p:      p,
-		next:   make(map[byte]int),
+		iters:  make(map[byte]*RangeIter),
 		decide: make(map[byte]bool),
 		truehd: make(map[byte]*truehdSplitter),
 		dts:    make(map[byte]*dtsCoreSplitter),
@@ -39,7 +39,7 @@ func newScanSplitter(p *MPEGTSParser) *scanSplitter {
 		filterVideo: p.videoCodec == CodecMPEG2Video,
 	}
 	if s.filterVideo {
-		s.videoRanges = make([]PESPayloadRange, 0, cap(p.videoRanges))
+		s.videoIter = p.videoRanges.list().Iter()
 	}
 	for _, id := range p.audioSubStreams {
 		if c := p.subStreamCodec[id]; c == CodecTrueHDAudio || c == CodecDTSHDAudio {
@@ -53,15 +53,15 @@ func newScanSplitter(p *MPEGTSParser) *scanSplitter {
 // last call, when no more ranges will come.
 func (s *scanSplitter) feed(final bool) {
 	if s.filterVideo {
-		s.filterUserData(s.p.videoRanges[s.nextVideo:])
-		s.nextVideo = len(s.p.videoRanges)
+		feedRanges(&s.videoIter, s.filterUserData)
 	}
 	for id := range s.decide {
-		ranges := s.p.audioBySubStream[id]
-		if !final && totalESSizeFromRanges(ranges) < splitDetectSize {
+		all := s.p.audioBySubStream[id]
+		if !final && all.esSize() < splitDetectSize {
 			continue
 		}
 		delete(s.decide, id)
+		ranges := all.prefix(splitDetectSize)
 		if s.p.subStreamCodec[id] == CodecTrueHDAudio {
 			if s.p.detectCombinedTrueHDAC3(ranges) {
 				s.truehd[id] = &truehdSplitter{p: s.p}
@@ -71,16 +71,34 @@ func (s *scanSplitter) feed(final bool) {
 				s.dts[id] = d
 			}
 		}
+		it := all.list().Iter()
+		s.iters[id] = &it
 	}
 	for id, t := range s.truehd {
-		ranges := s.p.audioBySubStream[id]
-		t.feed(ranges[s.next[id]:])
-		s.next[id] = len(ranges)
+		feedRanges(s.iters[id], t.feed)
 	}
 	for id, d := range s.dts {
-		ranges := s.p.audioBySubStream[id]
-		d.feed(ranges[s.next[id]:])
-		s.next[id] = len(ranges)
+		feedRanges(s.iters[id], d.feed)
+	}
+}
+
+// feedRanges passes the rest of it's ranges to feed, a batch at a time.
+func feedRanges(it *RangeIter, feed func([]PESPayloadRange)) {
+	var batch [512]PESPayloadRange
+	for {
+		n := 0
+		for n < len(batch) {
+			r, ok := it.Next()
+			if !ok {
+				break
+			}
+			batch[n] = r
+			n++
+		}
+		if n == 0 {
+			return
+		}
+		feed(batch[:n])
 	}
 }
 
@@ -108,7 +126,7 @@ func (s *scanSplitter) filterUserData(ranges []PESPayloadRange) {
 				data[pos-1] == 0x00 && data[pos-2] == 0x00 && data[pos+1] == UserDataStartCode {
 				startCodePos := pos - 2
 				if startCodePos > rangeStart {
-					s.videoRanges = append(s.videoRanges, PESPayloadRange{
+					s.videoRanges.append(PESPayloadRange{
 						FileOffset: rawRange.FileOffset + int64(rangeStart),
 						Size:       startCodePos - rangeStart,
 						ESOffset:   s.videoES,
@@ -137,7 +155,7 @@ func (s *scanSplitter) filterUserData(ranges []PESPayloadRange) {
 		}
 
 		if rangeStart < len(data) {
-			s.videoRanges = append(s.videoRanges, PESPayloadRange{
+			s.videoRanges.append(PESPayloadRange{
 				FileOffset: rawRange.FileOffset + int64(rangeStart),
 				Size:       len(data) - rangeStart,
 				ESOffset:   s.videoES,

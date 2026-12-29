@@ -92,26 +92,27 @@ const findDefaultsSampleSize = 10000
 // findDefaults finds the most common gap and size in a range sequence.
 // Uses sampling for large inputs to avoid expensive map operations.
 // Returns (0, 0) if ranges are too small or values don't fit in uint16.
-func findDefaults(ranges []source.PESPayloadRange) (defaultGap int64, defaultSize int) {
-	if len(ranges) < 2 {
-		if len(ranges) == 1 {
-			return 0, ranges[0].Size
-		}
-		return 0, 0
+func findDefaults(ranges source.RangeList) (defaultGap int64, defaultSize int) {
+	if ranges.Len() < 2 {
+		it := ranges.Iter()
+		only, _ := it.Next()
+		return 0, only.Size
 	}
 
 	// Sample a prefix — patterns in PES streams are consistent throughout.
-	sampleLen := len(ranges)
-	if sampleLen > findDefaultsSampleSize {
-		sampleLen = findDefaultsSampleSize
-	}
+	sampleLen := min(ranges.Len(), findDefaultsSampleSize)
 
-	// Count gap frequencies (sample only)
+	// Count gap and size frequencies (sample only)
 	gapCounts := make(map[int64]int)
+	sizeCounts := make(map[int]int)
+	it := ranges.Iter()
+	prev, _ := it.Next()
+	sizeCounts[prev.Size]++
 	for i := 1; i < sampleLen; i++ {
-		prevEnd := ranges[i-1].FileOffset + int64(ranges[i-1].Size)
-		gap := ranges[i].FileOffset - prevEnd
-		gapCounts[gap]++
+		r, _ := it.Next()
+		gapCounts[r.FileOffset-prev.FileOffset-int64(prev.Size)]++
+		sizeCounts[r.Size]++
+		prev = r
 	}
 
 	var bestGap int64
@@ -121,12 +122,6 @@ func findDefaults(ranges []source.PESPayloadRange) (defaultGap int64, defaultSiz
 			bestGap = gap
 			bestGapCount = count
 		}
-	}
-
-	// Count size frequencies (sample only)
-	sizeCounts := make(map[int]int)
-	for i := 0; i < sampleLen; i++ {
-		sizeCounts[ranges[i].Size]++
 	}
 
 	var bestSize int
@@ -158,8 +153,10 @@ func findDefaults(ranges []source.PESPayloadRange) (defaultGap int64, defaultSiz
 // offsetFunc, if non-nil, converts parser-relative FileOffset values to
 // source-file-relative offsets (e.g., adding ISO base offset). The encoded
 // data always stores converted offsets.
-func encodeCompressedRanges(ranges []source.PESPayloadRange, defaultGap int64, defaultSize int, offsetFunc func(int64) int64) []byte {
-	if len(ranges) == 0 {
+func encodeCompressedRanges(ranges source.RangeList, defaultGap int64, defaultSize int, offsetFunc func(int64) int64) []byte {
+	it := ranges.Iter()
+	prev, ok := it.Next()
+	if !ok {
 		return nil
 	}
 
@@ -170,7 +167,7 @@ func encodeCompressedRanges(ranges []source.PESPayloadRange, defaultGap int64, d
 	var varintBuf [binary.MaxVarintLen64]byte
 
 	// Resolve first entry's offset (apply conversion if needed)
-	prevOff := ranges[0].FileOffset
+	prevOff := prev.FileOffset
 	if offsetFunc != nil {
 		prevOff = offsetFunc(prevOff)
 	}
@@ -178,22 +175,26 @@ func encodeCompressedRanges(ranges []source.PESPayloadRange, defaultGap int64, d
 	// First entry: always explicit
 	n := binary.PutUvarint(varintBuf[:], uint64(prevOff))
 	out = append(out, varintBuf[:n]...)
-	n = binary.PutUvarint(varintBuf[:], uint64(ranges[0].Size))
+	n = binary.PutUvarint(varintBuf[:], uint64(prev.Size))
 	out = append(out, varintBuf[:n]...)
 
 	// Subsequent entries: RLE or explicit
 	rleCount := 0
 
-	for i := 1; i < len(ranges); i++ {
-		curOff := ranges[i].FileOffset
+	for {
+		cur, ok := it.Next()
+		if !ok {
+			break
+		}
+		curOff := cur.FileOffset
 		if offsetFunc != nil {
 			curOff = offsetFunc(curOff)
 		}
 
-		prevEnd := prevOff + int64(ranges[i-1].Size)
+		prevEnd := prevOff + int64(prev.Size)
 		gap := curOff - prevEnd
 
-		if gap == defaultGap && ranges[i].Size == defaultSize {
+		if gap == defaultGap && cur.Size == defaultSize {
 			rleCount++
 		} else {
 			// Flush pending RLE
@@ -210,11 +211,11 @@ func encodeCompressedRanges(ranges []source.PESPayloadRange, defaultGap int64, d
 
 			n := binary.PutUvarint(varintBuf[:], encoded)
 			out = append(out, varintBuf[:n]...)
-			n = binary.PutUvarint(varintBuf[:], uint64(ranges[i].Size))
+			n = binary.PutUvarint(varintBuf[:], uint64(cur.Size))
 			out = append(out, varintBuf[:n]...)
 		}
 
-		prevOff = curOff
+		prev, prevOff = cur, curOff
 	}
 
 	// Flush final RLE
@@ -821,7 +822,7 @@ func readRangeMapSection(data []byte) ([]SourceRangeMaps, error) {
 // ready for serialization into the dedup file.
 type RangeMapData struct {
 	FileIndex    uint16
-	VideoRanges  []source.PESPayloadRange
+	VideoRanges  source.RangeList
 	AudioStreams []AudioRangeData
 	OffsetFunc   func(int64) int64 // optional: converts parser-relative to source-file-relative FileOffset
 }
@@ -829,7 +830,7 @@ type RangeMapData struct {
 // AudioRangeData holds range data for one audio sub-stream.
 type AudioRangeData struct {
 	SubStreamID byte
-	Ranges      []source.PESPayloadRange
+	Ranges      source.RangeList
 }
 
 // encodeRangeMapSection encodes the entire range map section to a byte buffer.
@@ -849,7 +850,7 @@ func encodeRangeMapSection(rangeMaps []RangeMapData) ([]byte, error) {
 	for _, rm := range rangeMaps {
 		// Count streams
 		streamCount := uint8(0)
-		if len(rm.VideoRanges) > 0 {
+		if rm.VideoRanges.Len() > 0 {
 			streamCount++
 		}
 		streamCount += uint8(len(rm.AudioStreams))
@@ -859,7 +860,7 @@ func encodeRangeMapSection(rangeMaps []RangeMapData) ([]byte, error) {
 		buf.WriteByte(streamCount)
 
 		// Video stream
-		if len(rm.VideoRanges) > 0 {
+		if rm.VideoRanges.Len() > 0 {
 			writeCompressedStream(&buf, rm.FileIndex, 0, 0, rm.VideoRanges, rm.OffsetFunc)
 		}
 
@@ -875,13 +876,13 @@ func encodeRangeMapSection(rangeMaps []RangeMapData) ([]byte, error) {
 // writeCompressedStream writes one stream's compressed range data.
 // offsetFunc, if non-nil, converts parser-relative FileOffset values to
 // source-file-relative offsets during encoding.
-func writeCompressedStream(buf *bytes.Buffer, fileIndex uint16, streamType uint8, subStreamID byte, ranges []source.PESPayloadRange, offsetFunc func(int64) int64) {
+func writeCompressedStream(buf *bytes.Buffer, fileIndex uint16, streamType uint8, subStreamID byte, ranges source.RangeList, offsetFunc func(int64) int64) {
 	// Stream header: FileIndex(2) + StreamType(1) + SubStreamID(1) + EntryCount(4) = 8 bytes
 	var hdrBuf [16]byte
 	binary.LittleEndian.PutUint16(hdrBuf[0:2], fileIndex)
 	hdrBuf[2] = streamType
 	hdrBuf[3] = subStreamID
-	binary.LittleEndian.PutUint32(hdrBuf[4:8], uint32(len(ranges)))
+	binary.LittleEndian.PutUint32(hdrBuf[4:8], uint32(ranges.Len()))
 	buf.Write(hdrBuf[:8])
 
 	// Find defaults (parser-relative offsets — gaps are the same in both domains

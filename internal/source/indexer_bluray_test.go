@@ -40,11 +40,11 @@ func TestParseAndChecksum(t *testing.T) {
 	if err := ref.Parse(); err != nil {
 		t.Fatal(err)
 	}
-	if !reflect.DeepEqual(p.FilteredVideoRanges(), ref.FilteredVideoRanges()) {
+	if !reflect.DeepEqual(collectRanges(p.VideoRangeList()), collectRanges(ref.VideoRangeList())) {
 		t.Error("video ranges differ from Parse")
 	}
 	for _, id := range ref.AudioSubStreams() {
-		if !reflect.DeepEqual(p.FilteredAudioRanges(id), ref.FilteredAudioRanges(id)) {
+		if !reflect.DeepEqual(collectRanges(p.AudioRangeList(id)), collectRanges(ref.AudioRangeList(id))) {
 			t.Errorf("sub-stream %d ranges differ from Parse", id)
 		}
 	}

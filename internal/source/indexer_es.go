@@ -12,8 +12,8 @@ type esDataProvider interface {
 	Data() []byte
 	DataSlice(off int64, size int) []byte
 	DataSize() int64
-	FilteredVideoRanges() []PESPayloadRange
-	FilteredAudioRanges(subStreamID byte) []PESPayloadRange
+	VideoRangeList() RangeList
+	AudioRangeList(subStreamID byte) RangeList
 	ReadESData(esOffset int64, size int, isVideo bool) ([]byte, error)
 	ReadAudioSubStreamData(subStreamID byte, esOffset int64, size int) ([]byte, error)
 	IsLPCMSubStream(subStreamID byte) bool
@@ -25,7 +25,7 @@ type syncPointFinder func(data []byte) []int
 // indexTrack is one elementary stream to index: its PES payload ranges, in
 // file order, and how to find sync points in them.
 type indexTrack struct {
-	ranges      []PESPayloadRange
+	ranges      RangeList
 	isVideo     bool
 	subStreamID byte
 	esSize      int64 // windows must end within this ES size
@@ -38,8 +38,17 @@ type indexTrack struct {
 	swapped bool
 
 	esBase              int64
-	next                int
+	iter                RangeIter
+	next                PESPayloadRange // the range to index next, unless done
+	done                bool
 	fast, slow, skipped int
+}
+
+// advance moves t to its next range.
+func (t *indexTrack) advance() {
+	var ok bool
+	t.next, ok = t.iter.Next()
+	t.done = !ok
 }
 
 // videoTrack returns the video track of p, or nil if it has none.
@@ -47,7 +56,7 @@ func videoTrack(p esDataProvider, esSize int64) *indexTrack {
 	if esSize <= 0 {
 		return nil
 	}
-	return &indexTrack{ranges: p.FilteredVideoRanges(), isVideo: true, esSize: esSize, find: FindVideoNALStarts}
+	return &indexTrack{ranges: p.VideoRangeList(), isVideo: true, esSize: esSize, find: FindVideoNALStarts}
 }
 
 // audioTrack returns an audio or subtitle sub-stream track of p using find,
@@ -57,7 +66,7 @@ func audioTrack(p esDataProvider, subStreamID byte, esSize int64, find syncPoint
 		return nil
 	}
 	return &indexTrack{
-		ranges:      p.FilteredAudioRanges(subStreamID),
+		ranges:      p.AudioRangeList(subStreamID),
 		subStreamID: subStreamID,
 		esSize:      esSize,
 		find:        find,
@@ -72,8 +81,10 @@ func audioTrack(p esDataProvider, subStreamID byte, esSize int64, find syncPoint
 func (idx *Indexer) indexTracks(fileIndex uint16, p esDataProvider, tracks []*indexTrack, progress func(int64)) {
 	h := make(trackHeap, 0, len(tracks))
 	for _, t := range tracks {
-		if t != nil && len(t.ranges) > 0 {
+		if t != nil && t.ranges.Len() > 0 {
 			t.esBase = esBaseOf(p, t.isVideo, t.subStreamID)
+			t.iter = t.ranges.Iter()
+			t.advance()
 			h = append(h, t)
 		}
 	}
@@ -85,9 +96,9 @@ func (idx *Indexer) indexTracks(fileIndex uint16, p esDataProvider, tracks []*in
 		t := h[0]
 		// Take ranges from t until another track's next range comes first.
 		limit := h.secondOffset()
-		for t.next < len(t.ranges) && t.ranges[t.next].FileOffset <= limit {
-			r := t.ranges[t.next]
-			t.next++
+		for !t.done && t.next.FileOffset <= limit {
+			r := t.next
+			t.advance()
 			if r.FileOffset+int64(r.Size) <= dataSize {
 				idx.indexRange(fileIndex, p, t, r)
 			}
@@ -96,7 +107,7 @@ func (idx *Indexer) indexTracks(fileIndex uint16, p esDataProvider, tracks []*in
 				progress(r.FileOffset)
 			}
 		}
-		if t.next == len(t.ranges) {
+		if t.done {
 			h.pop()
 		} else {
 			h.down(0)
@@ -105,7 +116,7 @@ func (idx *Indexer) indexTracks(fileIndex uint16, p esDataProvider, tracks []*in
 
 	if idx.verboseWriter != nil {
 		for _, t := range tracks {
-			if t == nil || len(t.ranges) == 0 {
+			if t == nil || t.ranges.Len() == 0 {
 				continue
 			}
 			kind := "video"
@@ -172,8 +183,7 @@ func (idx *Indexer) indexRange(fileIndex uint16, p esDataProvider, t *indexTrack
 type trackHeap []*indexTrack
 
 func (h trackHeap) offset(i int) int64 {
-	t := h[i]
-	return t.ranges[t.next].FileOffset
+	return h[i].next.FileOffset
 }
 
 func (h trackHeap) init() {

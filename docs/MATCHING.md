@@ -136,6 +136,10 @@ The parser identifies streams via MPEG-TS Program Specific Information:
 
 Unlike DVDs where audio is multiplexed in Private Stream 1 with sub-stream IDs, Blu-ray audio tracks have individual PIDs. The parser assigns sequential byte sub-stream IDs (0, 1, 2, ...) to audio and subtitle PIDs in PMT order, maintaining compatibility with the `Location.AudioSubStreamID` field used throughout the codebase. PGS subtitle PIDs (stream type 0x90) are included in the same sub-stream infrastructure as audio.
 
+### Payload Range Storage
+
+A transport stream has a payload range for nearly every 192-byte packet, about 250 million in a 47 GB clip. The parser stores them as runs: consecutive ranges of one size, evenly spaced in the file and contiguous in the stream, take 16 bytes together. A run ends where another stream's packet comes between, or a packet has a PES header or adaptation field, so memory grows with the number of such breaks rather than with the clip. Runs are kept in fixed-size blocks, so the list grows without being copied.
+
 ### Passes Over Each M2TS
 
 An M2TS in a BDMV folder is read twice, however many tracks it has:

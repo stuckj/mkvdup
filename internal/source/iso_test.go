@@ -256,9 +256,9 @@ func TestISOAdapterAdjustsOffsets(t *testing.T) {
 
 	adapter := newISOAdapter(parser, fullISO, baseOffset)
 
-	// FilteredVideoRanges should return parser's ranges directly (zero-copy)
-	parserRanges := parser.FilteredVideoRanges()
-	adapterRanges := adapter.FilteredVideoRanges()
+	// VideoRangeList should return parser's ranges directly (zero-copy)
+	parserRanges := collectRanges(parser.VideoRangeList())
+	adapterRanges := collectRanges(adapter.VideoRangeList())
 
 	if len(adapterRanges) != len(parserRanges) {
 		t.Fatalf("range count mismatch: parser=%d, adapter=%d", len(parserRanges), len(adapterRanges))

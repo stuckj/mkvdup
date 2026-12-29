@@ -25,12 +25,12 @@ type MPEGTSParser struct {
 	videoCodec CodecType // for user_data filtering decision
 
 	// PES payload ranges (one entry per TS payload chunk for tracked PIDs)
-	videoRanges         []PESPayloadRange
-	filteredVideoRanges []PESPayloadRange // excludes user_data for MPEG-2 only
-	audioBySubStream    map[byte][]PESPayloadRange
+	videoRanges         *rangeRuns
+	filteredVideoRanges *rangeRuns // excludes user_data for MPEG-2 only
+	audioBySubStream    map[byte]*rangeRuns
 	// audioTable mirrors audioBySubStream for ReadAudioByteWithHint; nil
 	// until parsing completes.
-	audioTable *subStreamTable
+	audioTable *[256]*rangeRuns
 
 	// Audio PID → sub-stream ID mapping
 	audioSubStreams []byte             // sequential IDs: 0, 1, 2, ...
@@ -54,7 +54,7 @@ func NewMPEGTSParser(data []byte) *MPEGTSParser {
 	return &MPEGTSParser{
 		data:             data,
 		size:             int64(len(data)),
-		audioBySubStream: make(map[byte][]PESPayloadRange),
+		audioBySubStream: make(map[byte]*rangeRuns),
 		pidToSubStream:   make(map[uint16]byte),
 		subStreamToPID:   make(map[byte]uint16),
 		subStreamCodec:   make(map[byte]CodecType),
@@ -69,7 +69,7 @@ func NewMPEGTSParserMultiRegion(mr *multiRegionData) *MPEGTSParser {
 	return &MPEGTSParser{
 		multiRegion:      mr,
 		size:             mr.Len(),
-		audioBySubStream: make(map[byte][]PESPayloadRange),
+		audioBySubStream: make(map[byte]*rangeRuns),
 		pidToSubStream:   make(map[uint16]byte),
 		subStreamToPID:   make(map[byte]uint16),
 		subStreamCodec:   make(map[byte]CodecType),
@@ -97,29 +97,29 @@ func (p *MPEGTSParser) ReadESData(esOffset int64, size int, isVideo bool) ([]byt
 		return nil, fmt.Errorf("audio uses per-sub-stream methods, use ReadAudioSubStreamData")
 	}
 	ranges := p.filteredVideoRanges
-	if len(ranges) == 0 {
+	if ranges.len() == 0 {
 		ranges = p.videoRanges
 	}
-	return readFromRanges(p.data, p.multiRegion, p.size, ranges, esOffset, size)
+	return ranges.read(p.data, p.multiRegion, p.size, esOffset, size)
 }
 
 // ESOffsetToFileOffset converts an ES offset to a file offset and remaining bytes.
 func (p *MPEGTSParser) ESOffsetToFileOffset(esOffset int64, isVideo bool) (fileOffset int64, remaining int) {
-	var ranges []PESPayloadRange
+	var ranges *rangeRuns
 	if isVideo {
 		ranges = p.filteredVideoRanges
-		if len(ranges) == 0 {
+		if ranges.len() == 0 {
 			ranges = p.videoRanges
 		}
 	} else {
 		return -1, 0
 	}
 
-	idx := binarySearchRanges(ranges, esOffset)
-	if idx < 0 {
+	it, ok := ranges.seek(esOffset)
+	if !ok {
 		return -1, 0
 	}
-	r := ranges[idx]
+	r, _ := it.Next()
 	offsetInPayload := esOffset - r.ESOffset
 	return r.FileOffset + offsetInPayload, r.Size - int(offsetInPayload)
 }
@@ -129,10 +129,10 @@ func (p *MPEGTSParser) TotalESSize(isVideo bool) int64 {
 	if !isVideo {
 		return 0
 	}
-	if p.filterUserData && len(p.filteredVideoRanges) > 0 {
-		return totalESSizeFromRanges(p.filteredVideoRanges)
+	if p.filterUserData && p.filteredVideoRanges.len() > 0 {
+		return p.filteredVideoRanges.esSize()
 	}
-	return totalESSizeFromRanges(p.videoRanges)
+	return p.videoRanges.esSize()
 }
 
 // AudioSubStreams returns the list of audio sub-stream IDs.
@@ -153,7 +153,7 @@ func (p *MPEGTSParser) SubtitleSubStreams() []byte {
 
 // AudioSubStreamESSize returns the ES size for a specific audio sub-stream.
 func (p *MPEGTSParser) AudioSubStreamESSize(subStreamID byte) int64 {
-	return totalESSizeFromRanges(p.audioBySubStream[subStreamID])
+	return p.audioBySubStream[subStreamID].esSize()
 }
 
 // ReadAudioSubStreamData reads audio data from a specific sub-stream.
@@ -164,10 +164,10 @@ func (p *MPEGTSParser) ReadAudioSubStreamData(subStreamID byte, esOffset int64, 
 		return nil, fmt.Errorf("audio sub-stream %d not found", subStreamID)
 	}
 	read := func(off int64, n int) ([]byte, error) {
-		return readFromRanges(p.data, p.multiRegion, p.size, ranges, off, n)
+		return ranges.read(p.data, p.multiRegion, p.size, off, n)
 	}
 	if n := int(p.lpcmSample[subStreamID]); n > 0 {
-		return readSwappedLPCM(read, n, totalESSizeFromRanges(ranges), esOffset, size)
+		return readSwappedLPCM(read, n, ranges.esSize(), esOffset, size)
 	}
 	return read(esOffset, size)
 }
@@ -180,10 +180,10 @@ func (p *MPEGTSParser) RawRangesForESRegion(esOffset int64, size int, isVideo bo
 		return nil, fmt.Errorf("audio uses per-sub-stream methods, use RawRangesForAudioSubStream")
 	}
 	ranges := p.filteredVideoRanges
-	if len(ranges) == 0 {
+	if ranges.len() == 0 {
 		ranges = p.videoRanges
 	}
-	return rawRangesFromPESRanges(ranges, esOffset, size)
+	return ranges.rawRanges(esOffset, size)
 }
 
 // RawRangesForAudioSubStream returns the raw file ranges for audio data from a specific sub-stream.
@@ -192,7 +192,7 @@ func (p *MPEGTSParser) RawRangesForAudioSubStream(subStreamID byte, esOffset int
 	if !ok {
 		return nil, fmt.Errorf("audio sub-stream %d not found", subStreamID)
 	}
-	return rawRangesFromPESRanges(ranges, esOffset, size)
+	return ranges.rawRanges(esOffset, size)
 }
 
 // --- Hint-based reading for matcher hot path ---
@@ -203,17 +203,17 @@ func (p *MPEGTSParser) ReadESByteWithHint(esOffset int64, isVideo bool, rangeHin
 		return 0, -1, false
 	}
 	ranges := p.filteredVideoRanges
-	if len(ranges) == 0 {
+	if ranges.len() == 0 {
 		ranges = p.videoRanges
 	}
-	return readByteWithHint(p.data, p.multiRegion, p.size, ranges, esOffset, rangeHint)
+	return ranges.readByte(p.data, p.multiRegion, p.size, esOffset, rangeHint)
 }
 
 // ReadAudioByteWithHint reads a single byte from an audio sub-stream with a range hint.
 func (p *MPEGTSParser) ReadAudioByteWithHint(subStreamID byte, esOffset int64, rangeHint int) (byte, int, bool) {
-	var ranges []PESPayloadRange
+	var ranges *rangeRuns
 	if p.audioTable != nil {
-		ranges = p.audioTable.ranges[subStreamID]
+		ranges = p.audioTable[subStreamID]
 	} else {
 		ranges = p.audioBySubStream[subStreamID]
 	}
@@ -221,7 +221,7 @@ func (p *MPEGTSParser) ReadAudioByteWithHint(subStreamID byte, esOffset int64, r
 		// Byte k of a little-endian sample is byte n-1-k of the stored one.
 		esOffset += n - 1 - 2*(esOffset%n)
 	}
-	return readByteWithHint(p.data, p.multiRegion, p.size, ranges, esOffset, rangeHint)
+	return ranges.readByte(p.data, p.multiRegion, p.size, esOffset, rangeHint)
 }
 
 // IsLPCMSubStream reports whether a sub-stream is Blu-ray LPCM that reads
@@ -278,27 +278,27 @@ func (p *MPEGTSParser) DataSize() int64 {
 	return p.size
 }
 
-// FilteredVideoRanges returns the filtered video payload ranges.
-func (p *MPEGTSParser) FilteredVideoRanges() []PESPayloadRange {
-	if p.filterUserData && len(p.filteredVideoRanges) > 0 {
-		return p.filteredVideoRanges
+// VideoRangeList returns the filtered video payload ranges.
+func (p *MPEGTSParser) VideoRangeList() RangeList {
+	if p.filterUserData && p.filteredVideoRanges.len() > 0 {
+		return p.filteredVideoRanges.list()
 	}
-	return p.videoRanges
+	return p.videoRanges.list()
 }
 
-// FilteredAudioRanges returns the audio payload ranges for a specific sub-stream.
-func (p *MPEGTSParser) FilteredAudioRanges(subStreamID byte) []PESPayloadRange {
-	return p.audioBySubStream[subStreamID]
+// AudioRangeList returns the audio payload ranges for a specific sub-stream.
+func (p *MPEGTSParser) AudioRangeList(subStreamID byte) RangeList {
+	return p.audioBySubStream[subStreamID].list()
 }
 
 // RawVideoESSize returns the total size of raw (unfiltered) video ES.
 func (p *MPEGTSParser) RawVideoESSize() int64 {
-	return totalESSizeFromRanges(p.videoRanges)
+	return p.videoRanges.esSize()
 }
 
 // FilteredVideoRangesCount returns the number of filtered video ranges.
 func (p *MPEGTSParser) FilteredVideoRangesCount() int {
-	return len(p.filteredVideoRanges)
+	return p.filteredVideoRanges.len()
 }
 
 // AudioSubStreamCount returns the number of audio sub-streams.
