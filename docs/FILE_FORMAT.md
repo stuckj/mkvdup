@@ -22,7 +22,7 @@ The `.mkvdup` file is a single binary file containing both the index and delta d
 | 2 (deprecated) | Raw file offsets stored directly. Source field was uint8 (max 256 files). No longer supported; files must be recreated. |
 | 1 (deprecated) | Used ES (elementary stream) offsets for DVD sources. No longer supported; files must be recreated. |
 
-The writer produces V7 (DVD) or V8 (Blu-ray) files, or V9 for a Blu-ray file with an entry for 20- or 24-bit LPCM, so that a reader that would swap those samples as 16-bit refuses the file. V3-V6 files are supported for reading. V5-V9 add a creator version string (uint16 length + UTF-8 string) immediately after the 60-byte header, shifting all subsequent sections by `2 + len(version_string)` bytes. V7-V9 additionally add a Used byte (uint8) per source file record, indicating whether the file is referenced by any index entry.
+The writer produces V8 when the file has range maps (every Blu-ray, and a DVD whose matches include LPCM) and V7 otherwise, or V9 for a Blu-ray file with an entry for 20- or 24-bit LPCM, so that a reader that would swap those samples as 16-bit refuses the file. V3-V6 files are supported for reading. V5-V9 add a creator version string (uint16 length + UTF-8 string) immediately after the 60-byte header, shifting all subsequent sections by `2 + len(version_string)` bytes. V7-V9 additionally add a Used byte (uint8) per source file record, indicating whether the file is referenced by any index entry.
 
 ## Design Principles
 

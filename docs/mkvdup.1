@@ -830,19 +830,20 @@ modification time is refreshed automatically and the kernel's attribute cache
 is invalidated. Changes to a dedup file's contents are a separate matter and
 still require a reload.
 .SH FILE FORMAT
-The .mkvdup file format is versioned. The writer produces V7 (DVD) or V8
-(Blu-ray) files by default, and V9 for a Blu-ray file that stores 20- or
-24-bit LPCM; older versions are supported for reading.
+The .mkvdup file format is versioned. The writer produces V8 for a file with
+range maps (every Blu-ray, and a DVD whose matches include LPCM), V7 otherwise,
+and V9 for a Blu-ray file that stores 20- or 24-bit LPCM; older versions are
+supported for reading.
 .PP
 .B Version 9 (current, Blu-ray with 20- or 24-bit LPCM):
 V8 whose index entries may flag LPCM with 3-byte samples, which a reader
 must byte-swap in threes. Readers older than this format refuse it.
 .PP
-.B Version 8 (current, Blu-ray):
+.B Version 8 (current, with range maps):
 V6 with a per-source-file Used byte indicating whether each source file
 is referenced by any index entry.
 .PP
-.B Version 7 (current, DVD):
+.B Version 7 (current, without range maps):
 V5 with a per-source-file Used byte indicating whether each source file
 is referenced by any index entry.
 .PP

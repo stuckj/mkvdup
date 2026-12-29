@@ -25,7 +25,9 @@ func manyTrackDisc() *bdtest.Disc {
 }
 
 func TestParseAndChecksum(t *testing.T) {
-	clip := manyTrackDisc().Clip
+	// Longer than one 16 MiB scan chunk, which is not a multiple of the
+	// packet size, so packets straddle chunk boundaries.
+	clip := bytes.Repeat(manyTrackDisc().Clip, 30)
 	p := NewMPEGTSParser(clip)
 	sum, err := p.ParseAndChecksum(nil)
 	if err != nil {
