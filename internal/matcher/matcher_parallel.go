@@ -241,8 +241,8 @@ func (m *Matcher) matchPacketBatch(pkt mkv.Packet, loc packetLocality, localCov 
 			useFullPacket = true
 		}
 	}
-	if !useFullPacket && readSize > 4096 {
-		readSize = 4096
+	if !useFullPacket && readSize > source.PacketSyncScanSize {
+		readSize = source.PacketSyncScanSize
 	}
 
 	endOffset := pkt.Offset + readSize

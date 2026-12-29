@@ -44,6 +44,7 @@ type MPEGTSParser struct {
 	lpcmHeaders map[byte][BlurayLPCMHeaderSize]byte
 	lpcmSample  [256]uint8
 	lpcmFrame   [256]uint8
+	lpcmPES     [256]int // PES packets seen per LPCM sub-stream
 
 	filterUserData bool
 }
@@ -239,6 +240,15 @@ func (p *MPEGTSParser) LPCMSampleSize(subStreamID byte) int {
 // an LPCM sub-stream, or 0 if the sub-stream is not read as LPCM.
 func (p *MPEGTSParser) LPCMFrameSize(subStreamID byte) int {
 	return int(p.lpcmFrame[subStreamID])
+}
+
+// LPCMPESPayloadSize returns the average sample bytes per PES packet of an
+// LPCM sub-stream, or 0 if it has none.
+func (p *MPEGTSParser) LPCMPESPayloadSize(subStreamID byte) int {
+	if p.lpcmPES[subStreamID] == 0 {
+		return 0
+	}
+	return int(p.AudioSubStreamESSize(subStreamID) / int64(p.lpcmPES[subStreamID]))
 }
 
 // SubStreamCodec returns the codec of a sub-stream.

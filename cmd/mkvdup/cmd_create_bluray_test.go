@@ -11,9 +11,10 @@ import (
 	"github.com/stuckj/mkvdup/internal/source/bdtest"
 )
 
-// A BDMV folder with menu-only clips around the main title dedups that title
-// in full, LPCM included, except for LPCM whose disc layout an MKV cannot
-// share (an odd channel count is padded on disc).
+// A BDMV folder with menu-only clips around the main title dedups all of
+// that title, LPCM included, in PES payloads both shorter and longer than the
+// part of a packet the matcher searches. The exception is LPCM whose disc
+// layout an MKV cannot share: an odd channel count is padded on disc.
 func TestCreate_BDMVFolderWithLPCMAndMenuClips(t *testing.T) {
 	oldQuiet := quiet
 	quiet = true
@@ -56,8 +57,8 @@ func TestCreate_BDMVFolderWithLPCMAndMenuClips(t *testing.T) {
 	}
 	want := payload - unshareable
 	t.Logf("MKV %d bytes, payload %d, matched %d", r.MkvSize, payload, r.MatchedBytes)
-	if r.MatchedBytes < want*99/100 {
-		t.Errorf("matched %d bytes, want at least 99%% of the %d shareable payload bytes", r.MatchedBytes, want)
+	if r.MatchedBytes < want {
+		t.Errorf("matched %d bytes, want all %d shareable payload bytes", r.MatchedBytes, want)
 	}
 	if r.MatchedBytes > want+r.MkvSize-payload {
 		t.Errorf("matched %d bytes, more than the %d shareable bytes: mono LPCM matched", r.MatchedBytes, want)

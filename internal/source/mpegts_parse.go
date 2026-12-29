@@ -303,6 +303,7 @@ func (p *MPEGTSParser) scanPackets(data []byte, startPos int, logicalBase int64,
 			pesHeaderSize := 9 + pesHeaderDataLen
 			if ss.lpcmPIDs[pid] {
 				subID := p.pidToSubStream[pid]
+				p.lpcmPES[subID]++
 				if _, ok := p.lpcmHeaders[subID]; !ok && pesHeaderSize+BlurayLPCMHeaderSize <= len(payload) {
 					p.lpcmHeaders[subID] = [BlurayLPCMHeaderSize]byte(payload[pesHeaderSize:])
 				}

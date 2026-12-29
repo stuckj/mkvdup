@@ -28,7 +28,7 @@ func (idx *Indexer) blurayTracks(p esDataProvider, parser *MPEGTSParser) []*inde
 				continue
 			}
 			if t := audioTrack(p, id, esSize, nil); t != nil {
-				t.grid = frame * max(1, blurayLPCMIndexInterval/frame)
+				t.grid = blurayLPCMIndexGrid(int(frame), parser.LPCMPESPayloadSize(id), idx.windowSize)
 				tracks = append(tracks, t)
 			}
 		default:

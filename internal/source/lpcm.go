@@ -129,10 +129,24 @@ func IsLPCMSubStreamID(subStreamID byte) bool {
 // LPCM PES payload.
 const BlurayLPCMHeaderSize = 4
 
-// blurayLPCMIndexInterval is the approximate spacing of source-side sync
-// points in Blu-ray LPCM, rounded down to whole frames. The MKV side tries
-// every frame, so any MKV packet at least this long finds one.
-const blurayLPCMIndexInterval = 1024
+// PacketSyncScanSize is how many bytes at the start of an MKV packet the
+// matcher searches for sync points, unless the packet is length-prefixed
+// video.
+const PacketSyncScanSize = 4096
+
+// blurayLPCMIndexGrid returns the spacing of source-side sync points in a
+// Blu-ray LPCM stream: the most whole frames that, with a hash window, fit in
+// the part of a PES payload's worth of MKV packet that the matcher searches.
+// The MKV side tries every frame, and a packet starts on a frame, so a packet
+// at least one PES payload long has a sync point it can look up. pesPayload
+// is 0 when unknown, giving about 1 KiB.
+func blurayLPCMIndexGrid(frameSize, pesPayload, windowSize int) int64 {
+	span := min(pesPayload, PacketSyncScanSize) - windowSize
+	if pesPayload == 0 {
+		span = 1024
+	}
+	return int64(frameSize * max(1, span/frameSize))
+}
 
 // blurayLPCMChannels maps channel_assignment to a channel count; 0 marks a
 // reserved value.

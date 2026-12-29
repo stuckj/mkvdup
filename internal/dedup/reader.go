@@ -203,7 +203,7 @@ func (r *Reader) initEntryAccess() error {
 		// Build block index for fast random access lookup
 		r.buildBlockIndex()
 
-		// V4/V6/V8: parse range map section
+		// V4/V6/V8/V9: parse range map section
 		if r.hasRangeMaps() {
 			if err := r.initRangeMaps(); err != nil {
 				r.entriesErr = fmt.Errorf("init range maps: %w", err)
@@ -243,7 +243,7 @@ func (r *Reader) initRangeMaps() error {
 	return nil
 }
 
-// hasRangeMaps returns true if this dedup file uses range maps (V4/V6/V8).
+// hasRangeMaps returns true if this dedup file uses range maps (V4/V6/V8/V9).
 func (r *Reader) hasRangeMaps() bool {
 	switch r.file.Header.Version {
 	case VersionRangeMap, VersionRangeMapCreator, VersionRangeMapUsed, VersionLPCM24:
@@ -252,7 +252,7 @@ func (r *Reader) hasRangeMaps() bool {
 	return false
 }
 
-// HasRangeMaps returns true if this dedup file uses V4/V6/V8 range maps.
+// HasRangeMaps returns true if this dedup file uses V4/V6/V8/V9 range maps.
 // This checks the header version (available immediately after NewReaderLazy)
 // rather than the lazily-loaded range map data, so it's safe to call
 // before the first ReadAt.
@@ -798,7 +798,7 @@ func parseHeaderOnly(r io.Reader) (*File, error) {
 	if err := binary.Read(r, binary.LittleEndian, &file.Header.Version); err != nil {
 		return nil, fmt.Errorf("read version: %w", err)
 	}
-	// Support versions 3-8. Older versions must be recreated.
+	// Support versions 3-9. Older versions must be recreated.
 	switch file.Header.Version {
 	case Version, VersionRangeMap, VersionCreator, VersionRangeMapCreator,
 		VersionUsed, VersionRangeMapUsed, VersionLPCM24:
@@ -900,7 +900,7 @@ func parseHeaderOnly(r io.Reader) (*File, error) {
 			return nil, fmt.Errorf("read file checksum: %w", err)
 		}
 
-		// V7/V8: read used flag
+		// V7-V9: read used flag
 		if file.Header.Version == VersionUsed || file.Header.Version == VersionRangeMapUsed || file.Header.Version == VersionLPCM24 {
 			var used uint8
 			if err := binary.Read(r, binary.LittleEndian, &used); err != nil {
