@@ -1,0 +1,131 @@
+package main
+
+import (
+	"bytes"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/stuckj/mkvdup/internal/dedup"
+	"github.com/stuckj/mkvdup/internal/source/bdtest"
+)
+
+// A BDMV folder with menu-only clips around the main title dedups that title
+// in full, LPCM included, except for LPCM whose disc layout an MKV cannot
+// share (an odd channel count is padded on disc).
+func TestCreate_BDMVFolderWithLPCMAndMenuClips(t *testing.T) {
+	oldQuiet := quiet
+	quiet = true
+	defer func() { quiet = oldQuiet }()
+
+	disc := bdtest.Build(bdtest.Options{
+		Seed: 7, VideoFrames: 40,
+		AC3Tracks: 3, AC3Frames: 120,
+		PGSTracks: 4, PGSSegments: 30,
+		LPCM: []bdtest.LPCMFormat{
+			{Channels: 2, Bits: 24}, {Channels: 2, Bits: 16}, {Channels: 6, Bits: 24}, {Channels: 2, Bits: 20},
+			{Channels: 1, Bits: 24},
+		},
+		LPCMFrames: 80,
+	})
+	root := t.TempDir()
+	mkvPath := filepath.Join(root, "title.mkv")
+	if err := os.WriteFile(mkvPath, disc.MKV(), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	srcDir := filepath.Join(root, "disc")
+	if _, err := bdtest.WriteBDMV(srcDir, bdtest.MenuClip(1), disc.Clip, bdtest.MenuClip(2), bdtest.MenuClip(3)); err != nil {
+		t.Fatal(err)
+	}
+	outDir := filepath.Join(root, "out")
+	if err := os.MkdirAll(outDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+
+	r := createFromSynthetic(t, mkvPath, srcDir, outDir)
+
+	var payload, unshareable int64
+	for _, tr := range disc.Tracks {
+		for _, b := range tr.Blocks {
+			payload += int64(len(b))
+			if tr.Channels%2 == 1 {
+				unshareable += int64(len(b))
+			}
+		}
+	}
+	want := payload - unshareable
+	t.Logf("MKV %d bytes, payload %d, matched %d", r.MkvSize, payload, r.MatchedBytes)
+	if r.MatchedBytes < want*99/100 {
+		t.Errorf("matched %d bytes, want at least 99%% of the %d shareable payload bytes", r.MatchedBytes, want)
+	}
+	if r.MatchedBytes > want+r.MkvSize-payload {
+		t.Errorf("matched %d bytes, more than the %d shareable bytes: mono LPCM matched", r.MatchedBytes, want)
+	}
+
+	rd, err := dedup.NewReader(r.OutputPath, srcDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rd.Close()
+	if v := rd.Info()["version"]; v != dedup.VersionLPCM24 {
+		t.Errorf("format version %v, want %d", v, dedup.VersionLPCM24)
+	}
+	if got := rd.SourceFiles(); len(got) != 1 || got[0].RelativePath != filepath.Join("BDMV", "STREAM", "00002.m2ts") {
+		t.Errorf("source files %v, want only the main title", got)
+	}
+	var lpcm16, lpcm24 int
+	for i := 0; i < rd.EntryCount(); i++ {
+		e, _ := rd.GetEntry(i)
+		switch {
+		case e.IsLPCM24:
+			lpcm24++
+		case e.IsLPCM:
+			lpcm16++
+		}
+	}
+	if lpcm16 == 0 || lpcm24 == 0 {
+		t.Errorf("LPCM entries: %d 16-bit, %d 3-byte; want both", lpcm16, lpcm24)
+	}
+	if err := rd.LoadSourceFiles(); err != nil {
+		t.Fatal(err)
+	}
+	want2, _ := os.ReadFile(mkvPath)
+	buf := make([]byte, len(want2))
+	if _, err := rd.ReadAt(buf, 0); err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(buf, want2) {
+		t.Error("reconstruction differs from the MKV")
+	}
+	// Unaligned reads must swap the same samples as a whole-file read.
+	for _, off := range []int64{1, 2, 7, 1001, int64(len(want2)) / 2} {
+		small := make([]byte, 5)
+		if _, err := rd.ReadAt(small, off); err != nil {
+			t.Fatal(err)
+		}
+		if !bytes.Equal(small, want2[off:off+5]) {
+			t.Errorf("read of 5 bytes at %d differs from the MKV", off)
+		}
+	}
+}
+
+// A folder whose clips are all menu-only has nothing to index.
+func TestBuildSourceIndex_BDMVMenuClipsOnly(t *testing.T) {
+	oldQuiet := quiet
+	quiet = true
+	defer func() { quiet = oldQuiet }()
+
+	dir := t.TempDir()
+	if _, err := bdtest.WriteBDMV(dir, bdtest.MenuClip(1), bdtest.MenuClip(2)); err != nil {
+		t.Fatal(err)
+	}
+	_, index, err := buildSourceIndex(dir, "index")
+	if err == nil {
+		index.Close()
+		t.Fatal("indexing a folder of menu clips succeeded")
+	}
+	if !strings.Contains(err.Error(), "no media files with video or audio") {
+		t.Errorf("error %q", err)
+	}
+}

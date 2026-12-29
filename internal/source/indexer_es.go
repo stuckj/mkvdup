@@ -6,8 +6,8 @@ import (
 	"github.com/cespare/xxhash/v2"
 )
 
-// esDataProvider is the interface needed by indexESData and indexAudioSubStream.
-// Both MPEGPSParser and MPEGTSParser implement this, as well as isoM2TSAdapter.
+// esDataProvider is the interface the ES-aware indexer reads through.
+// MPEGPSParser, MPEGTSParser, isoM2TSAdapter and vobPartView implement it.
 type esDataProvider interface {
 	Data() []byte
 	DataSlice(off int64, size int) []byte
@@ -19,158 +19,203 @@ type esDataProvider interface {
 	IsLPCMSubStream(subStreamID byte) bool
 }
 
-// indexESData indexes the elementary stream data from an ES-aware parser.
-// Uses zero-copy iteration through PES payload ranges.
-func (idx *Indexer) indexESData(fileIndex uint16, parser esDataProvider, isVideo bool, esSize int64, progress func(int64)) error {
-	ranges := parser.FilteredVideoRanges()
-	if len(ranges) == 0 {
+// syncPointFinder is a function that returns sync point offsets within data.
+type syncPointFinder func(data []byte) []int
+
+// indexTrack is one elementary stream to index: its PES payload ranges, in
+// file order, and how to find sync points in them.
+type indexTrack struct {
+	ranges      []PESPayloadRange
+	isVideo     bool
+	subStreamID byte
+	esSize      int64 // windows must end within this ES size
+	find        syncPointFinder
+	// grid, when non-zero, replaces find: sync points fall at ES offsets
+	// that are multiples of grid.
+	grid int64
+	// swapped is true when reads return the stream byte-swapped (LPCM), so
+	// a window can never be hashed in place.
+	swapped bool
+
+	esBase              int64
+	next                int
+	fast, slow, skipped int
+}
+
+// videoTrack returns the video track of p, or nil if it has none.
+func videoTrack(p esDataProvider, esSize int64) *indexTrack {
+	if esSize <= 0 {
 		return nil
 	}
+	return &indexTrack{ranges: p.FilteredVideoRanges(), isVideo: true, esSize: esSize, find: FindVideoNALStarts}
+}
 
-	dataSize := parser.DataSize()
-	esBase := esBaseOf(parser, isVideo, 0)
-	syncPointCount := 0
-	var indexFastPath, indexSlowPath, indexSkipped int
+// audioTrack returns an audio or subtitle sub-stream track of p using find,
+// or nil if the sub-stream is empty.
+func audioTrack(p esDataProvider, subStreamID byte, esSize int64, find syncPointFinder) *indexTrack {
+	if esSize <= 0 {
+		return nil
+	}
+	return &indexTrack{
+		ranges:      p.FilteredAudioRanges(subStreamID),
+		subStreamID: subStreamID,
+		esSize:      esSize,
+		find:        find,
+		swapped:     p.IsLPCMSubStream(subStreamID),
+	}
+}
 
-	// Iterate through each PES payload range (zero-copy when within one region)
-	for rangeIdx, r := range ranges {
-		endOffset := r.FileOffset + int64(r.Size)
-		if endOffset > dataSize {
-			continue
+// indexTracks indexes the sync points of every track in a single walk
+// through the file: the tracks' ranges are merged by file offset, so the
+// data is read once, front to back, however many tracks there are.
+// progress, if non-nil, is called with the file offset reached.
+func (idx *Indexer) indexTracks(fileIndex uint16, p esDataProvider, tracks []*indexTrack, progress func(int64)) {
+	h := make(trackHeap, 0, len(tracks))
+	for _, t := range tracks {
+		if t != nil && len(t.ranges) > 0 {
+			t.esBase = esBaseOf(p, t.isVideo, t.subStreamID)
+			h = append(h, t)
 		}
-		rangeData := parser.DataSlice(r.FileOffset, r.Size)
+	}
+	h.init()
 
-		// Find NAL unit start positions (byte after 00 00 01)
-		// Hashing from NAL header enables matching both Annex B and AVCC formats
-		syncPoints := FindVideoNALStarts(rangeData)
-
-		// Add each sync point to the index
-		for _, offsetInRange := range syncPoints {
-			syncESOffset := r.ESOffset + int64(offsetInRange)
-
-			// Ensure we have enough data for the window
-			if syncESOffset+int64(idx.windowSize) > esSize {
-				continue
+	dataSize := p.DataSize()
+	processed := 0
+	for len(h) > 0 {
+		t := h[0]
+		// Take ranges from t until another track's next range comes first.
+		limit := h.secondOffset()
+		for t.next < len(t.ranges) && t.ranges[t.next].FileOffset <= limit {
+			r := t.ranges[t.next]
+			t.next++
+			if r.FileOffset+int64(r.Size) <= dataSize {
+				idx.indexRange(fileIndex, p, t, r)
 			}
-
-			// Check if window fits within this range (zero-copy fast path)
-			if offsetInRange+idx.windowSize <= len(rangeData) {
-				window := rangeData[offsetInRange : offsetInRange+idx.windowSize]
-				hash := xxhash.Sum64(window)
-
-				idx.index.HashToLocations[hash] = append(idx.index.HashToLocations[hash], Location{
-					FileIndex: fileIndex,
-					Offset:    esBase + syncESOffset,
-					IsVideo:   isVideo,
-				})
-				syncPointCount++
-				indexFastPath++
-			} else {
-				// Window spans range boundary - use ReadESData (may copy)
-				window, err := parser.ReadESData(syncESOffset, idx.windowSize, isVideo)
-				if err != nil || len(window) < idx.windowSize {
-					indexSkipped++
-					continue
-				}
-				hash := xxhash.Sum64(window)
-
-				idx.index.HashToLocations[hash] = append(idx.index.HashToLocations[hash], Location{
-					FileIndex: fileIndex,
-					Offset:    esBase + syncESOffset,
-					IsVideo:   isVideo,
-				})
-				syncPointCount++
-				indexSlowPath++
+			processed++
+			if processed%10000 == 0 && progress != nil {
+				progress(r.FileOffset)
 			}
-
 		}
-
-		// Report progress periodically
-		if rangeIdx%10000 == 0 && progress != nil {
-			progress(r.FileOffset)
+		if t.next == len(t.ranges) {
+			h.pop()
+		} else {
+			h.down(0)
 		}
 	}
 
 	if idx.verboseWriter != nil {
-		fmt.Fprintf(idx.verboseWriter, "  [indexESData] video=%v: %d NALs indexed (fast=%d, slow/cross-range=%d, skipped=%d)\n",
-			isVideo, syncPointCount, indexFastPath, indexSlowPath, indexSkipped)
-	}
-
-	return nil
-}
-
-// syncPointFinder is a function that returns sync point offsets within data.
-type syncPointFinder func(data []byte) []int
-
-// indexAudioSubStream indexes a specific audio sub-stream.
-func (idx *Indexer) indexAudioSubStream(fileIndex uint16, parser esDataProvider, subStreamID byte, esSize int64) error {
-	return idx.indexSubStream(fileIndex, parser, subStreamID, esSize, FindAudioSyncPoints)
-}
-
-// indexSubStream indexes a specific sub-stream using the provided sync point finder.
-// Uses zero-copy iteration through PES payload ranges.
-// For LPCM sub-streams, always uses the slow path (ReadAudioSubStreamData) because
-// the raw data is big-endian but the read method returns byte-swapped little-endian data.
-func (idx *Indexer) indexSubStream(fileIndex uint16, parser esDataProvider, subStreamID byte, esSize int64, findSyncPoints syncPointFinder) error {
-	ranges := parser.FilteredAudioRanges(subStreamID)
-	if len(ranges) == 0 {
-		return nil
-	}
-
-	dataSize := parser.DataSize()
-	esBase := esBaseOf(parser, false, subStreamID)
-	isLPCM := parser.IsLPCMSubStream(subStreamID)
-
-	// Iterate through each PES payload range (zero-copy when within one region)
-	for _, r := range ranges {
-		endOffset := r.FileOffset + int64(r.Size)
-		if endOffset > dataSize {
-			continue
-		}
-		rangeData := parser.DataSlice(r.FileOffset, r.Size)
-
-		// Find sync points in this range (uses raw data — LPCM sync points
-		// are fixed-interval so data content doesn't matter)
-		syncPoints := findSyncPoints(rangeData)
-
-		// Add each sync point to the index
-		for _, offsetInRange := range syncPoints {
-			syncESOffset := r.ESOffset + int64(offsetInRange)
-
-			// Ensure we have enough data for the window
-			if syncESOffset+int64(idx.windowSize) > esSize {
+		for _, t := range tracks {
+			if t == nil || len(t.ranges) == 0 {
 				continue
 			}
-
-			// For LPCM, always use ReadAudioSubStreamData which applies the transform.
-			// For non-LPCM, use the zero-copy fast path when possible.
-			if !isLPCM && offsetInRange+idx.windowSize <= len(rangeData) {
-				window := rangeData[offsetInRange : offsetInRange+idx.windowSize]
-				hash := xxhash.Sum64(window)
-
-				idx.index.HashToLocations[hash] = append(idx.index.HashToLocations[hash], Location{
-					FileIndex:        fileIndex,
-					Offset:           esBase + syncESOffset,
-					IsVideo:          false,
-					AudioSubStreamID: subStreamID,
-				})
-			} else {
-				// Window spans range boundary or LPCM - use ReadAudioSubStreamData
-				window, err := parser.ReadAudioSubStreamData(subStreamID, syncESOffset, idx.windowSize)
-				if err != nil || len(window) < idx.windowSize {
-					continue
-				}
-				hash := xxhash.Sum64(window)
-
-				idx.index.HashToLocations[hash] = append(idx.index.HashToLocations[hash], Location{
-					FileIndex:        fileIndex,
-					Offset:           esBase + syncESOffset,
-					IsVideo:          false,
-					AudioSubStreamID: subStreamID,
-				})
+			kind := "video"
+			if !t.isVideo {
+				kind = fmt.Sprintf("sub-stream %d", t.subStreamID)
 			}
+			fmt.Fprintf(idx.verboseWriter, "  [indexTracks] %s: %d sync points indexed (fast=%d, slow/cross-range=%d, skipped=%d)\n",
+				kind, t.fast+t.slow, t.fast, t.slow, t.skipped)
 		}
 	}
+}
 
-	return nil
+// indexRange adds the sync points within one PES payload range of t.
+func (idx *Indexer) indexRange(fileIndex uint16, p esDataProvider, t *indexTrack, r PESPayloadRange) {
+	rangeData := p.DataSlice(r.FileOffset, r.Size)
+
+	var syncPoints []int
+	if t.grid > 0 {
+		for es := (r.ESOffset + t.grid - 1) / t.grid * t.grid; es < r.ESOffset+int64(r.Size); es += t.grid {
+			syncPoints = append(syncPoints, int(es-r.ESOffset))
+		}
+	} else {
+		syncPoints = t.find(rangeData)
+	}
+
+	ws := idx.windowSize
+	for _, offsetInRange := range syncPoints {
+		syncESOffset := r.ESOffset + int64(offsetInRange)
+		if syncESOffset+int64(ws) > t.esSize {
+			continue
+		}
+
+		var window []byte
+		if !t.swapped && offsetInRange+ws <= len(rangeData) {
+			window = rangeData[offsetInRange : offsetInRange+ws]
+			t.fast++
+		} else {
+			// The window crosses into the next range, or must be swapped.
+			var err error
+			if t.isVideo {
+				window, err = p.ReadESData(syncESOffset, ws, true)
+			} else {
+				window, err = p.ReadAudioSubStreamData(t.subStreamID, syncESOffset, ws)
+			}
+			if err != nil || len(window) < ws {
+				t.skipped++
+				continue
+			}
+			t.slow++
+		}
+
+		hash := xxhash.Sum64(window)
+		idx.index.HashToLocations[hash] = append(idx.index.HashToLocations[hash], Location{
+			FileIndex:        fileIndex,
+			Offset:           t.esBase + syncESOffset,
+			IsVideo:          t.isVideo,
+			AudioSubStreamID: t.subStreamID,
+		})
+	}
+}
+
+// trackHeap is a min-heap of tracks ordered by the file offset of each
+// track's next range.
+type trackHeap []*indexTrack
+
+func (h trackHeap) offset(i int) int64 {
+	t := h[i]
+	return t.ranges[t.next].FileOffset
+}
+
+func (h trackHeap) init() {
+	for i := len(h)/2 - 1; i >= 0; i-- {
+		h.down(i)
+	}
+}
+
+// secondOffset returns the smallest next-range offset among the tracks other
+// than the root, or the largest offset if there are none.
+func (h trackHeap) secondOffset() int64 {
+	limit := int64(1<<63 - 1)
+	if len(h) > 1 {
+		limit = h.offset(1)
+	}
+	if len(h) > 2 {
+		limit = min(limit, h.offset(2))
+	}
+	return limit
+}
+
+func (h trackHeap) down(i int) {
+	for {
+		least := i
+		if c := 2*i + 1; c < len(h) && h.offset(c) < h.offset(least) {
+			least = c
+		}
+		if c := 2*i + 2; c < len(h) && h.offset(c) < h.offset(least) {
+			least = c
+		}
+		if least == i {
+			return
+		}
+		h[i], h[least] = h[least], h[i]
+		i = least
+	}
+}
+
+func (h *trackHeap) pop() {
+	old := *h
+	n := len(old) - 1
+	old[0] = old[n]
+	*h = old[:n]
+	h.down(0)
 }

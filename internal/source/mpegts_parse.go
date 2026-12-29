@@ -2,9 +2,16 @@ package source
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"log"
+
+	"github.com/cespare/xxhash/v2"
 )
+
+// ErrNoMediaStreams is returned when the PMT lists no video or audio stream,
+// as for a Blu-ray clip that carries only menu graphics.
+var ErrNoMediaStreams = errors.New("no video or audio PIDs found in PMT")
 
 // Parse scans the file and extracts all PES payload ranges.
 func (p *MPEGTSParser) Parse() error {
@@ -16,7 +23,25 @@ func (p *MPEGTSParser) ParseWithProgress(progress MPEGTSProgressFunc) error {
 	if p.multiRegion != nil {
 		return p.parseMultiRegion(progress)
 	}
+	return p.parseContiguous(progress, nil)
+}
 
+// ParseAndChecksum parses like ParseWithProgress and also returns the xxhash
+// of the whole file, computed in the same pass over the data.
+func (p *MPEGTSParser) ParseAndChecksum(progress MPEGTSProgressFunc) (uint64, error) {
+	if p.multiRegion != nil {
+		return 0, fmt.Errorf("checksum of multi-region data is not supported")
+	}
+	h := xxhash.New()
+	if err := p.parseContiguous(progress, h); err != nil {
+		return 0, err
+	}
+	return h.Sum64(), nil
+}
+
+// parseContiguous parses p.data. When hasher is non-nil, every byte of the
+// file is written to it in order, one chunk behind the packet scan.
+func (p *MPEGTSParser) parseContiguous(progress MPEGTSProgressFunc, hasher *xxhash.Digest) error {
 	// Step 1: Detect TS packet size
 	detectLen := 192 * 16
 	if detectLen > len(p.data) {
@@ -39,10 +64,24 @@ func (p *MPEGTSParser) ParseWithProgress(progress MPEGTSProgressFunc) error {
 	if err := p.parsePATandPMT(p.data[:scanLen], startOffset); err != nil {
 		return fmt.Errorf("parse PAT/PMT: %w", err)
 	}
+	if p.videoPID == 0 && len(p.audioPIDs) == 0 {
+		return ErrNoMediaStreams
+	}
 
 	// Step 3: Scan packets and build PES ranges
 	ss := p.initScanState()
-	p.scanPackets(p.data, startOffset, 0, ss, progress)
+	if hasher == nil {
+		p.scanPackets(p.data, startOffset, 0, ss, progress)
+	} else {
+		const chunkSize = 16 * 1024 * 1024
+		pos := startOffset
+		for hashed := 0; hashed < len(p.data); {
+			end := min(hashed+chunkSize, len(p.data))
+			pos = p.scanPackets(p.data[:end], pos, 0, ss, progress)
+			hasher.Write(p.data[hashed:end])
+			hashed = end
+		}
+	}
 
 	if progress != nil {
 		progress(p.size, p.size)
@@ -82,6 +121,9 @@ func (p *MPEGTSParser) parseMultiRegion(progress MPEGTSProgressFunc) error {
 	}
 	if err := p.parsePATandPMT(firstRegion[:scanLen], startOffset); err != nil {
 		return fmt.Errorf("parse PAT/PMT: %w", err)
+	}
+	if p.videoPID == 0 && len(p.audioPIDs) == 0 {
+		return ErrNoMediaStreams
 	}
 
 	// Step 3: Scan packets across all regions
@@ -154,6 +196,7 @@ type scanState struct {
 	pesStates      map[uint16]*pesState
 	videoESOffset  int64
 	audioESOffsets map[byte]int64
+	lpcmPIDs       map[uint16]bool // Blu-ray LPCM: PES payloads start with a header to skip
 	lastProgress   int64
 }
 
@@ -186,21 +229,31 @@ func (p *MPEGTSParser) initScanState() *scanState {
 		pesStates[pid] = &pesState{}
 	}
 
+	lpcmPIDs := make(map[uint16]bool)
+	for _, pid := range p.audioPIDs {
+		if p.subStreamCodec[p.pidToSubStream[pid]] == CodecLPCMAudio {
+			lpcmPIDs[pid] = true
+		}
+	}
+
 	return &scanState{
 		trackedPIDs:    trackedPIDs,
 		pesStates:      pesStates,
 		audioESOffsets: make(map[byte]int64),
+		lpcmPIDs:       lpcmPIDs,
 	}
 }
 
 // scanPackets processes TS packets in a data buffer, recording PES payload ranges.
 // logicalBase is added to all FileOffset values to produce logical (assembled) offsets.
-func (p *MPEGTSParser) scanPackets(data []byte, startPos int, logicalBase int64, ss *scanState, progress MPEGTSProgressFunc) {
+// It returns the position of the first packet not wholly within data.
+func (p *MPEGTSParser) scanPackets(data []byte, startPos int, logicalBase int64, ss *scanState, progress MPEGTSProgressFunc) int {
+	pos := startPos
 	if ss == nil {
-		return
+		return pos
 	}
 
-	for pos := startPos; pos+p.packetSize <= len(data); pos += p.packetSize {
+	for ; pos+p.packetSize <= len(data); pos += p.packetSize {
 		tsStart := pos + p.tsOffset
 		if tsStart >= len(data) || data[tsStart] != 0x47 {
 			continue
@@ -248,6 +301,13 @@ func (p *MPEGTSParser) scanPackets(data []byte, startPos int, logicalBase int64,
 			}
 			pesHeaderDataLen := int(payload[8])
 			pesHeaderSize := 9 + pesHeaderDataLen
+			if ss.lpcmPIDs[pid] {
+				subID := p.pidToSubStream[pid]
+				if _, ok := p.lpcmHeaders[subID]; !ok && pesHeaderSize+BlurayLPCMHeaderSize <= len(payload) {
+					p.lpcmHeaders[subID] = [BlurayLPCMHeaderSize]byte(payload[pesHeaderSize:])
+				}
+				pesHeaderSize += BlurayLPCMHeaderSize
+			}
 
 			if pesHeaderSize >= len(payload) {
 				state.headerBytesRemaining = pesHeaderSize - len(payload)
@@ -318,13 +378,14 @@ func (p *MPEGTSParser) scanPackets(data []byte, startPos int, logicalBase int64,
 			ss.lastProgress = logPos
 		}
 	}
+	return pos
 }
 
 // finalizeParse performs post-scan processing: video range filtering and
 // TrueHD+AC3 stream splitting. Shared by contiguous and multi-region paths.
 func (p *MPEGTSParser) finalizeParse() error {
 	if p.videoPID == 0 && len(p.audioPIDs) == 0 {
-		return fmt.Errorf("no video or audio PIDs found in PMT")
+		return ErrNoMediaStreams
 	}
 
 	if err := p.buildFilteredVideoRanges(); err != nil {
@@ -334,6 +395,11 @@ func (p *MPEGTSParser) finalizeParse() error {
 	p.filterUserData = true
 	p.splitTrueHDAC3Streams()
 	p.splitDTSHDCoreStreams()
+
+	for id, hdr := range p.lpcmHeaders {
+		sample, frame := blurayLPCMFormat(hdr)
+		p.lpcmSample[id], p.lpcmFrame[id] = uint8(sample), uint8(frame)
+	}
 
 	p.audioTable = &subStreamTable{}
 	for id, ranges := range p.audioBySubStream {

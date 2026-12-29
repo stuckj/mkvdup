@@ -457,6 +457,28 @@ func (idx *Index) PerFileESReaders() []ESReader {
 	return idx.ESReaders
 }
 
+// LPCMSampleSize returns the size in bytes of the samples at loc when it is
+// in an LPCM stream that reads return byte-swapped to little-endian, or 0.
+// A match against it must cover whole samples, and its entry is flagged so
+// that reconstruction swaps the bytes stored on disc in the same way.
+func (idx *Index) LPCMSampleSize(loc Location) int {
+	if loc.IsVideo {
+		return 0
+	}
+	if idx.SourceType == TypeDVD {
+		if IsLPCMSubStreamID(loc.AudioSubStreamID) {
+			return 2
+		}
+		return 0
+	}
+	if int(loc.FileIndex) < len(idx.ESReaders) {
+		if r, ok := idx.ESReaders[loc.FileIndex].(interface{ LPCMSampleSize(byte) int }); ok {
+			return r.LPCMSampleSize(loc.AudioSubStreamID)
+		}
+	}
+	return 0
+}
+
 // NewIndex creates a new empty Index for the given source directory.
 func NewIndex(sourceDir string, sourceType Type, windowSize int) *Index {
 	return &Index{
@@ -468,6 +490,9 @@ func NewIndex(sourceDir string, sourceType Type, windowSize int) *Index {
 }
 
 // SortLocationsByOffset sorts all location slices by (FileIndex, Offset).
+// Offsets are per elementary stream, so locations in different streams can
+// tie; those are ordered video first, then by sub-stream ID, which keeps the
+// order independent of the order the indexer found them in.
 // This is a one-time cost at match setup time that enables binary search
 // for nearby locations during matching. Must be called before concurrent access.
 func (idx *Index) SortLocationsByOffset() {
@@ -475,10 +500,17 @@ func (idx *Index) SortLocationsByOffset() {
 		for hash, locs := range idx.HashToLocations {
 			if len(locs) > 1 {
 				sort.Slice(locs, func(i, j int) bool {
-					if locs[i].FileIndex != locs[j].FileIndex {
-						return locs[i].FileIndex < locs[j].FileIndex
+					a, b := locs[i], locs[j]
+					if a.FileIndex != b.FileIndex {
+						return a.FileIndex < b.FileIndex
 					}
-					return locs[i].Offset < locs[j].Offset
+					if a.Offset != b.Offset {
+						return a.Offset < b.Offset
+					}
+					if a.IsVideo != b.IsVideo {
+						return a.IsVideo
+					}
+					return a.AudioSubStreamID < b.AudioSubStreamID
 				})
 				idx.HashToLocations[hash] = locs
 			}

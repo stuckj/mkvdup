@@ -38,6 +38,13 @@ type MPEGTSParser struct {
 	subStreamToPID  map[byte]uint16    // sub-stream ID → PID
 	subStreamCodec  map[byte]CodecType // codec type per sub-stream
 
+	// Blu-ray LPCM: the first PES header seen per sub-stream, and the sample
+	// and frame sizes derived from it once parsing completes. A sub-stream
+	// with a non-zero lpcmSample is read byte-swapped to little-endian.
+	lpcmHeaders map[byte][BlurayLPCMHeaderSize]byte
+	lpcmSample  [256]uint8
+	lpcmFrame   [256]uint8
+
 	filterUserData bool
 }
 
@@ -50,6 +57,7 @@ func NewMPEGTSParser(data []byte) *MPEGTSParser {
 		pidToSubStream:   make(map[uint16]byte),
 		subStreamToPID:   make(map[byte]uint16),
 		subStreamCodec:   make(map[byte]CodecType),
+		lpcmHeaders:      make(map[byte][BlurayLPCMHeaderSize]byte),
 	}
 }
 
@@ -64,6 +72,7 @@ func NewMPEGTSParserMultiRegion(mr *multiRegionData) *MPEGTSParser {
 		pidToSubStream:   make(map[uint16]byte),
 		subStreamToPID:   make(map[byte]uint16),
 		subStreamCodec:   make(map[byte]CodecType),
+		lpcmHeaders:      make(map[byte][BlurayLPCMHeaderSize]byte),
 	}
 }
 
@@ -147,12 +156,19 @@ func (p *MPEGTSParser) AudioSubStreamESSize(subStreamID byte) int64 {
 }
 
 // ReadAudioSubStreamData reads audio data from a specific sub-stream.
+// LPCM is returned byte-swapped to little-endian, as an MKV holds it.
 func (p *MPEGTSParser) ReadAudioSubStreamData(subStreamID byte, esOffset int64, size int) ([]byte, error) {
 	ranges, ok := p.audioBySubStream[subStreamID]
 	if !ok {
 		return nil, fmt.Errorf("audio sub-stream %d not found", subStreamID)
 	}
-	return readFromRanges(p.data, p.multiRegion, p.size, ranges, esOffset, size)
+	read := func(off int64, n int) ([]byte, error) {
+		return readFromRanges(p.data, p.multiRegion, p.size, ranges, off, n)
+	}
+	if n := int(p.lpcmSample[subStreamID]); n > 0 {
+		return readSwappedLPCM(read, n, totalESSizeFromRanges(ranges), esOffset, size)
+	}
+	return read(esOffset, size)
 }
 
 // --- ESRangeConverter interface implementation ---
@@ -200,12 +216,34 @@ func (p *MPEGTSParser) ReadAudioByteWithHint(subStreamID byte, esOffset int64, r
 	} else {
 		ranges = p.audioBySubStream[subStreamID]
 	}
+	if n := int64(p.lpcmSample[subStreamID]); n > 0 {
+		// Byte k of a little-endian sample is byte n-1-k of the stored one.
+		esOffset += n - 1 - 2*(esOffset%n)
+	}
 	return readByteWithHint(p.data, p.multiRegion, p.size, ranges, esOffset, rangeHint)
 }
 
-// IsLPCMSubStream always returns false for MPEG-TS (LPCM is DVD-only).
-func (p *MPEGTSParser) IsLPCMSubStream(_ byte) bool {
-	return false
+// IsLPCMSubStream reports whether a sub-stream is Blu-ray LPCM that reads
+// return byte-swapped.
+func (p *MPEGTSParser) IsLPCMSubStream(subStreamID byte) bool {
+	return p.lpcmSample[subStreamID] > 0
+}
+
+// LPCMSampleSize returns the size in bytes of one sample of an LPCM
+// sub-stream (2 or 3), or 0 if the sub-stream is not read as LPCM.
+func (p *MPEGTSParser) LPCMSampleSize(subStreamID byte) int {
+	return int(p.lpcmSample[subStreamID])
+}
+
+// LPCMFrameSize returns the size in bytes of one sample for every channel of
+// an LPCM sub-stream, or 0 if the sub-stream is not read as LPCM.
+func (p *MPEGTSParser) LPCMFrameSize(subStreamID byte) int {
+	return int(p.lpcmFrame[subStreamID])
+}
+
+// SubStreamCodec returns the codec of a sub-stream.
+func (p *MPEGTSParser) SubStreamCodec(subStreamID byte) CodecType {
+	return p.subStreamCodec[subStreamID]
 }
 
 // --- Accessors for indexer ---

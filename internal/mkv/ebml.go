@@ -43,6 +43,9 @@ const (
 	IDTrackType    = 0x83
 	IDCodecID      = 0x86
 	IDCodecPrivate = 0x63A2
+	IDAudio        = 0xE1
+	IDChannels     = 0x9F
+	IDBitDepth     = 0x6264
 )
 
 // Track types

@@ -80,7 +80,16 @@ func (w *Writer) SetRangeMaps(rangeMaps []RangeMapData) {
 }
 
 // resolveVersion sets the final file version based on configured features.
-func (w *Writer) resolveVersion() {
+func (w *Writer) resolveVersion() error {
+	for _, e := range w.entries {
+		if e.IsLPCM24 {
+			if w.rangeMaps == nil || w.creatorVersion == "" {
+				return fmt.Errorf("entries with 3-byte LPCM need format V9, which requires range maps and a creator version")
+			}
+			w.header.Version = VersionLPCM24
+			return nil
+		}
+	}
 	if w.rangeMaps != nil {
 		if w.creatorVersion != "" {
 			w.header.Version = VersionRangeMapUsed // V8
@@ -94,6 +103,7 @@ func (w *Writer) resolveVersion() {
 			w.header.Version = Version // V3
 		}
 	}
+	return nil
 }
 
 // computeUsedFlags scans entries and marks which source files are referenced.
@@ -204,6 +214,7 @@ func (w *Writer) convertESToRawOffsets(entries []Entry, esConverters []source.ES
 				IsVideo:          entry.IsVideo,
 				AudioSubStreamID: entry.AudioSubStreamID,
 				IsLPCM:           entry.IsLPCM,
+				IsLPCM24:         entry.IsLPCM24,
 			})
 			mkvOffset += int64(rr.Size)
 		}
@@ -224,7 +235,9 @@ func (w *Writer) Write() error {
 func (w *Writer) WriteWithProgress(progress WriteProgressFunc) error {
 	// Scan entries to compute per-source Used flags, then determine file version.
 	w.computeUsedFlags()
-	w.resolveVersion()
+	if err := w.resolveVersion(); err != nil {
+		return err
+	}
 
 	// Use pre-encoded range maps if available (from EncodeRangeMaps),
 	// otherwise encode now.
@@ -311,7 +324,7 @@ func (w *Writer) Close() error {
 
 func (w *Writer) calculateSourceFilesSize() int64 {
 	var size int64
-	hasUsed := w.header.Version == VersionUsed || w.header.Version == VersionRangeMapUsed
+	hasUsed := w.header.Version == VersionUsed || w.header.Version == VersionRangeMapUsed || w.header.Version == VersionLPCM24
 	for _, sf := range w.sourceFiles {
 		// PathLen (2) + Path (variable) + Size (8) + Checksum (8) [+ Used (1)]
 		size += 2 + int64(len(sf.RelativePath)) + 8 + 8
@@ -393,7 +406,7 @@ func (w *Writer) writeHeader() error {
 }
 
 func (w *Writer) writeSourceFiles() error {
-	hasUsed := w.header.Version == VersionUsed || w.header.Version == VersionRangeMapUsed
+	hasUsed := w.header.Version == VersionUsed || w.header.Version == VersionRangeMapUsed || w.header.Version == VersionLPCM24
 	for _, sf := range w.sourceFiles {
 		// Write path length
 		pathLen := uint16(len(sf.RelativePath))
@@ -449,13 +462,16 @@ func (w *Writer) writeEntriesWithProgress(progress WriteProgressFunc, written *i
 		binary.LittleEndian.PutUint16(entryBuf[16:18], entry.Source)
 		binary.LittleEndian.PutUint64(entryBuf[18:26], uint64(entry.SourceOffset))
 
-		// ES flags byte: bit 0 = IsVideo, bit 1 = IsLPCM
+		// ES flags byte: bit 0 = IsVideo, bit 1 = IsLPCM, bit 2 = IsLPCM24
 		var esFlags uint8
 		if entry.IsVideo {
 			esFlags |= 1
 		}
 		if entry.IsLPCM {
 			esFlags |= 2
+		}
+		if entry.IsLPCM24 {
+			esFlags |= 4
 		}
 		entryBuf[26] = esFlags
 		entryBuf[27] = entry.AudioSubStreamID

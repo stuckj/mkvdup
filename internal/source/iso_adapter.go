@@ -160,9 +160,12 @@ func (a *isoM2TSAdapter) ReadAudioByteWithHint(subStreamID byte, esOffset int64,
 	return a.parser.ReadAudioByteWithHint(subStreamID, esOffset, rangeHint)
 }
 
-// IsLPCMSubStream always returns false for Blu-ray M2TS (LPCM is DVD-only).
-func (a *isoM2TSAdapter) IsLPCMSubStream(_ byte) bool {
-	return false
+func (a *isoM2TSAdapter) IsLPCMSubStream(subStreamID byte) bool {
+	return a.parser.IsLPCMSubStream(subStreamID)
+}
+
+func (a *isoM2TSAdapter) LPCMSampleSize(subStreamID byte) int {
+	return a.parser.LPCMSampleSize(subStreamID)
 }
 
 // --- ESRangeConverter interface (for V3 format — adds baseOffset to raw ranges) ---

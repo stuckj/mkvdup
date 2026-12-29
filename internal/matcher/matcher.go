@@ -88,6 +88,7 @@ type matchedRegion struct {
 	isVideo          bool  // For ES-based sources
 	audioSubStreamID byte  // For audio in MPEG-PS
 	isLPCM           bool  // True if this is an LPCM audio region requiring inverse transform
+	isLPCM24         bool  // LPCM with 3-byte (20- or 24-bit) samples; isLPCM is also set
 }
 
 // Matcher performs the deduplication matching.
@@ -125,6 +126,7 @@ type Matcher struct {
 	verboseWriter  io.Writer              // Destination for diagnostic output (nil = disabled)
 	isAVCTrack     map[int]bool           // Per-track: whether this track uses H.264 NAL types
 	isPCMTrack     map[int]bool           // Per-track: whether this track uses PCM audio (A_PCM/*)
+	pcmFrameSize   map[int]int            // Per-track: bytes per PCM frame (all channels); 0 if unknown
 	isTrueHDTrack  map[int]bool           // Per-track: whether this track uses TrueHD audio (A_TRUEHD)
 	// Coverage bitmap for O(1) coverage checks. Each bit represents a chunk.
 	// A chunk is marked covered when a matched region fully contains it.
@@ -200,6 +202,7 @@ func NewMatcher(sourceIndex *source.Index) (*Matcher, error) {
 		trackCodecs:   make(map[int]trackCodecInfo),
 		isAVCTrack:    make(map[int]bool),
 		isPCMTrack:    make(map[int]bool),
+		pcmFrameSize:  make(map[int]int),
 		isTrueHDTrack: make(map[int]bool),
 		numWorkers:    numWorkers,
 	}, nil
@@ -250,6 +253,7 @@ func (m *Matcher) Match(mkvPath string, packets []mkv.Packet, tracks []mkv.Track
 	m.trackCodecs = make(map[int]trackCodecInfo)
 	m.isAVCTrack = make(map[int]bool)
 	m.isPCMTrack = make(map[int]bool)
+	m.pcmFrameSize = make(map[int]int)
 	m.isTrueHDTrack = make(map[int]bool)
 	m.diagVideoPacketsTotal.Store(0)
 	m.diagVideoNALsTotal.Store(0)
@@ -293,6 +297,7 @@ func (m *Matcher) Match(mkvPath string, packets []mkv.Packet, tracks []mkv.Track
 		}
 		if t.Type == mkv.TrackTypeAudio && strings.HasPrefix(t.CodecID, "A_PCM/") {
 			m.isPCMTrack[int(t.Number)] = true
+			m.pcmFrameSize[int(t.Number)] = int(t.Channels * ((t.BitDepth + 7) / 8))
 		}
 		if t.Type == mkv.TrackTypeAudio && t.CodecID == "A_TRUEHD" {
 			m.isTrueHDTrack[int(t.Number)] = true

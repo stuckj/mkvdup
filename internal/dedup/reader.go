@@ -246,7 +246,7 @@ func (r *Reader) initRangeMaps() error {
 // hasRangeMaps returns true if this dedup file uses range maps (V4/V6/V8).
 func (r *Reader) hasRangeMaps() bool {
 	switch r.file.Header.Version {
-	case VersionRangeMap, VersionRangeMapCreator, VersionRangeMapUsed:
+	case VersionRangeMap, VersionRangeMapCreator, VersionRangeMapUsed, VersionLPCM24:
 		return true
 	}
 	return false
@@ -263,7 +263,7 @@ func (r *Reader) HasRangeMaps() bool {
 // HasSourceUsedFlags returns true if the dedup file has per-source-file Used flags (V7+).
 func (r *Reader) HasSourceUsedFlags() bool {
 	switch r.file.Header.Version {
-	case VersionUsed, VersionRangeMapUsed:
+	case VersionUsed, VersionRangeMapUsed, VersionLPCM24:
 		return true
 	}
 	return false
@@ -485,7 +485,22 @@ func (r *Reader) ReadAt(buf []byte, offset int64) (int, error) {
 		// the caller's buffer doesn't align with entry boundaries.
 		needsLPCMSwap := entry.Source != 0 && entry.IsLPCM && !(r.file.UsesESOffsets && r.esReader != nil)
 
-		if needsLPCMSwap {
+		if needsLPCMSwap && entry.IsLPCM24 {
+			// 3-byte samples start at ES offsets that are multiples of 3
+			// (entry offsets are ES offsets in V9), so widen the read to
+			// whole samples by ES position.
+			start := sourceOffset - sourceOffset%3
+			end := sourceOffset + int64(readLen)
+			if rem := end % 3; rem != 0 {
+				end += 3 - rem
+			}
+			tmp := make([]byte, end-start)
+			if err := r.lpcmAlignedRead(entry, start, tmp); err != nil {
+				return totalRead, fmt.Errorf("read at offset %d: %w", readStart, err)
+			}
+			source.TransformLPCM24BE(tmp)
+			copy(buf[bufOffset:bufOffset+readLen], tmp[sourceOffset-start:])
+		} else if needsLPCMSwap {
 			// Compute pair-aligned read range within the entry.
 			alignedOff := offsetInEntry
 			trimFront := 0
@@ -786,14 +801,14 @@ func parseHeaderOnly(r io.Reader) (*File, error) {
 	// Support versions 3-8. Older versions must be recreated.
 	switch file.Header.Version {
 	case Version, VersionRangeMap, VersionCreator, VersionRangeMapCreator,
-		VersionUsed, VersionRangeMapUsed:
+		VersionUsed, VersionRangeMapUsed, VersionLPCM24:
 		// OK
 	case 1:
 		return nil, fmt.Errorf("unsupported version 1 (uses ES offsets); please recreate with 'mkvdup create'")
 	case 2:
 		return nil, fmt.Errorf("unsupported version 2 (uses uint8 source index); please recreate with 'mkvdup create'")
 	default:
-		return nil, fmt.Errorf("unsupported version: %d (expected 3-8)", file.Header.Version)
+		return nil, fmt.Errorf("unsupported version: %d (expected 3-9)", file.Header.Version)
 	}
 
 	// Read flags
@@ -886,7 +901,7 @@ func parseHeaderOnly(r io.Reader) (*File, error) {
 		}
 
 		// V7/V8: read used flag
-		if file.Header.Version == VersionUsed || file.Header.Version == VersionRangeMapUsed {
+		if file.Header.Version == VersionUsed || file.Header.Version == VersionRangeMapUsed || file.Header.Version == VersionLPCM24 {
 			var used uint8
 			if err := binary.Read(r, binary.LittleEndian, &used); err != nil {
 				return nil, fmt.Errorf("read file used flag: %w", err)

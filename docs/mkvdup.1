@@ -211,7 +211,7 @@ Path to the .mkvdup file
 .TP
 .B \-\-hide\-unused\-files
 Hide source files not referenced by any index entry.
-For V7/V8 dedup files, unused source files are normally shown with
+For V7 and later dedup files, unused source files are normally shown with
 an \fI(unused)\fR marker; this option omits them entirely.
 .TP
 .B \-\-json
@@ -831,7 +831,12 @@ is invalidated. Changes to a dedup file's contents are a separate matter and
 still require a reload.
 .SH FILE FORMAT
 The .mkvdup file format is versioned. The writer produces V7 (DVD) or V8
-(Blu-ray) files by default; older versions are supported for reading.
+(Blu-ray) files by default, and V9 for a Blu-ray file that stores 20- or
+24-bit LPCM; older versions are supported for reading.
+.PP
+.B Version 9 (current, Blu-ray with 20- or 24-bit LPCM):
+V8 whose index entries may flag LPCM with 3-byte samples, which a reader
+must byte-swap in threes. Readers older than this format refuse it.
 .PP
 .B Version 8 (current, Blu-ray):
 V6 with a per-source-file Used byte indicating whether each source file

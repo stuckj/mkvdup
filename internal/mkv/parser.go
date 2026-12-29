@@ -25,6 +25,8 @@ type Track struct {
 	Type         int
 	CodecID      string
 	CodecPrivate []byte // Codec-specific init data (zero-copy slice into mmap'd data)
+	Channels     uint64 // Audio channel count; 0 if not stated
+	BitDepth     uint64 // Audio bits per sample; 0 if not stated
 }
 
 // Parser parses MKV files to extract codec packets.
@@ -213,12 +215,37 @@ func (p *Parser) parseTrackEntry(trackElem Element) (Track, error) {
 		case IDCodecPrivate:
 			// Zero-copy: slice directly into mmap'd data
 			track.CodecPrivate = p.data[elem.DataOffset : elem.DataOffset+elem.Size]
+		case IDAudio:
+			if err := p.parseAudio(elem, &track); err != nil {
+				return track, err
+			}
 		}
 
 		offset = elem.DataOffset + elem.Size
 	}
 
 	return track, nil
+}
+
+// parseAudio reads the channel count and bit depth from a track's Audio element.
+func (p *Parser) parseAudio(audioElem Element, track *Track) error {
+	offset := audioElem.DataOffset
+	end := audioElem.DataOffset + audioElem.Size
+	for offset < end {
+		elem, err := p.readElementAt(offset)
+		if err != nil {
+			return err
+		}
+		r := bytes.NewReader(p.data[elem.DataOffset : elem.DataOffset+elem.Size])
+		switch elem.ID {
+		case IDChannels:
+			track.Channels, _ = ReadUint(r, elem.Size)
+		case IDBitDepth:
+			track.BitDepth, _ = ReadUint(r, elem.Size)
+		}
+		offset = elem.DataOffset + elem.Size
+	}
+	return nil
 }
 
 // parseCluster parses a Cluster element and extracts packets.
