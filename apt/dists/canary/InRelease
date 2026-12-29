@@ -8,16 +8,16 @@ Codename: canary
 Architectures: amd64 arm64
 Components: main
 Description: mkvdup-canary (current version; see the apt-history release for older versions)
-Date: Tue, 15 Dec 2026 06:15:04 +0000
+Date: Tue, 29 Dec 2026 01:59:45 +0000
 SHA256:
- ae93366904ab73fb2889d948daf002d942e683569334b3702e34f19254428582 688 main/binary-amd64/Packages
- 183c505d1c5283136f7871442dc4dfc2a1aa6168e6c641a2ae7fd85d74e6f303 480 main/binary-amd64/Packages.gz
- 579a2f9851ddbe45fa5497a8da50cd2bc614d558822723201650fb0b9a64d55f 688 main/binary-arm64/Packages
- 3af73ffad1443baab4432dd8b3c0b606eab0d2d64640ace8755e67b10a154a37 481 main/binary-arm64/Packages.gz
+ 4ed3e2f5575efb6aabce3d54b5a263bd8d3626b7db26659a9a5654c92b39ef2b 688 main/binary-amd64/Packages
+ cb446bd560d7a45b33c1ddfbd255a6327e69db548440713ac4a554ecaed09fe0 480 main/binary-amd64/Packages.gz
+ 29db68616aa15a00160d196ebce41de3943a032972beb1b519c6dd7081660fcb 688 main/binary-arm64/Packages
+ 4f40914df5c01ba6c6ca733e9fb3cf3a5de25151b60ea65959e551d0b165ef67 483 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQ6q/TINP/n4I2RqbrNt7j4ivzL4wUCayDa6AAKCRDNt7j4ivzL
-4/P0AQCoI/zSCBTeM2Ui/AktiWZkH21wB6olgUQyDpd5FWXgbwEAwFsnlmoD+QR0
-4z4Zxtio2vcS8PwvK0suuusuAhlx0g4=
-=t3Mv
+iHUEARYKAB0WIQQ6q/TINP/n4I2RqbrNt7j4ivzL4wUCazMUEQAKCRDNt7j4ivzL
+44G1APwKEj/jggQuzX1bpyy4HgmSclhwRZ7H0ZcZ8YO4DutEBQD8DjNBduRcGZqp
+pnYNYPDWylvhdvJLEXbA4x0Dmy/VZgg=
+=aQk4
 -----END PGP SIGNATURE-----
