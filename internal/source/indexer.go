@@ -1,6 +1,7 @@
 package source
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"path/filepath"
@@ -168,6 +169,14 @@ func (idx *Indexer) Build(progress ProgressFunc) error {
 					progress(processedSize+fileProcessed, totalSize)
 				}
 			})
+			// A clip with only menu graphics has nothing an MKV can use.
+			if errors.Is(err, ErrNoMediaStreams) {
+				if idx.verboseWriter != nil {
+					fmt.Fprintf(idx.verboseWriter, "  [index] skipping %s: %v\n", relPath, err)
+				}
+				processedSize += size
+				continue
+			}
 		} else {
 			checksum, err = idx.indexRawFile(uint16(fileIndex), fullPath, size, func(fileProcessed int64) {
 				if progress != nil {
@@ -189,6 +198,9 @@ func (idx *Indexer) Build(progress ProgressFunc) error {
 		processedSize += size
 	}
 
+	if len(idx.index.Files) == 0 {
+		return fmt.Errorf("no media files with video or audio found in %s", idx.sourceDir)
+	}
 	return nil
 }
 
@@ -251,43 +263,32 @@ func (idx *Indexer) indexMPEGPSFile(fileIndex uint16, path string, size int64, p
 	})
 
 	// Phase 3: Index ES data (66% → 100%)
-	videoESSize := parser.TotalESSize(true)
-	if videoESSize > 0 {
-		indexProgress := func(fileOffset int64) {
-			if progress != nil {
-				progress(2*size/3 + fileOffset/3)
-			}
+	idx.indexTracks(fileIndex, parser, mpegPSTracks(parser, parser, parser.TotalESSize(true), parser.AudioSubStreamESSize), func(fileOffset int64) {
+		if progress != nil {
+			progress(2*size/3 + fileOffset/3)
 		}
-		if err := idx.indexESData(fileIndex, parser, true, videoESSize, indexProgress); err != nil {
-			return 0, fmt.Errorf("index video ES: %w", err)
-		}
-	}
-
-	// Index each audio sub-stream separately
-	audioSubStreams := parser.AudioSubStreams()
-	for _, subStreamID := range audioSubStreams {
-		subStreamSize := parser.AudioSubStreamESSize(subStreamID)
-		if subStreamSize > 0 {
-			if parser.IsLPCMSubStream(subStreamID) {
-				// LPCM has no natural sync patterns; use fixed-interval sync points.
-				// The indexer forces the slow path (ReadAudioSubStreamData) for LPCM
-				// so the data goes through the byte-swap transform.
-				if err := idx.indexSubStream(fileIndex, parser, subStreamID, subStreamSize, FindLPCMIndexSyncPoints); err != nil {
-					return 0, fmt.Errorf("index LPCM sub-stream 0x%02X: %w", subStreamID, err)
-				}
-			} else {
-				if err := idx.indexAudioSubStream(fileIndex, parser, subStreamID, subStreamSize); err != nil {
-					return 0, fmt.Errorf("index audio sub-stream 0x%02X: %w", subStreamID, err)
-				}
-			}
-		}
-	}
+	})
 
 	if progress != nil {
 		progress(size)
 	}
 
 	return checksum, nil
+}
+
+// mpegPSTracks returns the elementary streams of a parsed MPEG-PS file to
+// index, read through p, with the ES size that bounds each one's windows.
+// LPCM has no sync words, so it is indexed at fixed intervals.
+func mpegPSTracks(p esDataProvider, parser *MPEGPSParser, videoESSize int64, audioESSize func(byte) int64) []*indexTrack {
+	tracks := []*indexTrack{videoTrack(p, videoESSize)}
+	for _, id := range parser.AudioSubStreams() {
+		find := FindAudioSyncPoints
+		if parser.IsLPCMSubStream(id) {
+			find = FindLPCMIndexSyncPoints
+		}
+		tracks = append(tracks, audioTrack(p, id, audioESSize(id), find))
+	}
+	return tracks
 }
 
 // Index returns the built index. Must call Build first.
@@ -346,27 +347,21 @@ func (idx *Indexer) indexVOBSet(files []string, totalSize int64, progress Progre
 	for i, parser := range parts {
 		view := vobPartView{MPEGPSParser: parser, set: set, part: i}
 		base := 2*totalSize/3 + indexedSize/3
+		// Windows may run on into later files, so they are bounded by the
+		// set's stream, not this file's.
+		var videoESSize int64
 		if parser.TotalESSize(true) > 0 {
-			esSize := set.TotalESSize(true) - view.esBase(true, 0)
-			if err := idx.indexESData(0, view, true, esSize, func(fileOffset int64) {
-				report(base + fileOffset/3)
-			}); err != nil {
-				return fmt.Errorf("index file %s: index video ES: %w", files[i], err)
-			}
+			videoESSize = set.TotalESSize(true) - view.esBase(true, 0)
 		}
-		for _, subStreamID := range parser.AudioSubStreams() {
-			if parser.AudioSubStreamESSize(subStreamID) == 0 {
-				continue
+		audioESSize := func(id byte) int64 {
+			if parser.AudioSubStreamESSize(id) == 0 {
+				return 0
 			}
-			esSize := set.AudioSubStreamESSize(subStreamID) - view.esBase(false, subStreamID)
-			finder := FindAudioSyncPoints
-			if parser.IsLPCMSubStream(subStreamID) {
-				finder = FindLPCMIndexSyncPoints
-			}
-			if err := idx.indexSubStream(0, view, subStreamID, esSize, finder); err != nil {
-				return fmt.Errorf("index file %s: index audio sub-stream 0x%02X: %w", files[i], subStreamID, err)
-			}
+			return set.AudioSubStreamESSize(id) - view.esBase(false, id)
 		}
+		idx.indexTracks(0, view, mpegPSTracks(view, parser, videoESSize, audioESSize), func(fileOffset int64) {
+			report(base + fileOffset/3)
+		})
 		indexedSize += sizes[i]
 		report(2*totalSize/3 + indexedSize/3)
 	}

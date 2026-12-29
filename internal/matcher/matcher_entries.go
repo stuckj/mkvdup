@@ -99,6 +99,7 @@ func (m *Matcher) buildEntries() ([]Entry, *DeltaWriter, error) {
 				IsVideo:          inRegion.isVideo,
 				AudioSubStreamID: inRegion.audioSubStreamID,
 				IsLPCM:           inRegion.isLPCM,
+				IsLPCM24:         inRegion.isLPCM24,
 			})
 
 			pos = inRegion.mkvEnd

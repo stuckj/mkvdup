@@ -278,7 +278,7 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 				}
 				// Only include video range map if video entries reference this file
 				if usedStreams[streamKey{fi, true, 0}] {
-					rm.VideoRanges = provider.FilteredVideoRanges()
+					rm.VideoRanges = provider.VideoRangeList()
 				}
 				// If this reader provides offset conversion (e.g., ISO adapter),
 				// set the converter for range map encoding.
@@ -290,7 +290,7 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
 					if usedStreams[streamKey{fi, false, subID}] {
 						rm.AudioStreams = append(rm.AudioStreams, dedup.AudioRangeData{
 							SubStreamID: subID,
-							Ranges:      provider.FilteredAudioRanges(subID),
+							Ranges:      provider.AudioRangeList(subID),
 						})
 					}
 				}

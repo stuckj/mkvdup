@@ -14,7 +14,8 @@ type Entry struct {
 	SourceOffset     int64  // Offset in source file (or ES offset for ES-based sources)
 	IsVideo          bool   // For ES-based sources: whether this is video or audio data
 	AudioSubStreamID byte   // For ES-based audio: sub-stream ID (0x80-0x87=AC3, etc.)
-	IsLPCM           bool   // True if this is 16-bit LPCM audio requiring byte-swap on read
+	IsLPCM           bool   // True if this is LPCM audio requiring byte-swap on read
+	IsLPCM24         bool   // LPCM samples are 3 bytes (20- or 24-bit), not 2; IsLPCM is also set
 }
 
 // Result contains the results of the matching process.

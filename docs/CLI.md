@@ -453,7 +453,7 @@ mkvdup info --hide-unused-files movie.mkvdup
 | `--hide-unused-files` | Hide source files not referenced by any index entry |
 | `--json` | Write the information as JSON to stdout ([schema](#info-json)) |
 
-Source files are listed with their sizes. For V7/V8 dedup files, unused source files are marked `(unused)`. Use `--hide-unused-files` to omit them entirely.
+Source files are listed with their sizes. For V7 and later dedup files, unused source files are marked `(unused)`. Use `--hide-unused-files` to omit them entirely.
 
 ### extract
 
@@ -754,7 +754,7 @@ If a command fails before it has anything to report (for example, the arguments 
 }
 ```
 
-`creator_version` is empty for files written before 0.9.0. `used` is left out for dedup files older than format V7/V8, which do not record it. `--hide-unused-files` also filters `source_files`; `source_file_count` always counts all of them.
+`creator_version` is empty for files written before 0.9.0. `used` is left out for dedup files older than format V7, which do not record it. `--hide-unused-files` also filters `source_files`; `source_file_count` always counts all of them.
 
 ### batch-create JSON
 

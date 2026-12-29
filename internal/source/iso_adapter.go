@@ -8,7 +8,7 @@ import "sort"
 // the ISO data, producing FileOffset values relative to that view.
 //
 // The adapter handles two offset domains:
-//   - Parser-relative: used by FilteredVideoRanges (zero-copy from parser),
+//   - Parser-relative: used by VideoRangeList (zero-copy from parser),
 //     DataSlice (adds baseOffset / resolves via multiRegionData internally),
 //     and all ES-offset-based reads.
 //   - ISO-relative: used by range maps stored in the dedup file. The
@@ -74,7 +74,7 @@ func (a *isoM2TSAdapter) Data() []byte {
 }
 
 // DataSlice returns a sub-slice of the backing data at the given offset and size.
-// Offsets are parser-relative (from FilteredVideoRanges). The adapter handles
+// Offsets are parser-relative (from VideoRangeList). The adapter handles
 // the mapping to ISO data internally.
 func (a *isoM2TSAdapter) DataSlice(off int64, size int) []byte {
 	if a.mr != nil {
@@ -90,16 +90,16 @@ func (a *isoM2TSAdapter) DataSize() int64 {
 	return a.parser.DataSize()
 }
 
-// FilteredVideoRanges returns the parser's filtered video ranges (zero-copy).
+// VideoRangeList returns the parser's filtered video ranges (zero-copy).
 // FileOffset values are parser-relative. Use FileOffsetConverter to get
 // ISO-relative offsets for range map encoding.
-func (a *isoM2TSAdapter) FilteredVideoRanges() []PESPayloadRange {
-	return a.parser.FilteredVideoRanges()
+func (a *isoM2TSAdapter) VideoRangeList() RangeList {
+	return a.parser.VideoRangeList()
 }
 
-// FilteredAudioRanges returns the parser's filtered audio ranges (zero-copy).
-func (a *isoM2TSAdapter) FilteredAudioRanges(subStreamID byte) []PESPayloadRange {
-	return a.parser.FilteredAudioRanges(subStreamID)
+// AudioRangeList returns the parser's filtered audio ranges (zero-copy).
+func (a *isoM2TSAdapter) AudioRangeList(subStreamID byte) RangeList {
+	return a.parser.AudioRangeList(subStreamID)
 }
 
 func (a *isoM2TSAdapter) ReadESData(esOffset int64, size int, isVideo bool) ([]byte, error) {
@@ -135,7 +135,7 @@ func (a *isoM2TSAdapter) AudioSubStreamESSize(subStreamID byte) int64 {
 }
 
 // --- PESRangeProvider interface (used for range map creation) ---
-// FilteredVideoRanges and FilteredAudioRanges already defined above.
+// VideoRangeList and AudioRangeList already defined above.
 // AudioSubStreams already defined above.
 
 // --- FileOffsetAdjuster interface ---
@@ -160,9 +160,12 @@ func (a *isoM2TSAdapter) ReadAudioByteWithHint(subStreamID byte, esOffset int64,
 	return a.parser.ReadAudioByteWithHint(subStreamID, esOffset, rangeHint)
 }
 
-// IsLPCMSubStream always returns false for Blu-ray M2TS (LPCM is DVD-only).
-func (a *isoM2TSAdapter) IsLPCMSubStream(_ byte) bool {
-	return false
+func (a *isoM2TSAdapter) IsLPCMSubStream(subStreamID byte) bool {
+	return a.parser.IsLPCMSubStream(subStreamID)
+}
+
+func (a *isoM2TSAdapter) LPCMSampleSize(subStreamID byte) int {
+	return a.parser.LPCMSampleSize(subStreamID)
 }
 
 // --- ESRangeConverter interface (for V3 format — adds baseOffset to raw ranges) ---

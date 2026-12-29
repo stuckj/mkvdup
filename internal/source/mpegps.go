@@ -683,6 +683,16 @@ func (p *MPEGPSParser) FilteredVideoRanges() []PESPayloadRange {
 	return p.videoRanges
 }
 
+// VideoRangeList returns FilteredVideoRanges as a RangeList.
+func (p *MPEGPSParser) VideoRangeList() RangeList {
+	return NewRangeList(p.FilteredVideoRanges())
+}
+
+// AudioRangeList returns FilteredAudioRanges as a RangeList.
+func (p *MPEGPSParser) AudioRangeList(subStreamID byte) RangeList {
+	return NewRangeList(p.FilteredAudioRanges(subStreamID))
+}
+
 // FilteredAudioRanges returns the filtered audio payload ranges for a specific sub-stream.
 // Returns nil if the sub-stream doesn't exist.
 func (p *MPEGPSParser) FilteredAudioRanges(subStreamID byte) []PESPayloadRange {

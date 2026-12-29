@@ -51,7 +51,8 @@ func (m *Matcher) tryVerifyAndExpand(pkt mkv.Packet, loc source.Location, offset
 		}
 	}
 
-	isLPCM := source.IsLPCMSubStreamID(loc.AudioSubStreamID)
+	lpcmSample := int64(m.sourceIndex.LPCMSampleSize(loc))
+	isLPCM := lpcmSample > 0
 
 	// Reject LPCM source matches when the MKV track is not PCM audio.
 	// Without this check, coincidental byte-level matches between non-PCM
@@ -68,17 +69,18 @@ func (m *Matcher) tryVerifyAndExpand(pkt mkv.Packet, loc source.Location, offset
 		mkvSyncOffset, loc, verifyLen,
 	)
 
-	// For LPCM entries, align boundaries to 2-byte sample pairs.
-	// The byte-swap transform operates on pairs; an unpaired byte at either
-	// end cannot be correctly swapped during FUSE reconstruction.
+	// For LPCM entries, align boundaries to whole samples, which start at
+	// multiples of the sample size in the ES. The byte-swap transform
+	// operates on samples; a partial sample at either end cannot be
+	// correctly swapped during FUSE reconstruction.
 	if isLPCM && matchLen > 1 {
-		if srcStart%2 == 1 {
-			mkvStart++
-			srcStart++
-			matchLen--
+		if r := srcStart % lpcmSample; r != 0 {
+			mkvStart += lpcmSample - r
+			srcStart += lpcmSample - r
+			matchLen -= lpcmSample - r
 		}
-		if matchLen%2 == 1 {
-			matchLen--
+		if matchLen > 0 {
+			matchLen -= matchLen % lpcmSample
 		}
 	}
 	if matchLen <= 0 {
@@ -93,6 +95,7 @@ func (m *Matcher) tryVerifyAndExpand(pkt mkv.Packet, loc source.Location, offset
 		isVideo:          isVideo,
 		audioSubStreamID: loc.AudioSubStreamID,
 		isLPCM:           isLPCM,
+		isLPCM24:         lpcmSample == 3,
 	}
 
 	return region

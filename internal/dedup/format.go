@@ -23,6 +23,10 @@ const (
 	VersionUsed uint32 = 7
 	// VersionRangeMapUsed is V8: V6 with a per-source-file Used byte after the checksum.
 	VersionRangeMapUsed uint32 = 8
+	// VersionLPCM24 is V9: V8 whose entries may set ESFlags bit 2 (3-byte
+	// LPCM samples). It is written only when an entry does, so that a reader
+	// that would swap those samples as 16-bit refuses the file instead.
+	VersionLPCM24 uint32 = 9
 	// HeaderSize = Magic(8) + Version(4) + Flags(4) + OriginalSize(8) + OriginalChecksum(8) +
 	//              SourceType(1) + UsesESOffsets(1) + SourceFileCount(2) + EntryCount(8) +
 	//              DeltaOffset(8) + DeltaSize(8) = 60 bytes
@@ -73,7 +77,8 @@ type Entry struct {
 	SourceOffset     int64  // Offset in source file (or ES offset)
 	IsVideo          bool   // For ES-based sources
 	AudioSubStreamID byte   // For ES-based audio sub-streams
-	IsLPCM           bool   // True if 16-bit LPCM audio requiring byte-swap on read
+	IsLPCM           bool   // True if LPCM audio requiring byte-swap on read
+	IsLPCM24         bool   // LPCM samples are 3 bytes (20- or 24-bit), not 2; IsLPCM is also set
 }
 
 // RawEntry matches the 28-byte on-disk entry format exactly.
@@ -91,8 +96,9 @@ type RawEntry struct {
 // ESFlags bit layout:
 //
 //	bit 0: IsVideo
-//	bit 1: IsLPCM (16-bit LPCM requiring byte-swap on read)
-//	bits 2-7: reserved
+//	bit 1: IsLPCM (LPCM requiring byte-swap on read; 16-bit unless bit 2 is set)
+//	bit 2: IsLPCM24 (the LPCM samples are 3 bytes; V9 only)
+//	bits 3-7: reserved
 
 // ToEntry converts a RawEntry to an Entry by parsing the byte arrays.
 func (r *RawEntry) ToEntry() Entry {
@@ -104,6 +110,7 @@ func (r *RawEntry) ToEntry() Entry {
 		IsVideo:          r.ESFlags&1 == 1,
 		AudioSubStreamID: r.AudioSubStreamID,
 		IsLPCM:           r.ESFlags&2 != 0,
+		IsLPCM24:         r.ESFlags&4 != 0,
 	}
 	return e
 }
@@ -146,6 +153,7 @@ func (e *Entry) ToMatcherEntry() matcher.Entry {
 		IsVideo:          e.IsVideo,
 		AudioSubStreamID: e.AudioSubStreamID,
 		IsLPCM:           e.IsLPCM,
+		IsLPCM24:         e.IsLPCM24,
 	}
 }
 
@@ -159,6 +167,7 @@ func FromMatcherEntry(e matcher.Entry) Entry {
 		IsVideo:          e.IsVideo,
 		AudioSubStreamID: e.AudioSubStreamID,
 		IsLPCM:           e.IsLPCM,
+		IsLPCM24:         e.IsLPCM24,
 	}
 }
 

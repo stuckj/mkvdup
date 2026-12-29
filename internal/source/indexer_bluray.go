@@ -7,85 +7,75 @@ import (
 	"golang.org/x/sys/unix"
 )
 
+// blurayTracks returns the elementary streams of a parsed M2TS to index,
+// read through p: video, audio and subtitles. LPCM is indexed at fixed
+// frame-aligned intervals, since it has no sync words; LPCM that cannot
+// match an MKV (see blurayLPCMFormat) is not indexed.
+func (idx *Indexer) blurayTracks(p esDataProvider, parser *MPEGTSParser) []*indexTrack {
+	tracks := []*indexTrack{videoTrack(p, parser.TotalESSize(true))}
+	for _, id := range parser.AudioSubStreams() {
+		esSize := parser.AudioSubStreamESSize(id)
+		codec := parser.SubStreamCodec(id)
+		switch {
+		case IsSubtitleCodec(codec):
+			tracks = append(tracks, audioTrack(p, id, esSize, FindPGSSyncPoints))
+		case codec == CodecLPCMAudio:
+			frame := int64(parser.LPCMFrameSize(id))
+			if frame == 0 {
+				if idx.verboseWriter != nil {
+					fmt.Fprintf(idx.verboseWriter, "  [blurayTracks] not indexing LPCM sub-stream %d: unsupported format\n", id)
+				}
+				continue
+			}
+			if t := audioTrack(p, id, esSize, nil); t != nil {
+				t.grid = blurayLPCMIndexGrid(int(frame), parser.LPCMPESPayloadSize(id), idx.windowSize)
+				tracks = append(tracks, t)
+			}
+		default:
+			tracks = append(tracks, audioTrack(p, id, esSize, FindAudioSyncPoints))
+		}
+	}
+	return tracks
+}
+
 // indexM2TSFile processes a Blu-ray M2TS file using ES-aware indexing.
-// It parses the MPEG-TS structure to extract elementary stream data and
-// indexes sync points within the continuous ES, matching what MKV files contain.
+// It reads the file twice: once to parse the TS structure and checksum it,
+// and once to index the sync points of every elementary stream. Returns an
+// error wrapping ErrNoMediaStreams, having added nothing to the index, for a
+// file with no video or audio.
 func (idx *Indexer) indexM2TSFile(fileIndex uint16, path string, size int64, progress func(int64)) (uint64, error) {
+	report := func(done int64) {
+		if progress != nil {
+			progress(done)
+		}
+	}
+
 	mmapFile, err := mmap.Open(path)
 	if err != nil {
 		return 0, fmt.Errorf("mmap open: %w", err)
 	}
-	// Note: Don't close mmapFile - it's stored in MmapFiles for later use
-	idx.index.MmapFiles = append(idx.index.MmapFiles, mmapFile)
-
 	mmapFile.Advise(unix.MADV_SEQUENTIAL)
 
-	// Phase 1: Parse MPEG-TS structure (0% → 33%)
+	// Pass 1: parse and checksum (0% → 50%)
 	parser := NewMPEGTSParser(mmapFile.Data())
-
-	if err := parser.ParseWithProgress(func(processed, total int64) {
-		if progress != nil {
-			progress(processed / 3)
-		}
-	}); err != nil {
+	checksum, err := parser.ParseAndChecksum(func(processed, _ int64) {
+		report(processed / 2)
+	})
+	if err != nil {
+		mmapFile.Close()
 		return 0, fmt.Errorf("parse MPEG-TS: %w", err)
 	}
 
-	// Store parser for later use by matcher
+	// The mapping backs the parser, which the matcher reads through later.
+	idx.index.MmapFiles = append(idx.index.MmapFiles, mmapFile)
 	idx.index.ESReaders = append(idx.index.ESReaders, parser)
 
-	// Phase 2: Checksum (33% → 66%)
-	checksum := checksumWithProgress(mmapFile.Data(), func(processed int64) {
-		if progress != nil {
-			progress(size/3 + processed/3)
-		}
+	// Pass 2: index every track (50% → 100%)
+	idx.indexTracks(fileIndex, parser, idx.blurayTracks(parser, parser), func(fileOffset int64) {
+		report(size/2 + fileOffset/2)
 	})
 
-	// Phase 3: Index ES data (66% → 100%)
-	videoESSize := parser.TotalESSize(true)
-	if videoESSize > 0 {
-		indexProgress := func(fileOffset int64) {
-			if progress != nil {
-				progress(2*size/3 + fileOffset/3)
-			}
-		}
-		if err := idx.indexESData(fileIndex, parser, true, videoESSize, indexProgress); err != nil {
-			return 0, fmt.Errorf("index video ES: %w", err)
-		}
-	}
-
-	// Index each audio sub-stream separately
-	subtitleIDs := parser.SubtitleSubStreams()
-	subtitleSet := make(map[byte]bool, len(subtitleIDs))
-	for _, id := range subtitleIDs {
-		subtitleSet[id] = true
-	}
-	for _, subStreamID := range parser.AudioSubStreams() {
-		if subtitleSet[subStreamID] {
-			continue // indexed below with subtitle-specific sync points
-		}
-		subStreamSize := parser.AudioSubStreamESSize(subStreamID)
-		if subStreamSize > 0 {
-			if err := idx.indexAudioSubStream(fileIndex, parser, subStreamID, subStreamSize); err != nil {
-				return 0, fmt.Errorf("index audio sub-stream %d: %w", subStreamID, err)
-			}
-		}
-	}
-
-	// Index subtitle sub-streams with PGS sync point detection
-	for _, subStreamID := range subtitleIDs {
-		subStreamSize := parser.AudioSubStreamESSize(subStreamID)
-		if subStreamSize > 0 {
-			if err := idx.indexSubStream(fileIndex, parser, subStreamID, subStreamSize, FindPGSSyncPoints); err != nil {
-				return 0, fmt.Errorf("index subtitle sub-stream %d: %w", subStreamID, err)
-			}
-		}
-	}
-
-	if progress != nil {
-		progress(size)
-	}
-
+	report(size)
 	return checksum, nil
 }
 
@@ -93,6 +83,12 @@ func (idx *Indexer) indexM2TSFile(fileIndex uint16, path string, size int64, pro
 // within the ISO9660 filesystem and indexing each as a separate source file entry.
 // Returns the number of source file entries created and the ISO checksum.
 func (idx *Indexer) indexBlurayISOFile(startFileIndex uint16, path, relPath string, size int64, progress func(int64)) (int, uint64, error) {
+	report := func(done int64) {
+		if progress != nil {
+			progress(done)
+		}
+	}
+
 	// Find M2TS file extents within the ISO
 	m2tsFiles, err := findBlurayM2TSInISO(path)
 	if err != nil {
@@ -100,6 +96,17 @@ func (idx *Indexer) indexBlurayISOFile(startFileIndex uint16, path, relPath stri
 	}
 	if len(m2tsFiles) == 0 {
 		return 0, 0, fmt.Errorf("no M2TS files found in Blu-ray ISO")
+	}
+	var m2tsTotal int64
+	for _, m2ts := range m2tsFiles {
+		m2tsTotal += m2ts.Size
+	}
+	// share scales a byte count within the M2TS regions to a third of size.
+	share := func(n int64) int64 {
+		if m2tsTotal == 0 {
+			return 0
+		}
+		return int64(float64(n) / float64(m2tsTotal) * float64(size) / 3)
 	}
 
 	// Memory-map the entire ISO
@@ -117,11 +124,18 @@ func (idx *Indexer) indexBlurayISOFile(startFileIndex uint16, path, relPath stri
 	type parsedM2TS struct {
 		adapter *isoM2TSAdapter
 		extent  isoFileExtent
+		done    int64 // bytes of M2TS regions before this one
 	}
 	var parsed []parsedM2TS
 
+	var parsedBytes int64
 	for _, m2ts := range m2tsFiles {
 		var adapter *isoM2TSAdapter
+		done := parsedBytes
+		parsedBytes += m2ts.Size
+		parseProgress := func(processed, _ int64) {
+			report(share(done + processed))
+		}
 
 		if m2ts.Extents != nil {
 			// Multi-extent UDF file: create virtual contiguous view
@@ -129,7 +143,7 @@ func (idx *Indexer) indexBlurayISOFile(startFileIndex uint16, path, relPath stri
 			mr := newMultiRegionData(m2ts.Extents, isoData)
 
 			parser := NewMPEGTSParserMultiRegion(mr)
-			if err := parser.ParseWithProgress(nil); err != nil {
+			if err := parser.ParseWithProgress(parseProgress); err != nil {
 				if idx.verboseWriter != nil {
 					fmt.Fprintf(idx.verboseWriter, "  [indexBlurayISO] skipping %s: %v\n", m2ts.Name, err)
 				}
@@ -149,7 +163,7 @@ func (idx *Indexer) indexBlurayISOFile(startFileIndex uint16, path, relPath stri
 
 			m2tsData := isoData[m2ts.Offset:endOffset]
 			parser := NewMPEGTSParser(m2tsData)
-			if err := parser.ParseWithProgress(nil); err != nil {
+			if err := parser.ParseWithProgress(parseProgress); err != nil {
 				if idx.verboseWriter != nil {
 					fmt.Fprintf(idx.verboseWriter, "  [indexBlurayISO] skipping %s: %v\n", m2ts.Name, err)
 				}
@@ -158,22 +172,18 @@ func (idx *Indexer) indexBlurayISOFile(startFileIndex uint16, path, relPath stri
 			adapter = newISOAdapter(parser, isoData, m2ts.Offset)
 		}
 
-		parsed = append(parsed, parsedM2TS{adapter: adapter, extent: m2ts})
+		parsed = append(parsed, parsedM2TS{adapter: adapter, extent: m2ts, done: done})
 	}
 
 	if len(parsed) == 0 {
 		return 0, 0, fmt.Errorf("no valid M2TS streams found in Blu-ray ISO")
 	}
 
-	if progress != nil {
-		progress(size / 3)
-	}
+	report(size / 3)
 
 	// Phase 2: Checksum the full ISO (33% → 66%)
 	checksum := checksumWithProgress(isoData, func(processed int64) {
-		if progress != nil {
-			progress(size/3 + processed/3)
-		}
+		report(size/3 + processed/3)
 	})
 
 	// Phase 3: Index ES data from all M2TS regions (66% → 100%)
@@ -185,41 +195,9 @@ func (idx *Indexer) indexBlurayISOFile(startFileIndex uint16, path, relPath stri
 		// Store adapter as ESReader for this source file entry
 		idx.index.ESReaders = append(idx.index.ESReaders, adapter)
 
-		// Index video ES
-		videoESSize := adapter.TotalESSize(true)
-		if videoESSize > 0 {
-			if err := idx.indexESData(fileIndex, adapter, true, videoESSize, nil); err != nil {
-				return 0, 0, fmt.Errorf("index video ES for %s: %w", p.extent.Name, err)
-			}
-		}
-
-		// Index audio sub-streams
-		subtitleIDs := adapter.parser.SubtitleSubStreams()
-		subtitleSet := make(map[byte]bool, len(subtitleIDs))
-		for _, id := range subtitleIDs {
-			subtitleSet[id] = true
-		}
-		for _, subStreamID := range adapter.AudioSubStreams() {
-			if subtitleSet[subStreamID] {
-				continue
-			}
-			subStreamSize := adapter.AudioSubStreamESSize(subStreamID)
-			if subStreamSize > 0 {
-				if err := idx.indexAudioSubStream(fileIndex, adapter, subStreamID, subStreamSize); err != nil {
-					return 0, 0, fmt.Errorf("index audio sub-stream %d for %s: %w", subStreamID, p.extent.Name, err)
-				}
-			}
-		}
-
-		// Index subtitle sub-streams
-		for _, subStreamID := range subtitleIDs {
-			subStreamSize := adapter.AudioSubStreamESSize(subStreamID)
-			if subStreamSize > 0 {
-				if err := idx.indexSubStream(fileIndex, adapter, subStreamID, subStreamSize, FindPGSSyncPoints); err != nil {
-					return 0, 0, fmt.Errorf("index subtitle sub-stream %d for %s: %w", subStreamID, p.extent.Name, err)
-				}
-			}
-		}
+		idx.indexTracks(fileIndex, adapter, idx.blurayTracks(adapter, adapter.parser), func(fileOffset int64) {
+			report(2*size/3 + share(p.done+fileOffset))
+		})
 
 		// Add source file entry — all entries share the same ISO path, size, checksum
 		idx.index.Files = append(idx.index.Files, File{
@@ -231,9 +209,7 @@ func (idx *Indexer) indexBlurayISOFile(startFileIndex uint16, path, relPath stri
 		entriesCreated++
 	}
 
-	if progress != nil {
-		progress(size)
-	}
+	report(size)
 
 	return entriesCreated, checksum, nil
 }

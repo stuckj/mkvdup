@@ -136,6 +136,25 @@ The parser identifies streams via MPEG-TS Program Specific Information:
 
 Unlike DVDs where audio is multiplexed in Private Stream 1 with sub-stream IDs, Blu-ray audio tracks have individual PIDs. The parser assigns sequential byte sub-stream IDs (0, 1, 2, ...) to audio and subtitle PIDs in PMT order, maintaining compatibility with the `Location.AudioSubStreamID` field used throughout the codebase. PGS subtitle PIDs (stream type 0x90) are included in the same sub-stream infrastructure as audio.
 
+### Payload Range Storage
+
+A transport stream has a payload range for nearly every 192-byte packet, about 250 million in a 47 GB clip. The parser stores them as runs: consecutive ranges of one size, evenly spaced in the file and contiguous in the stream, take 16 bytes together. A run ends where another stream's packet comes between, or a packet has a PES header or adaptation field, so memory grows with the number of such breaks rather than with the clip. Runs are kept in fixed-size blocks, so the list grows without being copied.
+
+### Passes Over Each M2TS
+
+An M2TS in a BDMV folder is read twice, however many tracks it has:
+
+1. **Parse and checksum:** one sequential pass builds the PES range tables and hashes every byte of the file for its source checksum. Work that needs the streams' contents (separating AC3 from TrueHD, extracting DTS cores, dropping MPEG-2 user_data) is done on each 16 MiB chunk right after it is scanned, while it is still in memory.
+2. **Index:** one pass indexes the sync points of every track. Each track's ranges are already in file order, so they are merged by file offset, through a min-heap of tracks, into a single front-to-back walk.
+
+Progress covers both passes. A Blu-ray ISO takes three: each M2TS region is parsed, the whole ISO is checksummed (its checksum covers bytes outside the regions too), and then each region is indexed in one merged walk.
+
+Locations of different tracks can share a file index and ES offset, since offsets are per stream. `SortLocationsByOffset` orders such ties video first, then by sub-stream ID, so that the order the indexer found them in does not affect matching.
+
+### Clips Without Video or Audio
+
+Menu clips carry only interactive graphics (stream type 0x91), and their PMT lists no video or audio. The parser reports them with `ErrNoMediaStreams`, and the indexer skips them, both in a BDMV folder and in an ISO: no MKV content can come from them. Any other parse error still fails a folder, and a folder (or ISO) where no clip is left fails too.
+
 ## Blu-ray TrueHD+AC3 Stream Splitting
 
 **Problem:** On Blu-ray discs, TrueHD audio streams (PMT stream type 0x83) embed an AC3 compatibility core interleaved in the same PID. The raw PES payload data looks like:
@@ -146,7 +165,7 @@ PES payload: [AC3 frame][TrueHD AU(s)][AC3 frame][TrueHD AU(s)]...
 
 Video extraction tools split these into separate MKV tracks: one for TrueHD-only data, one for the AC3 core. If we index them as a single combined sub-stream, the interleaved AC3+TrueHD bytes don't match either MKV track.
 
-**Solution:** After parsing all PES payloads, detect combined TrueHD+AC3 streams by scanning the first 16KB of ES data for both AC3 sync words (`0B 77`) and TrueHD major sync words (`F8 72 6F BA`). When both are found, split the ranges using **AU-aware boundary parsing**:
+**Solution:** During the parse pass, detect combined TrueHD+AC3 streams by scanning the first 16KB of ES data for both AC3 sync words (`0B 77`) and TrueHD major sync words (`F8 72 6F BA`). When both are found, split the ranges using **AU-aware boundary parsing**:
 
 The interleaved stream alternates between AC3 frames and TrueHD access units at unit boundaries. At each boundary, the parser determines the unit type and size:
 
@@ -417,6 +436,19 @@ The remaining ~1.6% unmatched data consists of:
 DVD LPCM also supports 20-bit and 24-bit sample depths, which use a grouped big-endian packing format (upper 16-bit parts followed by packed lower bits). The MKV representation is interleaved little-endian 24-bit samples. For 20-bit, the transform changes data size (the grouped format is more compact than the interleaved output), which creates a coordinate system mismatch between source ES offsets and MKV offsets. This makes both indexing and in-place FUSE reconstruction infeasible without significant complexity.
 
 Since 20-bit and 24-bit DVD LPCM is extremely rare in practice, these formats are not handled — their audio data falls through to delta storage.
+
+## Blu-ray LPCM Audio Matching
+
+**Problem:** Blu-ray LPCM (stream type 0x80) has no sync words, so searching it for MPEG audio or ADTS sync patterns finds false ones throughout quiet passages: tens of millions per track, each a hash entry. Its samples are also big-endian with a 4-byte header per PES packet, while MKV stores `A_PCM/INT/LIT`, so the stored bytes never match as they are.
+
+**Solution:** The same approach as DVD LPCM, at the M2TS parser layer:
+
+1. **Header stripping:** The 4-byte header at the start of each PES payload (payload size, channel assignment, sample rate, bits per sample) is skipped like part of the PES header. The first one seen sets the stream's sample size (2 bytes for 16-bit, 3 for 20- and 24-bit) and frame size (one sample per channel).
+2. **Byte swap:** `ReadAudioSubStreamData()` and `ReadAudioByteWithHint()` return samples byte-swapped to little-endian. Each PES payload holds whole frames, so samples start at ES offsets that are multiples of the sample size, and a read at any offset swaps by ES position.
+3. **Sync points:** The source is indexed at ES offsets that are multiples of a grid: the most whole frames that, together with a 64-byte hash window, fit in one PES payload, or in the first 4096 bytes of an MKV packet that the matcher searches if the payload is longer (896 bytes for 16-bit stereo at 48 kHz, whose payloads are 960 bytes). For a Blu-ray source, the matcher tries every frame of an MKV PCM packet (the frame size comes from the track's `Channels` and `BitDepth`). An MKV packet starts on a frame, so every packet at least one PES payload long has a source sync point that the matcher looks up.
+4. **Reconstruction:** Matches are trimmed to whole samples. Entries flag 16-bit samples with ESFlags bit 1, as for DVD, and 3-byte samples with bits 1 and 2, which the reader swaps by ES position. Bit 2 needs format V9 (see [FILE_FORMAT.md](FILE_FORMAT.md)).
+
+A disc pads an odd channel count with an extra channel that the MKV does not have, so such tracks cannot share bytes with it. They are not indexed at all, and their audio is stored in the delta. Matching also relies on the MKV holding the channels in the disc's order.
 
 ## Locality-Based NAL Recovery
 

@@ -266,8 +266,9 @@ All file access uses true zero-copy memory mapping via `unix.Mmap` from `golang.
 ### File Format Versions
 - **v1 (deprecated)**: Stored ES (elementary stream) offsets for DVD sources
 - **v2 (deprecated)**: Used uint8 for Source field (max 256 files)
-- **v3 (current, DVD)**: Uses uint16 for Source field (max 65535 files), raw file offsets. Entries that span multiple PES payload ranges are split during create.
-- **v4 (current, Blu-ray)**: Adds embedded range map section mapping ES offsets to raw M2TS file offsets. Uses compressed delta+varint+RLE encoding for >1000:1 compression of the highly regular M2TS packet structure. Footer extended to 32 bytes with range map checksum. See [FILE_FORMAT.md](docs/FILE_FORMAT.md#range-map-format-version-4) for details.
+- **v3 (DVD)**: Uses uint16 for Source field (max 65535 files), raw file offsets. Entries that span multiple PES payload ranges are split during create.
+- **v4 (Blu-ray)**: Adds embedded range map section mapping ES offsets to raw M2TS file offsets. Uses compressed delta+varint+RLE encoding for >1000:1 compression of the highly regular M2TS packet structure. Footer extended to 32 bytes with range map checksum. See [FILE_FORMAT.md](docs/FILE_FORMAT.md#range-map-format-version-4) for details.
+- **v5-v9**: Add a creator version string, a per-source-file Used byte and (v9) entries for 3-byte LPCM samples. The writer produces v7 without range maps, v8 with them (Blu-ray, or a DVD with LPCM matches), or v9 (Blu-ray with 20- or 24-bit LPCM). See [FILE_FORMAT.md](docs/FILE_FORMAT.md#version-history).
 
 ## Performance Results
 

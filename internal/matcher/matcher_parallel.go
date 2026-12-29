@@ -241,8 +241,8 @@ func (m *Matcher) matchPacketBatch(pkt mkv.Packet, loc packetLocality, localCov 
 			useFullPacket = true
 		}
 	}
-	if !useFullPacket && readSize > 4096 {
-		readSize = 4096
+	if !useFullPacket && readSize > source.PacketSyncScanSize {
+		readSize = source.PacketSyncScanSize
 	}
 
 	endOffset := pkt.Offset + readSize
@@ -266,7 +266,13 @@ func (m *Matcher) matchPacketBatch(pkt mkv.Packet, loc packetLocality, localCov 
 	} else if trackType == mkv.TrackTypeSubtitle {
 		syncPoints = source.FindPGSSyncPoints(data)
 	} else if m.isPCMTrack[int(pkt.TrackNum)] {
-		syncPoints = source.FindLPCMMatchSyncPoints(data)
+		if m.sourceIndex.SourceType == source.TypeBluray {
+			// Blu-ray LPCM is indexed at whole-frame ES offsets, and a packet
+			// starts on a frame, so trying every frame finds them all.
+			syncPoints = source.FindLPCMFrameSyncPoints(data, m.pcmFrameSize[int(pkt.TrackNum)])
+		} else {
+			syncPoints = source.FindLPCMMatchSyncPoints(data)
+		}
 	} else {
 		syncPoints = source.FindAudioSyncPoints(data)
 	}
