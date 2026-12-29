@@ -480,9 +480,10 @@ func (r *Reader) ReadAt(buf []byte, offset int64) (int, error) {
 
 		// Check if this is an LPCM entry needing byte-swap.
 		// For LPCM entries, the source data is raw big-endian PCM; we must
-		// byte-swap 16-bit pairs aligned to the entry start. Both the start
-		// offset and read length may be misaligned to pair boundaries when
-		// the caller's buffer doesn't align with entry boundaries.
+		// byte-swap whole samples: 16-bit pairs aligned to the entry start,
+		// or 3-byte samples aligned by ES position. Both the start offset and
+		// read length may be misaligned to sample boundaries when the
+		// caller's buffer doesn't align with entry boundaries.
 		needsLPCMSwap := entry.Source != 0 && entry.IsLPCM && !(r.file.UsesESOffsets && r.esReader != nil)
 
 		if needsLPCMSwap && entry.IsLPCM24 {

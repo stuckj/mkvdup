@@ -99,15 +99,29 @@ func TestCreate_BDMVFolderWithLPCMAndMenuClips(t *testing.T) {
 	if !bytes.Equal(buf, want2) {
 		t.Error("reconstruction differs from the MKV")
 	}
-	// Unaligned reads must swap the same samples as a whole-file read.
-	for _, off := range []int64{1, 2, 7, 1001, int64(len(want2)) / 2} {
-		small := make([]byte, 5)
-		if _, err := rd.ReadAt(small, off); err != nil {
-			t.Fatal(err)
+	// Reads starting and ending mid-sample in LPCM entries must swap the
+	// same samples as a whole-file read.
+	var checked int
+	for i := 0; i < rd.EntryCount(); i++ {
+		e, _ := rd.GetEntry(i)
+		if !e.IsLPCM || e.Length < 16 {
+			continue
 		}
-		if !bytes.Equal(small, want2[off:off+5]) {
-			t.Errorf("read of 5 bytes at %d differs from the MKV", off)
+		for start := e.MkvOffset + 1; start < e.MkvOffset+7; start++ {
+			for _, n := range []int64{1, 2, 4, 5} {
+				small := make([]byte, n)
+				if _, err := rd.ReadAt(small, start); err != nil {
+					t.Fatal(err)
+				}
+				if !bytes.Equal(small, want2[start:start+n]) {
+					t.Fatalf("read of %d bytes at %d (entry at %d, 3-byte %v) differs from the MKV", n, start, e.MkvOffset, e.IsLPCM24)
+				}
+				checked++
+			}
 		}
+	}
+	if checked == 0 {
+		t.Error("no LPCM entries to read mid-sample")
 	}
 }
 
