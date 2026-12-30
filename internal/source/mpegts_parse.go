@@ -196,19 +196,20 @@ func (p *MPEGTSParser) parseMultiRegion(progress MPEGTSProgressFunc) error {
 	return p.finalizeParse(sp)
 }
 
-// pesState tracks PES header parsing state across TS packets.
-type pesState struct {
-	headerBytesRemaining int
+// pidState is what the packet scan knows of one tracked PID.
+type pidState struct {
+	ranges               *rangeRuns // where its payload ranges go
+	esOffset             int64      // ES bytes so far
+	headerBytesRemaining int        // of a PES header that spans packets
+	subID                byte       // audio and subtitles only
+	lpcm                 bool       // Blu-ray LPCM: PES payloads start with a header to skip
 }
 
-// scanState holds mutable state for the packet scanning loop.
+// scanState holds mutable state for the packet scanning loop. PIDs are looked
+// up for every packet, so they index a table rather than a map.
 type scanState struct {
-	trackedPIDs    map[uint16]bool
-	pesStates      map[uint16]*pesState
-	videoESOffset  int64
-	audioESOffsets map[byte]int64
-	lpcmPIDs       map[uint16]bool // Blu-ray LPCM: PES payloads start with a header to skip
-	lastProgress   int64
+	pids         [1 << 13]*pidState // by PID; nil if not tracked
+	lastProgress int64
 }
 
 // initScanState sets up PID tracking and PES state for scanning.
@@ -217,39 +218,22 @@ func (p *MPEGTSParser) initScanState() *scanState {
 		return nil
 	}
 
-	trackedPIDs := make(map[uint16]bool)
-	if p.videoPID != 0 {
-		trackedPIDs[p.videoPID] = true
-	}
+	ss := &scanState{}
 	for _, pid := range p.audioPIDs {
-		trackedPIDs[pid] = true
-	}
-
-	if p.videoPID != 0 {
-		p.videoRanges = &rangeRuns{}
-	}
-	for _, pid := range p.audioPIDs {
-		p.audioBySubStream[p.pidToSubStream[pid]] = &rangeRuns{}
-	}
-
-	pesStates := make(map[uint16]*pesState)
-	for pid := range trackedPIDs {
-		pesStates[pid] = &pesState{}
-	}
-
-	lpcmPIDs := make(map[uint16]bool)
-	for _, pid := range p.audioPIDs {
-		if p.subStreamCodec[p.pidToSubStream[pid]] == CodecLPCMAudio {
-			lpcmPIDs[pid] = true
+		subID := p.pidToSubStream[pid]
+		ranges := &rangeRuns{}
+		p.audioBySubStream[subID] = ranges
+		ss.pids[pid] = &pidState{
+			ranges: ranges,
+			subID:  subID,
+			lpcm:   p.subStreamCodec[subID] == CodecLPCMAudio,
 		}
 	}
-
-	return &scanState{
-		trackedPIDs:    trackedPIDs,
-		pesStates:      pesStates,
-		audioESOffsets: make(map[byte]int64),
-		lpcmPIDs:       lpcmPIDs,
+	if p.videoPID != 0 {
+		p.videoRanges = &rangeRuns{}
+		ss.pids[p.videoPID] = &pidState{ranges: p.videoRanges}
 	}
+	return ss
 }
 
 // scanPackets processes TS packets in a data buffer, recording PES payload ranges.
@@ -268,7 +252,8 @@ func (p *MPEGTSParser) scanPackets(data []byte, startPos int, logicalBase int64,
 		}
 
 		pid := uint16(data[tsStart+1]&0x1F)<<8 | uint16(data[tsStart+2])
-		if !ss.trackedPIDs[pid] {
+		state := ss.pids[pid]
+		if state == nil {
 			continue
 		}
 
@@ -297,7 +282,6 @@ func (p *MPEGTSParser) scanPackets(data []byte, startPos int, logicalBase int64,
 		}
 
 		payload := data[payloadOff:payloadEnd]
-		state := ss.pesStates[pid]
 
 		// File offset in the logical (assembled) coordinate space
 		logPayloadOff := logicalBase + int64(payloadOff)
@@ -309,8 +293,8 @@ func (p *MPEGTSParser) scanPackets(data []byte, startPos int, logicalBase int64,
 			}
 			pesHeaderDataLen := int(payload[8])
 			pesHeaderSize := 9 + pesHeaderDataLen
-			if ss.lpcmPIDs[pid] {
-				subID := p.pidToSubStream[pid]
+			if state.lpcm {
+				subID := state.subID
 				p.lpcmPES[subID]++
 				if _, ok := p.lpcmHeaders[subID]; !ok && pesHeaderSize+BlurayLPCMHeaderSize <= len(payload) {
 					p.lpcmHeaders[subID] = [BlurayLPCMHeaderSize]byte(payload[pesHeaderSize:])
@@ -326,22 +310,12 @@ func (p *MPEGTSParser) scanPackets(data []byte, startPos int, logicalBase int64,
 			esPayload := payload[pesHeaderSize:]
 			fileOffset := logPayloadOff + int64(pesHeaderSize)
 
-			if pid == p.videoPID {
-				p.videoRanges.append(PESPayloadRange{
-					FileOffset: fileOffset,
-					Size:       len(esPayload),
-					ESOffset:   ss.videoESOffset,
-				})
-				ss.videoESOffset += int64(len(esPayload))
-			} else {
-				subID := p.pidToSubStream[pid]
-				p.audioBySubStream[subID].append(PESPayloadRange{
-					FileOffset: fileOffset,
-					Size:       len(esPayload),
-					ESOffset:   ss.audioESOffsets[subID],
-				})
-				ss.audioESOffsets[subID] += int64(len(esPayload))
-			}
+			state.ranges.append(PESPayloadRange{
+				FileOffset: fileOffset,
+				Size:       len(esPayload),
+				ESOffset:   state.esOffset,
+			})
+			state.esOffset += int64(len(esPayload))
 			state.headerBytesRemaining = 0
 		} else {
 			// Continuation packet
@@ -362,22 +336,12 @@ func (p *MPEGTSParser) scanPackets(data []byte, startPos int, logicalBase int64,
 				continue
 			}
 
-			if pid == p.videoPID {
-				p.videoRanges.append(PESPayloadRange{
-					FileOffset: fileOffset,
-					Size:       len(esPayload),
-					ESOffset:   ss.videoESOffset,
-				})
-				ss.videoESOffset += int64(len(esPayload))
-			} else {
-				subID := p.pidToSubStream[pid]
-				p.audioBySubStream[subID].append(PESPayloadRange{
-					FileOffset: fileOffset,
-					Size:       len(esPayload),
-					ESOffset:   ss.audioESOffsets[subID],
-				})
-				ss.audioESOffsets[subID] += int64(len(esPayload))
-			}
+			state.ranges.append(PESPayloadRange{
+				FileOffset: fileOffset,
+				Size:       len(esPayload),
+				ESOffset:   state.esOffset,
+			})
+			state.esOffset += int64(len(esPayload))
 		}
 
 		// Report progress

@@ -2,6 +2,7 @@ package source
 
 import (
 	"fmt"
+	"runtime"
 
 	"github.com/cespare/xxhash/v2"
 )
@@ -74,9 +75,45 @@ func audioTrack(p esDataProvider, subStreamID byte, esSize int64, find syncPoint
 	}
 }
 
+// indexBatchRanges is how many payload ranges are handed to a worker at once:
+// about 1.5 MB of a transport stream.
+const indexBatchRanges = 8192
+
+// rangeRef is one payload range to index.
+type rangeRef struct {
+	t *indexTrack
+	r PESPayloadRange
+}
+
+// indexedLocation is one sync point found.
+type indexedLocation struct {
+	hash uint64
+	loc  Location
+}
+
+// indexBatch is a stretch of the merged walk, indexed as a unit.
+type indexBatch struct {
+	ranges []rangeRef
+	end    int64 // file offset of the last range
+	found  []indexedLocation
+	counts map[*indexTrack]*syncCounts
+	done   chan struct{}
+}
+
+// syncCounts counts the sync points of one track by how they were read.
+type syncCounts struct {
+	fast, slow, skipped int
+}
+
 // indexTracks indexes the sync points of every track in a single walk
 // through the file: the tracks' ranges are merged by file offset, so the
 // data is read once, front to back, however many tracks there are.
+//
+// Finding and hashing sync points takes far longer than the walk itself, so
+// batches of ranges are spread over the CPUs. They are few enough at a time
+// to stay close together in the file, and their results are added in order,
+// so the index does not depend on how the work was divided.
+//
 // progress, if non-nil, is called with the file offset reached.
 func (idx *Indexer) indexTracks(fileIndex uint16, p esDataProvider, tracks []*indexTrack, progress func(int64)) {
 	h := make(trackHeap, 0, len(tracks))
@@ -90,28 +127,73 @@ func (idx *Indexer) indexTracks(fileIndex uint16, p esDataProvider, tracks []*in
 	}
 	h.init()
 
-	dataSize := p.DataSize()
-	processed := 0
+	add := func(b *indexBatch) {
+		for _, f := range b.found {
+			idx.index.HashToLocations[f.hash] = append(idx.index.HashToLocations[f.hash], f.loc)
+		}
+		for t, c := range b.counts {
+			t.fast += c.fast
+			t.slow += c.slow
+			t.skipped += c.skipped
+		}
+		if progress != nil {
+			progress(b.end)
+		}
+	}
+
+	workers := runtime.GOMAXPROCS(0)
+	var work chan *indexBatch // nil until there is a second batch
+	var pending []*indexBatch // handed out, oldest first
+	addOldest := func() {
+		<-pending[0].done
+		add(pending[0])
+		pending = pending[1:]
+	}
+	b := &indexBatch{}
 	for len(h) > 0 {
 		t := h[0]
 		// Take ranges from t until another track's next range comes first.
 		limit := h.secondOffset()
 		for !t.done && t.next.FileOffset <= limit {
-			r := t.next
+			if len(b.ranges) == indexBatchRanges {
+				if work == nil {
+					work = make(chan *indexBatch, workers)
+					for range workers {
+						go func() {
+							for b := range work {
+								idx.indexRanges(fileIndex, p, b)
+								close(b.done)
+							}
+						}()
+					}
+				}
+				if len(pending) == 2*workers {
+					addOldest()
+				}
+				b.done = make(chan struct{})
+				pending = append(pending, b)
+				work <- b
+				b = &indexBatch{ranges: make([]rangeRef, 0, indexBatchRanges)}
+			}
+			b.ranges = append(b.ranges, rangeRef{t, t.next})
+			b.end = t.next.FileOffset
 			t.advance()
-			if r.FileOffset+int64(r.Size) <= dataSize {
-				idx.indexRange(fileIndex, p, t, r)
-			}
-			processed++
-			if processed%10000 == 0 && progress != nil {
-				progress(r.FileOffset)
-			}
 		}
 		if t.done {
 			h.pop()
 		} else {
 			h.down(0)
 		}
+	}
+	if work != nil {
+		close(work)
+	}
+	for len(pending) > 0 {
+		addOldest()
+	}
+	if len(b.ranges) > 0 {
+		idx.indexRanges(fileIndex, p, b)
+		add(b)
 	}
 
 	if idx.verboseWriter != nil {
@@ -129,8 +211,21 @@ func (idx *Indexer) indexTracks(fileIndex uint16, p esDataProvider, tracks []*in
 	}
 }
 
-// indexRange adds the sync points within one PES payload range of t.
-func (idx *Indexer) indexRange(fileIndex uint16, p esDataProvider, t *indexTrack, r PESPayloadRange) {
+// indexRanges finds the sync points in b's ranges. It runs concurrently with
+// other batches, so it must not modify the index or the tracks.
+func (idx *Indexer) indexRanges(fileIndex uint16, p esDataProvider, b *indexBatch) {
+	dataSize := p.DataSize()
+	b.counts = make(map[*indexTrack]*syncCounts)
+	for _, ref := range b.ranges {
+		if ref.r.FileOffset+int64(ref.r.Size) <= dataSize {
+			idx.indexRange(fileIndex, p, ref.t, ref.r, b)
+		}
+	}
+	b.ranges = nil
+}
+
+// indexRange adds the sync points within one PES payload range of t to b.
+func (idx *Indexer) indexRange(fileIndex uint16, p esDataProvider, t *indexTrack, r PESPayloadRange, b *indexBatch) {
 	rangeData := p.DataSlice(r.FileOffset, r.Size)
 
 	var syncPoints []int
@@ -140,6 +235,15 @@ func (idx *Indexer) indexRange(fileIndex uint16, p esDataProvider, t *indexTrack
 		}
 	} else {
 		syncPoints = t.find(rangeData)
+	}
+
+	if len(syncPoints) == 0 {
+		return
+	}
+	counts := b.counts[t]
+	if counts == nil {
+		counts = &syncCounts{}
+		b.counts[t] = counts
 	}
 
 	ws := idx.windowSize
@@ -152,7 +256,7 @@ func (idx *Indexer) indexRange(fileIndex uint16, p esDataProvider, t *indexTrack
 		var window []byte
 		if !t.swapped && offsetInRange+ws <= len(rangeData) {
 			window = rangeData[offsetInRange : offsetInRange+ws]
-			t.fast++
+			counts.fast++
 		} else {
 			// The window crosses into the next range, or must be swapped.
 			var err error
@@ -162,19 +266,18 @@ func (idx *Indexer) indexRange(fileIndex uint16, p esDataProvider, t *indexTrack
 				window, err = p.ReadAudioSubStreamData(t.subStreamID, syncESOffset, ws)
 			}
 			if err != nil || len(window) < ws {
-				t.skipped++
+				counts.skipped++
 				continue
 			}
-			t.slow++
+			counts.slow++
 		}
 
-		hash := xxhash.Sum64(window)
-		idx.index.HashToLocations[hash] = append(idx.index.HashToLocations[hash], Location{
+		b.found = append(b.found, indexedLocation{xxhash.Sum64(window), Location{
 			FileIndex:        fileIndex,
 			Offset:           t.esBase + syncESOffset,
 			IsVideo:          t.isVideo,
 			AudioSubStreamID: t.subStreamID,
-		})
+		}})
 	}
 }
 
