@@ -8,7 +8,7 @@ Codename: canary
 Architectures: amd64 arm64
 Components: main
 Description: mkvdup-canary (current version; see the apt-history release for older versions)
-Date: Tue, 29 Dec 2026 06:23:17 +0000
+Date: Wed, 30 Dec 2026 02:14:28 +0000
 SHA256:
  115b4718138369f03730c353dec5748120360c592907be38b4b660b17c724ff1 688 main/binary-amd64/Packages
  fc27a2c40a78b040007d75368d1891f61220515bf423fef9afb6c890ef8ed075 480 main/binary-amd64/Packages.gz
@@ -16,8 +16,8 @@ SHA256:
  ad8b7bdfb620acff1aac7ac307d2cdec46c26284daedaa65f351c8116d01b8d8 482 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQ6q/TINP/n4I2RqbrNt7j4ivzL4wUCazNR1gAKCRDNt7j4ivzL
-4wykAP9yyx3ZGm7HGo2xPVpmr4ieHMhqjb6ZkJAIMj8XB+sa2gEAlzQWPVmHFJug
-tmie7lDFfTZVeTQp4TwaeVTRBdma+Qo=
-=FL6W
+iHUEARYKAB0WIQQ6q/TINP/n4I2RqbrNt7j4ivzL4wUCazRpBAAKCRDNt7j4ivzL
+4y68AP45ZUJ04QaYoyg/E6mod/1O93OxR8bP186a1yz8ekFodAD+JZAoiQUTe8p0
+99vy/QSkSV5S7IXybNxv2upDR4tp9go=
+=ycuW
 -----END PGP SIGNATURE-----
