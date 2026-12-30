@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798597279422,
+  "lastUpdate": 1798598189729,
   "repoUrl": "https://github.com/stuckj/mkvdup",
   "entries": {
     "Benchmark": [
@@ -1325454,6 +1325454,16110 @@ window.BENCHMARK_DATA = {
             "value": 0,
             "unit": "allocs/op",
             "extra": "4637588 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "stuckj@gmail.com",
+            "name": "Jonathan Stucklen",
+            "username": "stuckj"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "7a3bfd2e4172ed5c3dae142f77e49e862edaf5fe",
+          "message": "Add only issues to the project board (#262)\n\nOnly issues belong on the Open Source Maintenance board, so this removes\nthe `pull_request_target` trigger from the \"Add to Project\" workflow.\nNew issues are added as before.\n\nGitHub now blocks that trigger in public repositories by default, so the\nworkflow fails to start on new PRs. Dropping it also means PRs from\nforks never start a workflow that holds the project token.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01YUV4iQK9pEwY9TGmdTiWrT\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T21:21:07-05:00",
+          "tree_id": "bb436af48d17c04d1fa8cf141ffb19ee76c8d342",
+          "url": "https://github.com/stuckj/mkvdup/commit/7a3bfd2e4172ed5c3dae142f77e49e862edaf5fe"
+        },
+        "date": 1798598188906,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 34.52,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "34610517 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 34.52,
+            "unit": "ns/op",
+            "extra": "34610517 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "34610517 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "34610517 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 35.39,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "35020698 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 35.39,
+            "unit": "ns/op",
+            "extra": "35020698 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "35020698 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "35020698 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 34.54,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "34754719 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 34.54,
+            "unit": "ns/op",
+            "extra": "34754719 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "34754719 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "34754719 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 34.52,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "34913860 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 34.52,
+            "unit": "ns/op",
+            "extra": "34913860 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "34913860 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "34913860 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 34.48,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "34910319 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 34.48,
+            "unit": "ns/op",
+            "extra": "34910319 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "34910319 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "34910319 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 34.5,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "35185596 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 34.5,
+            "unit": "ns/op",
+            "extra": "35185596 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "35185596 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "35185596 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 34.59,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "34434975 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 34.59,
+            "unit": "ns/op",
+            "extra": "34434975 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "34434975 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "34434975 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 34.4,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "34284399 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 34.4,
+            "unit": "ns/op",
+            "extra": "34284399 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "34284399 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "34284399 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 34.75,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "34613252 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 34.75,
+            "unit": "ns/op",
+            "extra": "34613252 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "34613252 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "34613252 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 35.39,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "34516026 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 35.39,
+            "unit": "ns/op",
+            "extra": "34516026 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "34516026 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "34516026 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 36.32,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "33081957 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 36.32,
+            "unit": "ns/op",
+            "extra": "33081957 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "33081957 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "33081957 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 36.69,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "32863530 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 36.69,
+            "unit": "ns/op",
+            "extra": "32863530 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "32863530 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "32863530 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 36.29,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "32922646 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 36.29,
+            "unit": "ns/op",
+            "extra": "32922646 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "32922646 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "32922646 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 36.99,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "32433668 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 36.99,
+            "unit": "ns/op",
+            "extra": "32433668 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "32433668 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "32433668 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 36.43,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "33163772 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 36.43,
+            "unit": "ns/op",
+            "extra": "33163772 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "33163772 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "33163772 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 36.27,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "32649884 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 36.27,
+            "unit": "ns/op",
+            "extra": "32649884 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "32649884 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "32649884 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 36.56,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "32091030 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 36.56,
+            "unit": "ns/op",
+            "extra": "32091030 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "32091030 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "32091030 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 36.41,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "32582020 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 36.41,
+            "unit": "ns/op",
+            "extra": "32582020 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "32582020 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "32582020 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 36.86,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "33081572 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 36.86,
+            "unit": "ns/op",
+            "extra": "33081572 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "33081572 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "33081572 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 37.44,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "33345330 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 37.44,
+            "unit": "ns/op",
+            "extra": "33345330 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "33345330 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetEntry_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "33345330 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 5.816,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "207264949 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 5.816,
+            "unit": "ns/op",
+            "extra": "207264949 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "207264949 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "207264949 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 6.148,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "200915217 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 6.148,
+            "unit": "ns/op",
+            "extra": "200915217 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "200915217 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "200915217 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 5.798,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "208708755 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 5.798,
+            "unit": "ns/op",
+            "extra": "208708755 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "208708755 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "208708755 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 5.786,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "209393466 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 5.786,
+            "unit": "ns/op",
+            "extra": "209393466 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "209393466 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "209393466 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 5.778,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "206391543 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 5.778,
+            "unit": "ns/op",
+            "extra": "206391543 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "206391543 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "206391543 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 5.758,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "208500250 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 5.758,
+            "unit": "ns/op",
+            "extra": "208500250 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "208500250 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "208500250 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 5.759,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "209538897 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 5.759,
+            "unit": "ns/op",
+            "extra": "209538897 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "209538897 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "209538897 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 5.711,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "208897291 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 5.711,
+            "unit": "ns/op",
+            "extra": "208897291 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "208897291 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "208897291 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 5.821,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "210084468 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 5.821,
+            "unit": "ns/op",
+            "extra": "210084468 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "210084468 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "210084468 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 5.789,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "208600340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 5.789,
+            "unit": "ns/op",
+            "extra": "208600340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "208600340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGetMkvOffset (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "208600340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 30301,
+            "unit": "ns/op\t2162.82 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "39501 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 30301,
+            "unit": "ns/op",
+            "extra": "39501 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2162.82,
+            "unit": "MB/s",
+            "extra": "39501 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "39501 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "39501 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 31026,
+            "unit": "ns/op\t2112.32 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "39057 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 31026,
+            "unit": "ns/op",
+            "extra": "39057 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2112.32,
+            "unit": "MB/s",
+            "extra": "39057 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "39057 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "39057 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 31217,
+            "unit": "ns/op\t2099.34 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "39261 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 31217,
+            "unit": "ns/op",
+            "extra": "39261 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2099.34,
+            "unit": "MB/s",
+            "extra": "39261 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "39261 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "39261 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 30704,
+            "unit": "ns/op\t2134.41 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "38962 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 30704,
+            "unit": "ns/op",
+            "extra": "38962 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2134.41,
+            "unit": "MB/s",
+            "extra": "38962 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "38962 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "38962 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 30748,
+            "unit": "ns/op\t2131.37 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "38452 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 30748,
+            "unit": "ns/op",
+            "extra": "38452 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2131.37,
+            "unit": "MB/s",
+            "extra": "38452 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "38452 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "38452 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 30798,
+            "unit": "ns/op\t2127.92 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "38990 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 30798,
+            "unit": "ns/op",
+            "extra": "38990 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2127.92,
+            "unit": "MB/s",
+            "extra": "38990 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "38990 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "38990 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 31383,
+            "unit": "ns/op\t2088.24 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "38379 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 31383,
+            "unit": "ns/op",
+            "extra": "38379 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2088.24,
+            "unit": "MB/s",
+            "extra": "38379 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "38379 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "38379 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 30830,
+            "unit": "ns/op\t2125.73 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "38790 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 30830,
+            "unit": "ns/op",
+            "extra": "38790 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2125.73,
+            "unit": "MB/s",
+            "extra": "38790 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "38790 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "38790 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 30804,
+            "unit": "ns/op\t2127.49 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "38766 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 30804,
+            "unit": "ns/op",
+            "extra": "38766 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2127.49,
+            "unit": "MB/s",
+            "extra": "38766 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "38766 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "38766 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 30524,
+            "unit": "ns/op\t2147.02 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "38913 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 30524,
+            "unit": "ns/op",
+            "extra": "38913 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2147.02,
+            "unit": "MB/s",
+            "extra": "38913 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "38913 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Sequential (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "38913 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 29794,
+            "unit": "ns/op\t2199.62 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "40035 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 29794,
+            "unit": "ns/op",
+            "extra": "40035 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2199.62,
+            "unit": "MB/s",
+            "extra": "40035 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "40035 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "40035 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 29973,
+            "unit": "ns/op\t2186.49 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "40234 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 29973,
+            "unit": "ns/op",
+            "extra": "40234 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2186.49,
+            "unit": "MB/s",
+            "extra": "40234 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "40234 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "40234 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 29684,
+            "unit": "ns/op\t2207.80 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "40377 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 29684,
+            "unit": "ns/op",
+            "extra": "40377 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2207.8,
+            "unit": "MB/s",
+            "extra": "40377 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "40377 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "40377 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 29825,
+            "unit": "ns/op\t2197.33 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "39973 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 29825,
+            "unit": "ns/op",
+            "extra": "39973 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2197.33,
+            "unit": "MB/s",
+            "extra": "39973 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "39973 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "39973 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 30603,
+            "unit": "ns/op\t2141.49 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "40684 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 30603,
+            "unit": "ns/op",
+            "extra": "40684 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2141.49,
+            "unit": "MB/s",
+            "extra": "40684 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "40684 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "40684 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 29830,
+            "unit": "ns/op\t2196.99 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "40603 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 29830,
+            "unit": "ns/op",
+            "extra": "40603 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2196.99,
+            "unit": "MB/s",
+            "extra": "40603 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "40603 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "40603 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 29679,
+            "unit": "ns/op\t2208.16 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "39942 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 29679,
+            "unit": "ns/op",
+            "extra": "39942 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2208.16,
+            "unit": "MB/s",
+            "extra": "39942 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "39942 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "39942 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 29866,
+            "unit": "ns/op\t2194.37 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "39694 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 29866,
+            "unit": "ns/op",
+            "extra": "39694 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2194.37,
+            "unit": "MB/s",
+            "extra": "39694 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "39694 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "39694 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 31092,
+            "unit": "ns/op\t2107.81 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "39850 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 31092,
+            "unit": "ns/op",
+            "extra": "39850 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2107.81,
+            "unit": "MB/s",
+            "extra": "39850 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "39850 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "39850 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 31093,
+            "unit": "ns/op\t2107.72 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "39553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 31093,
+            "unit": "ns/op",
+            "extra": "39553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 2107.72,
+            "unit": "MB/s",
+            "extra": "39553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "39553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Random (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "39553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 257.2,
+            "unit": "ns/op\t 995.25 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "3999985 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 257.2,
+            "unit": "ns/op",
+            "extra": "3999985 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 995.25,
+            "unit": "MB/s",
+            "extra": "3999985 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "3999985 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "3999985 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 262.2,
+            "unit": "ns/op\t 976.48 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "4574443 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 262.2,
+            "unit": "ns/op",
+            "extra": "4574443 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 976.48,
+            "unit": "MB/s",
+            "extra": "4574443 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "4574443 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "4574443 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 267.3,
+            "unit": "ns/op\t 957.58 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "4562329 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 267.3,
+            "unit": "ns/op",
+            "extra": "4562329 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 957.58,
+            "unit": "MB/s",
+            "extra": "4562329 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "4562329 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "4562329 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 269.8,
+            "unit": "ns/op\t 948.92 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "4212445 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 269.8,
+            "unit": "ns/op",
+            "extra": "4212445 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 948.92,
+            "unit": "MB/s",
+            "extra": "4212445 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "4212445 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "4212445 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 261.6,
+            "unit": "ns/op\t 978.70 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "4224966 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 261.6,
+            "unit": "ns/op",
+            "extra": "4224966 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 978.7,
+            "unit": "MB/s",
+            "extra": "4224966 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "4224966 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "4224966 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 259.9,
+            "unit": "ns/op\t 985.03 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "4618100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 259.9,
+            "unit": "ns/op",
+            "extra": "4618100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 985.03,
+            "unit": "MB/s",
+            "extra": "4618100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "4618100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "4618100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 259.7,
+            "unit": "ns/op\t 985.66 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "4625266 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 259.7,
+            "unit": "ns/op",
+            "extra": "4625266 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 985.66,
+            "unit": "MB/s",
+            "extra": "4625266 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "4625266 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "4625266 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 266.1,
+            "unit": "ns/op\t 962.04 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "4527343 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 266.1,
+            "unit": "ns/op",
+            "extra": "4527343 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 962.04,
+            "unit": "MB/s",
+            "extra": "4527343 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "4527343 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "4527343 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 265.7,
+            "unit": "ns/op\t 963.47 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "4613206 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 265.7,
+            "unit": "ns/op",
+            "extra": "4613206 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 963.47,
+            "unit": "MB/s",
+            "extra": "4613206 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "4613206 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "4613206 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 262.3,
+            "unit": "ns/op\t 975.93 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "4476322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 262.3,
+            "unit": "ns/op",
+            "extra": "4476322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 975.93,
+            "unit": "MB/s",
+            "extra": "4476322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "4476322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadAt_Small (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "4476322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 673.7,
+            "unit": "ns/op\t    1248 B/op\t       5 allocs/op",
+            "extra": "1773799 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 673.7,
+            "unit": "ns/op",
+            "extra": "1773799 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1248,
+            "unit": "B/op",
+            "extra": "1773799 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "1773799 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 695.9,
+            "unit": "ns/op\t    1248 B/op\t       5 allocs/op",
+            "extra": "1778763 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 695.9,
+            "unit": "ns/op",
+            "extra": "1778763 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1248,
+            "unit": "B/op",
+            "extra": "1778763 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "1778763 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 674.7,
+            "unit": "ns/op\t    1248 B/op\t       5 allocs/op",
+            "extra": "1781842 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 674.7,
+            "unit": "ns/op",
+            "extra": "1781842 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1248,
+            "unit": "B/op",
+            "extra": "1781842 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "1781842 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 674.3,
+            "unit": "ns/op\t    1248 B/op\t       5 allocs/op",
+            "extra": "1785265 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 674.3,
+            "unit": "ns/op",
+            "extra": "1785265 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1248,
+            "unit": "B/op",
+            "extra": "1785265 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "1785265 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 672.7,
+            "unit": "ns/op\t    1248 B/op\t       5 allocs/op",
+            "extra": "1764978 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 672.7,
+            "unit": "ns/op",
+            "extra": "1764978 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1248,
+            "unit": "B/op",
+            "extra": "1764978 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "1764978 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 695.8,
+            "unit": "ns/op\t    1248 B/op\t       5 allocs/op",
+            "extra": "1786398 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 695.8,
+            "unit": "ns/op",
+            "extra": "1786398 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1248,
+            "unit": "B/op",
+            "extra": "1786398 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "1786398 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 661.9,
+            "unit": "ns/op\t    1248 B/op\t       5 allocs/op",
+            "extra": "1700769 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 661.9,
+            "unit": "ns/op",
+            "extra": "1700769 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1248,
+            "unit": "B/op",
+            "extra": "1700769 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "1700769 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 669.3,
+            "unit": "ns/op\t    1248 B/op\t       5 allocs/op",
+            "extra": "1789453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 669.3,
+            "unit": "ns/op",
+            "extra": "1789453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1248,
+            "unit": "B/op",
+            "extra": "1789453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "1789453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 674.4,
+            "unit": "ns/op\t    1248 B/op\t       5 allocs/op",
+            "extra": "1749336 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 674.4,
+            "unit": "ns/op",
+            "extra": "1749336 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1248,
+            "unit": "B/op",
+            "extra": "1749336 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "1749336 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 665.6,
+            "unit": "ns/op\t    1248 B/op\t       5 allocs/op",
+            "extra": "1795518 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 665.6,
+            "unit": "ns/op",
+            "extra": "1795518 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1248,
+            "unit": "B/op",
+            "extra": "1795518 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindEntriesForRange (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "1795518 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 358559,
+            "unit": "ns/op\t    2408 B/op\t      28 allocs/op",
+            "extra": "3427 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 358559,
+            "unit": "ns/op",
+            "extra": "3427 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 2408,
+            "unit": "B/op",
+            "extra": "3427 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 28,
+            "unit": "allocs/op",
+            "extra": "3427 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 354960,
+            "unit": "ns/op\t    2408 B/op\t      28 allocs/op",
+            "extra": "3384 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 354960,
+            "unit": "ns/op",
+            "extra": "3384 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 2408,
+            "unit": "B/op",
+            "extra": "3384 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 28,
+            "unit": "allocs/op",
+            "extra": "3384 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 357960,
+            "unit": "ns/op\t    2408 B/op\t      28 allocs/op",
+            "extra": "3337 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 357960,
+            "unit": "ns/op",
+            "extra": "3337 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 2408,
+            "unit": "B/op",
+            "extra": "3337 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 28,
+            "unit": "allocs/op",
+            "extra": "3337 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 347376,
+            "unit": "ns/op\t    2408 B/op\t      28 allocs/op",
+            "extra": "3342 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 347376,
+            "unit": "ns/op",
+            "extra": "3342 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 2408,
+            "unit": "B/op",
+            "extra": "3342 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 28,
+            "unit": "allocs/op",
+            "extra": "3342 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 357319,
+            "unit": "ns/op\t    2408 B/op\t      28 allocs/op",
+            "extra": "3336 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 357319,
+            "unit": "ns/op",
+            "extra": "3336 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 2408,
+            "unit": "B/op",
+            "extra": "3336 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 28,
+            "unit": "allocs/op",
+            "extra": "3336 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 350651,
+            "unit": "ns/op\t    2408 B/op\t      28 allocs/op",
+            "extra": "3454 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 350651,
+            "unit": "ns/op",
+            "extra": "3454 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 2408,
+            "unit": "B/op",
+            "extra": "3454 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 28,
+            "unit": "allocs/op",
+            "extra": "3454 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 351228,
+            "unit": "ns/op\t    2408 B/op\t      28 allocs/op",
+            "extra": "3351 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 351228,
+            "unit": "ns/op",
+            "extra": "3351 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 2408,
+            "unit": "B/op",
+            "extra": "3351 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 28,
+            "unit": "allocs/op",
+            "extra": "3351 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 350227,
+            "unit": "ns/op\t    2408 B/op\t      28 allocs/op",
+            "extra": "3453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 350227,
+            "unit": "ns/op",
+            "extra": "3453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 2408,
+            "unit": "B/op",
+            "extra": "3453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 28,
+            "unit": "allocs/op",
+            "extra": "3453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 358370,
+            "unit": "ns/op\t    2408 B/op\t      28 allocs/op",
+            "extra": "3597 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 358370,
+            "unit": "ns/op",
+            "extra": "3597 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 2408,
+            "unit": "B/op",
+            "extra": "3597 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 28,
+            "unit": "allocs/op",
+            "extra": "3597 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 343880,
+            "unit": "ns/op\t    2408 B/op\t      28 allocs/op",
+            "extra": "3435 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 343880,
+            "unit": "ns/op",
+            "extra": "3435 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 2408,
+            "unit": "B/op",
+            "extra": "3435 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReader (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 28,
+            "unit": "allocs/op",
+            "extra": "3435 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 23416,
+            "unit": "ns/op\t    1128 B/op\t      27 allocs/op",
+            "extra": "51504 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 23416,
+            "unit": "ns/op",
+            "extra": "51504 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1128,
+            "unit": "B/op",
+            "extra": "51504 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 27,
+            "unit": "allocs/op",
+            "extra": "51504 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 23481,
+            "unit": "ns/op\t    1128 B/op\t      27 allocs/op",
+            "extra": "49989 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 23481,
+            "unit": "ns/op",
+            "extra": "49989 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1128,
+            "unit": "B/op",
+            "extra": "49989 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 27,
+            "unit": "allocs/op",
+            "extra": "49989 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 23559,
+            "unit": "ns/op\t    1128 B/op\t      27 allocs/op",
+            "extra": "51222 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 23559,
+            "unit": "ns/op",
+            "extra": "51222 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1128,
+            "unit": "B/op",
+            "extra": "51222 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 27,
+            "unit": "allocs/op",
+            "extra": "51222 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 23247,
+            "unit": "ns/op\t    1128 B/op\t      27 allocs/op",
+            "extra": "51768 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 23247,
+            "unit": "ns/op",
+            "extra": "51768 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1128,
+            "unit": "B/op",
+            "extra": "51768 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 27,
+            "unit": "allocs/op",
+            "extra": "51768 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 23555,
+            "unit": "ns/op\t    1128 B/op\t      27 allocs/op",
+            "extra": "52453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 23555,
+            "unit": "ns/op",
+            "extra": "52453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1128,
+            "unit": "B/op",
+            "extra": "52453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 27,
+            "unit": "allocs/op",
+            "extra": "52453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 22954,
+            "unit": "ns/op\t    1128 B/op\t      27 allocs/op",
+            "extra": "50102 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 22954,
+            "unit": "ns/op",
+            "extra": "50102 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1128,
+            "unit": "B/op",
+            "extra": "50102 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 27,
+            "unit": "allocs/op",
+            "extra": "50102 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 23361,
+            "unit": "ns/op\t    1128 B/op\t      27 allocs/op",
+            "extra": "44596 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 23361,
+            "unit": "ns/op",
+            "extra": "44596 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1128,
+            "unit": "B/op",
+            "extra": "44596 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 27,
+            "unit": "allocs/op",
+            "extra": "44596 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 23694,
+            "unit": "ns/op\t    1128 B/op\t      27 allocs/op",
+            "extra": "51914 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 23694,
+            "unit": "ns/op",
+            "extra": "51914 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1128,
+            "unit": "B/op",
+            "extra": "51914 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 27,
+            "unit": "allocs/op",
+            "extra": "51914 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 24461,
+            "unit": "ns/op\t    1128 B/op\t      27 allocs/op",
+            "extra": "49128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 24461,
+            "unit": "ns/op",
+            "extra": "49128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1128,
+            "unit": "B/op",
+            "extra": "49128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 27,
+            "unit": "allocs/op",
+            "extra": "49128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 23427,
+            "unit": "ns/op\t    1128 B/op\t      27 allocs/op",
+            "extra": "50492 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 23427,
+            "unit": "ns/op",
+            "extra": "50492 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 1128,
+            "unit": "B/op",
+            "extra": "50492 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkNewReaderLazy (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 27,
+            "unit": "allocs/op",
+            "extra": "50492 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 7843252,
+            "unit": "ns/op\t   66200 B/op\t      23 allocs/op",
+            "extra": "157 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 7843252,
+            "unit": "ns/op",
+            "extra": "157 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66200,
+            "unit": "B/op",
+            "extra": "157 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "157 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 10323659,
+            "unit": "ns/op\t   66200 B/op\t      23 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 10323659,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66200,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 8122134,
+            "unit": "ns/op\t   66200 B/op\t      23 allocs/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 8122134,
+            "unit": "ns/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66200,
+            "unit": "B/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 7874302,
+            "unit": "ns/op\t   66200 B/op\t      23 allocs/op",
+            "extra": "154 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 7874302,
+            "unit": "ns/op",
+            "extra": "154 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66200,
+            "unit": "B/op",
+            "extra": "154 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "154 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 8678923,
+            "unit": "ns/op\t   66200 B/op\t      23 allocs/op",
+            "extra": "132 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 8678923,
+            "unit": "ns/op",
+            "extra": "132 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66200,
+            "unit": "B/op",
+            "extra": "132 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "132 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 3137050,
+            "unit": "ns/op\t   66200 B/op\t      23 allocs/op",
+            "extra": "328 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 3137050,
+            "unit": "ns/op",
+            "extra": "328 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66200,
+            "unit": "B/op",
+            "extra": "328 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "328 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 1380492,
+            "unit": "ns/op\t   66200 B/op\t      23 allocs/op",
+            "extra": "906 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 1380492,
+            "unit": "ns/op",
+            "extra": "906 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66200,
+            "unit": "B/op",
+            "extra": "906 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "906 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 3615052,
+            "unit": "ns/op\t   66200 B/op\t      23 allocs/op",
+            "extra": "355 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 3615052,
+            "unit": "ns/op",
+            "extra": "355 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66200,
+            "unit": "B/op",
+            "extra": "355 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "355 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 1835469,
+            "unit": "ns/op\t   66200 B/op\t      23 allocs/op",
+            "extra": "872 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 1835469,
+            "unit": "ns/op",
+            "extra": "872 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66200,
+            "unit": "B/op",
+            "extra": "872 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "872 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 2575250,
+            "unit": "ns/op\t   66200 B/op\t      23 allocs/op",
+            "extra": "757 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 2575250,
+            "unit": "ns/op",
+            "extra": "757 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66200,
+            "unit": "B/op",
+            "extra": "757 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "757 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 12650998,
+            "unit": "ns/op\t   66216 B/op\t      23 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 12650998,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 9817028,
+            "unit": "ns/op\t   66216 B/op\t      23 allocs/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 9817028,
+            "unit": "ns/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 9883578,
+            "unit": "ns/op\t   66216 B/op\t      23 allocs/op",
+            "extra": "121 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 9883578,
+            "unit": "ns/op",
+            "extra": "121 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "121 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "121 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 9817308,
+            "unit": "ns/op\t   66216 B/op\t      23 allocs/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 9817308,
+            "unit": "ns/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 9807853,
+            "unit": "ns/op\t   66216 B/op\t      23 allocs/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 9807853,
+            "unit": "ns/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 10274168,
+            "unit": "ns/op\t   66216 B/op\t      23 allocs/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 10274168,
+            "unit": "ns/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 10387786,
+            "unit": "ns/op\t   66216 B/op\t      23 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 10387786,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 9817638,
+            "unit": "ns/op\t   66216 B/op\t      23 allocs/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 9817638,
+            "unit": "ns/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 9808173,
+            "unit": "ns/op\t   66216 B/op\t      23 allocs/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 9808173,
+            "unit": "ns/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 9805731,
+            "unit": "ns/op\t   66216 B/op\t      23 allocs/op",
+            "extra": "121 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 9805731,
+            "unit": "ns/op",
+            "extra": "121 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "121 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeIndex (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "121 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 3754397,
+            "unit": "ns/op\t 279.29 MB/s\t   66216 B/op\t      23 allocs/op",
+            "extra": "324 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 3754397,
+            "unit": "ns/op",
+            "extra": "324 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 279.29,
+            "unit": "MB/s",
+            "extra": "324 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "324 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "324 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 3759705,
+            "unit": "ns/op\t 278.90 MB/s\t   66216 B/op\t      23 allocs/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 3759705,
+            "unit": "ns/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 278.9,
+            "unit": "MB/s",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 4301365,
+            "unit": "ns/op\t 243.78 MB/s\t   66216 B/op\t      23 allocs/op",
+            "extra": "322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 4301365,
+            "unit": "ns/op",
+            "extra": "322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 243.78,
+            "unit": "MB/s",
+            "extra": "322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 3728703,
+            "unit": "ns/op\t 281.22 MB/s\t   66200 B/op\t      23 allocs/op",
+            "extra": "326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 3728703,
+            "unit": "ns/op",
+            "extra": "326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 281.22,
+            "unit": "MB/s",
+            "extra": "326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66200,
+            "unit": "B/op",
+            "extra": "326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 3725583,
+            "unit": "ns/op\t 281.45 MB/s\t   66200 B/op\t      23 allocs/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 3725583,
+            "unit": "ns/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 281.45,
+            "unit": "MB/s",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66200,
+            "unit": "B/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 3769446,
+            "unit": "ns/op\t 278.18 MB/s\t   66216 B/op\t      23 allocs/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 3769446,
+            "unit": "ns/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 278.18,
+            "unit": "MB/s",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 4632408,
+            "unit": "ns/op\t 226.36 MB/s\t   66216 B/op\t      23 allocs/op",
+            "extra": "312 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 4632408,
+            "unit": "ns/op",
+            "extra": "312 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 226.36,
+            "unit": "MB/s",
+            "extra": "312 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "312 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "312 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 3848139,
+            "unit": "ns/op\t 272.49 MB/s\t   66216 B/op\t      23 allocs/op",
+            "extra": "322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 3848139,
+            "unit": "ns/op",
+            "extra": "322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 272.49,
+            "unit": "MB/s",
+            "extra": "322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 3788263,
+            "unit": "ns/op\t 276.80 MB/s\t   66216 B/op\t      23 allocs/op",
+            "extra": "326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 3788263,
+            "unit": "ns/op",
+            "extra": "326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 276.8,
+            "unit": "MB/s",
+            "extra": "326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup)",
+            "value": 3769336,
+            "unit": "ns/op\t 278.19 MB/s\t   66216 B/op\t      23 allocs/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - ns/op",
+            "value": 3769336,
+            "unit": "ns/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - MB/s",
+            "value": 278.19,
+            "unit": "MB/s",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - B/op",
+            "value": 66216,
+            "unit": "B/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkWriter_Write_LargeDelta (github.com/stuckj/mkvdup/internal/dedup) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 26.57,
+            "unit": "ns/op\t      49 B/op\t       2 allocs/op",
+            "extra": "41101893 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 26.57,
+            "unit": "ns/op",
+            "extra": "41101893 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 49,
+            "unit": "B/op",
+            "extra": "41101893 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "41101893 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 26.78,
+            "unit": "ns/op\t      49 B/op\t       2 allocs/op",
+            "extra": "46644811 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 26.78,
+            "unit": "ns/op",
+            "extra": "46644811 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 49,
+            "unit": "B/op",
+            "extra": "46644811 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "46644811 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 28.26,
+            "unit": "ns/op\t      49 B/op\t       2 allocs/op",
+            "extra": "43475067 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 28.26,
+            "unit": "ns/op",
+            "extra": "43475067 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 49,
+            "unit": "B/op",
+            "extra": "43475067 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "43475067 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 26.45,
+            "unit": "ns/op\t      49 B/op\t       2 allocs/op",
+            "extra": "44371102 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 26.45,
+            "unit": "ns/op",
+            "extra": "44371102 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 49,
+            "unit": "B/op",
+            "extra": "44371102 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "44371102 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 27.69,
+            "unit": "ns/op\t      49 B/op\t       2 allocs/op",
+            "extra": "44101843 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 27.69,
+            "unit": "ns/op",
+            "extra": "44101843 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 49,
+            "unit": "B/op",
+            "extra": "44101843 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "44101843 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 26.41,
+            "unit": "ns/op\t      49 B/op\t       2 allocs/op",
+            "extra": "40632568 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 26.41,
+            "unit": "ns/op",
+            "extra": "40632568 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 49,
+            "unit": "B/op",
+            "extra": "40632568 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "40632568 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 26.92,
+            "unit": "ns/op\t      49 B/op\t       2 allocs/op",
+            "extra": "43826436 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 26.92,
+            "unit": "ns/op",
+            "extra": "43826436 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 49,
+            "unit": "B/op",
+            "extra": "43826436 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "43826436 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 26.75,
+            "unit": "ns/op\t      49 B/op\t       2 allocs/op",
+            "extra": "43302534 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 26.75,
+            "unit": "ns/op",
+            "extra": "43302534 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 49,
+            "unit": "B/op",
+            "extra": "43302534 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "43302534 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 26.04,
+            "unit": "ns/op\t      49 B/op\t       2 allocs/op",
+            "extra": "46245460 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 26.04,
+            "unit": "ns/op",
+            "extra": "46245460 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 49,
+            "unit": "B/op",
+            "extra": "46245460 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "46245460 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 27.35,
+            "unit": "ns/op\t      49 B/op\t       2 allocs/op",
+            "extra": "44717830 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 27.35,
+            "unit": "ns/op",
+            "extra": "44717830 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 49,
+            "unit": "B/op",
+            "extra": "44717830 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/1-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "44717830 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 36.55,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "33546754 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 36.55,
+            "unit": "ns/op",
+            "extra": "33546754 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "33546754 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "33546754 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 36.62,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "32803609 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 36.62,
+            "unit": "ns/op",
+            "extra": "32803609 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "32803609 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "32803609 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 37.21,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "32860533 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 37.21,
+            "unit": "ns/op",
+            "extra": "32860533 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "32860533 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "32860533 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 38.01,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "32440983 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 38.01,
+            "unit": "ns/op",
+            "extra": "32440983 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "32440983 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "32440983 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 36.84,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "31658368 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 36.84,
+            "unit": "ns/op",
+            "extra": "31658368 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "31658368 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "31658368 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 36.97,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "32537569 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 36.97,
+            "unit": "ns/op",
+            "extra": "32537569 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "32537569 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "32537569 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 36.57,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "32230900 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 36.57,
+            "unit": "ns/op",
+            "extra": "32230900 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "32230900 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "32230900 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 37.58,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "33662560 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 37.58,
+            "unit": "ns/op",
+            "extra": "33662560 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "33662560 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "33662560 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 36.6,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "33158196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 36.6,
+            "unit": "ns/op",
+            "extra": "33158196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "33158196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "33158196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 38.78,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "33500583 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 38.78,
+            "unit": "ns/op",
+            "extra": "33500583 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "33500583 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/2-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "33500583 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 40.11,
+            "unit": "ns/op\t      52 B/op\t       3 allocs/op",
+            "extra": "30771093 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 40.11,
+            "unit": "ns/op",
+            "extra": "30771093 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 52,
+            "unit": "B/op",
+            "extra": "30771093 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "30771093 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.26,
+            "unit": "ns/op\t      52 B/op\t       3 allocs/op",
+            "extra": "30301795 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.26,
+            "unit": "ns/op",
+            "extra": "30301795 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 52,
+            "unit": "B/op",
+            "extra": "30301795 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "30301795 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.53,
+            "unit": "ns/op\t      52 B/op\t       3 allocs/op",
+            "extra": "29776674 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.53,
+            "unit": "ns/op",
+            "extra": "29776674 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 52,
+            "unit": "B/op",
+            "extra": "29776674 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "29776674 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.52,
+            "unit": "ns/op\t      52 B/op\t       3 allocs/op",
+            "extra": "30630570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.52,
+            "unit": "ns/op",
+            "extra": "30630570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 52,
+            "unit": "B/op",
+            "extra": "30630570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "30630570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.59,
+            "unit": "ns/op\t      52 B/op\t       3 allocs/op",
+            "extra": "31564957 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.59,
+            "unit": "ns/op",
+            "extra": "31564957 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 52,
+            "unit": "B/op",
+            "extra": "31564957 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "31564957 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 38.92,
+            "unit": "ns/op\t      52 B/op\t       3 allocs/op",
+            "extra": "30030538 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 38.92,
+            "unit": "ns/op",
+            "extra": "30030538 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 52,
+            "unit": "B/op",
+            "extra": "30030538 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "30030538 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.25,
+            "unit": "ns/op\t      52 B/op\t       3 allocs/op",
+            "extra": "31629196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.25,
+            "unit": "ns/op",
+            "extra": "31629196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 52,
+            "unit": "B/op",
+            "extra": "31629196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "31629196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 40.13,
+            "unit": "ns/op\t      52 B/op\t       3 allocs/op",
+            "extra": "29935227 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 40.13,
+            "unit": "ns/op",
+            "extra": "29935227 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 52,
+            "unit": "B/op",
+            "extra": "29935227 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "29935227 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.41,
+            "unit": "ns/op\t      52 B/op\t       3 allocs/op",
+            "extra": "29520786 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.41,
+            "unit": "ns/op",
+            "extra": "29520786 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 52,
+            "unit": "B/op",
+            "extra": "29520786 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "29520786 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 38.7,
+            "unit": "ns/op\t      52 B/op\t       3 allocs/op",
+            "extra": "30701100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 38.7,
+            "unit": "ns/op",
+            "extra": "30701100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 52,
+            "unit": "B/op",
+            "extra": "30701100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/4-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "30701100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 40.45,
+            "unit": "ns/op\t      56 B/op\t       3 allocs/op",
+            "extra": "29384640 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 40.45,
+            "unit": "ns/op",
+            "extra": "29384640 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 56,
+            "unit": "B/op",
+            "extra": "29384640 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "29384640 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 40.55,
+            "unit": "ns/op\t      56 B/op\t       3 allocs/op",
+            "extra": "28735081 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 40.55,
+            "unit": "ns/op",
+            "extra": "28735081 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 56,
+            "unit": "B/op",
+            "extra": "28735081 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "28735081 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 41.64,
+            "unit": "ns/op\t      56 B/op\t       3 allocs/op",
+            "extra": "29002494 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 41.64,
+            "unit": "ns/op",
+            "extra": "29002494 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 56,
+            "unit": "B/op",
+            "extra": "29002494 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "29002494 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.61,
+            "unit": "ns/op\t      56 B/op\t       3 allocs/op",
+            "extra": "30848294 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.61,
+            "unit": "ns/op",
+            "extra": "30848294 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 56,
+            "unit": "B/op",
+            "extra": "30848294 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "30848294 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.81,
+            "unit": "ns/op\t      56 B/op\t       3 allocs/op",
+            "extra": "29684455 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.81,
+            "unit": "ns/op",
+            "extra": "29684455 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 56,
+            "unit": "B/op",
+            "extra": "29684455 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "29684455 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.21,
+            "unit": "ns/op\t      56 B/op\t       3 allocs/op",
+            "extra": "31010022 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.21,
+            "unit": "ns/op",
+            "extra": "31010022 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 56,
+            "unit": "B/op",
+            "extra": "31010022 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "31010022 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.35,
+            "unit": "ns/op\t      56 B/op\t       3 allocs/op",
+            "extra": "29785959 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.35,
+            "unit": "ns/op",
+            "extra": "29785959 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 56,
+            "unit": "B/op",
+            "extra": "29785959 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "29785959 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.2,
+            "unit": "ns/op\t      56 B/op\t       3 allocs/op",
+            "extra": "30383553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.2,
+            "unit": "ns/op",
+            "extra": "30383553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 56,
+            "unit": "B/op",
+            "extra": "30383553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "30383553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 40.56,
+            "unit": "ns/op\t      56 B/op\t       3 allocs/op",
+            "extra": "30166664 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 40.56,
+            "unit": "ns/op",
+            "extra": "30166664 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 56,
+            "unit": "B/op",
+            "extra": "30166664 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "30166664 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.28,
+            "unit": "ns/op\t      56 B/op\t       3 allocs/op",
+            "extra": "30101102 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.28,
+            "unit": "ns/op",
+            "extra": "30101102 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 56,
+            "unit": "B/op",
+            "extra": "30101102 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadVINT/8-byte (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "30101102 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.41,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "30161841 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.41,
+            "unit": "ns/op",
+            "extra": "30161841 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "30161841 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "30161841 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.11,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "29895573 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.11,
+            "unit": "ns/op",
+            "extra": "29895573 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "29895573 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "29895573 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.2,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "30428403 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.2,
+            "unit": "ns/op",
+            "extra": "30428403 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "30428403 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "30428403 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.02,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "31769454 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.02,
+            "unit": "ns/op",
+            "extra": "31769454 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "31769454 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "31769454 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.11,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "30200979 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.11,
+            "unit": "ns/op",
+            "extra": "30200979 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "30200979 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "30200979 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 38.6,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "30794448 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 38.6,
+            "unit": "ns/op",
+            "extra": "30794448 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "30794448 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "30794448 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 38.47,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "29329438 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 38.47,
+            "unit": "ns/op",
+            "extra": "29329438 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "29329438 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "29329438 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.4,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "31252622 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.4,
+            "unit": "ns/op",
+            "extra": "31252622 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "31252622 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "31252622 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.43,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "30144434 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.43,
+            "unit": "ns/op",
+            "extra": "30144434 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "30144434 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "30144434 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 39.28,
+            "unit": "ns/op\t      50 B/op\t       3 allocs/op",
+            "extra": "29929518 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 39.28,
+            "unit": "ns/op",
+            "extra": "29929518 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 50,
+            "unit": "B/op",
+            "extra": "29929518 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/SimpleBlock (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "29929518 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 61.22,
+            "unit": "ns/op\t      54 B/op\t       5 allocs/op",
+            "extra": "19303555 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 61.22,
+            "unit": "ns/op",
+            "extra": "19303555 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 54,
+            "unit": "B/op",
+            "extra": "19303555 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "19303555 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 64.12,
+            "unit": "ns/op\t      54 B/op\t       5 allocs/op",
+            "extra": "19381737 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 64.12,
+            "unit": "ns/op",
+            "extra": "19381737 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 54,
+            "unit": "B/op",
+            "extra": "19381737 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "19381737 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 61.41,
+            "unit": "ns/op\t      54 B/op\t       5 allocs/op",
+            "extra": "20063144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 61.41,
+            "unit": "ns/op",
+            "extra": "20063144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 54,
+            "unit": "B/op",
+            "extra": "20063144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "20063144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 63.78,
+            "unit": "ns/op\t      54 B/op\t       5 allocs/op",
+            "extra": "19042053 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 63.78,
+            "unit": "ns/op",
+            "extra": "19042053 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 54,
+            "unit": "B/op",
+            "extra": "19042053 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "19042053 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 62.18,
+            "unit": "ns/op\t      54 B/op\t       5 allocs/op",
+            "extra": "19019896 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 62.18,
+            "unit": "ns/op",
+            "extra": "19019896 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 54,
+            "unit": "B/op",
+            "extra": "19019896 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "19019896 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 61.52,
+            "unit": "ns/op\t      54 B/op\t       5 allocs/op",
+            "extra": "19124764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 61.52,
+            "unit": "ns/op",
+            "extra": "19124764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 54,
+            "unit": "B/op",
+            "extra": "19124764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "19124764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 63.8,
+            "unit": "ns/op\t      54 B/op\t       5 allocs/op",
+            "extra": "19376013 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 63.8,
+            "unit": "ns/op",
+            "extra": "19376013 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 54,
+            "unit": "B/op",
+            "extra": "19376013 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "19376013 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 62.82,
+            "unit": "ns/op\t      54 B/op\t       5 allocs/op",
+            "extra": "18792866 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 62.82,
+            "unit": "ns/op",
+            "extra": "18792866 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 54,
+            "unit": "B/op",
+            "extra": "18792866 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "18792866 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 62.88,
+            "unit": "ns/op\t      54 B/op\t       5 allocs/op",
+            "extra": "19269282 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 62.88,
+            "unit": "ns/op",
+            "extra": "19269282 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 54,
+            "unit": "B/op",
+            "extra": "19269282 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "19269282 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 62.58,
+            "unit": "ns/op\t      54 B/op\t       5 allocs/op",
+            "extra": "19242339 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 62.58,
+            "unit": "ns/op",
+            "extra": "19242339 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 54,
+            "unit": "B/op",
+            "extra": "19242339 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Cluster (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "19242339 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 64.89,
+            "unit": "ns/op\t      64 B/op\t       5 allocs/op",
+            "extra": "18406208 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 64.89,
+            "unit": "ns/op",
+            "extra": "18406208 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 64,
+            "unit": "B/op",
+            "extra": "18406208 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "18406208 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 65.4,
+            "unit": "ns/op\t      64 B/op\t       5 allocs/op",
+            "extra": "18156933 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 65.4,
+            "unit": "ns/op",
+            "extra": "18156933 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 64,
+            "unit": "B/op",
+            "extra": "18156933 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "18156933 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 65.54,
+            "unit": "ns/op\t      64 B/op\t       5 allocs/op",
+            "extra": "18215676 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 65.54,
+            "unit": "ns/op",
+            "extra": "18215676 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 64,
+            "unit": "B/op",
+            "extra": "18215676 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "18215676 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 64.88,
+            "unit": "ns/op\t      64 B/op\t       5 allocs/op",
+            "extra": "18259603 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 64.88,
+            "unit": "ns/op",
+            "extra": "18259603 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 64,
+            "unit": "B/op",
+            "extra": "18259603 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "18259603 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 64.79,
+            "unit": "ns/op\t      64 B/op\t       5 allocs/op",
+            "extra": "18367873 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 64.79,
+            "unit": "ns/op",
+            "extra": "18367873 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 64,
+            "unit": "B/op",
+            "extra": "18367873 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "18367873 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 67.76,
+            "unit": "ns/op\t      64 B/op\t       5 allocs/op",
+            "extra": "18272634 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 67.76,
+            "unit": "ns/op",
+            "extra": "18272634 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 64,
+            "unit": "B/op",
+            "extra": "18272634 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "18272634 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 64.36,
+            "unit": "ns/op\t      64 B/op\t       5 allocs/op",
+            "extra": "18500307 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 64.36,
+            "unit": "ns/op",
+            "extra": "18500307 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 64,
+            "unit": "B/op",
+            "extra": "18500307 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "18500307 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 65.03,
+            "unit": "ns/op\t      64 B/op\t       5 allocs/op",
+            "extra": "18468270 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 65.03,
+            "unit": "ns/op",
+            "extra": "18468270 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 64,
+            "unit": "B/op",
+            "extra": "18468270 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "18468270 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 65.23,
+            "unit": "ns/op\t      64 B/op\t       5 allocs/op",
+            "extra": "16794178 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 65.23,
+            "unit": "ns/op",
+            "extra": "16794178 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 64,
+            "unit": "B/op",
+            "extra": "16794178 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "16794178 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 63.35,
+            "unit": "ns/op\t      64 B/op\t       5 allocs/op",
+            "extra": "18785566 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 63.35,
+            "unit": "ns/op",
+            "extra": "18785566 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 64,
+            "unit": "B/op",
+            "extra": "18785566 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkReadElementHeader/Segment (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "18785566 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 2.668,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "436017182 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 2.668,
+            "unit": "ns/op",
+            "extra": "436017182 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "436017182 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "436017182 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 2.62,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "453315298 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 2.62,
+            "unit": "ns/op",
+            "extra": "453315298 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "453315298 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "453315298 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 2.703,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "449309188 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 2.703,
+            "unit": "ns/op",
+            "extra": "449309188 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "449309188 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "449309188 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 2.57,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "459005800 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 2.57,
+            "unit": "ns/op",
+            "extra": "459005800 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "459005800 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "459005800 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 2.586,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "464292716 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 2.586,
+            "unit": "ns/op",
+            "extra": "464292716 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "464292716 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "464292716 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 2.511,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "463839210 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 2.511,
+            "unit": "ns/op",
+            "extra": "463839210 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "463839210 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "463839210 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 2.647,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "440088172 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 2.647,
+            "unit": "ns/op",
+            "extra": "440088172 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "440088172 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "440088172 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 2.627,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "454139386 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 2.627,
+            "unit": "ns/op",
+            "extra": "454139386 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "454139386 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "454139386 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 2.609,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "456560344 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 2.609,
+            "unit": "ns/op",
+            "extra": "456560344 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "456560344 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "456560344 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 2.607,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "471545721 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 2.607,
+            "unit": "ns/op",
+            "extra": "471545721 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "471545721 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParseSimpleBlockHeader (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "471545721 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 412683,
+            "unit": "ns/op\t24900.91 MB/s\t 1011683 B/op\t   21063 allocs/op",
+            "extra": "2805 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 412683,
+            "unit": "ns/op",
+            "extra": "2805 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 24900.91,
+            "unit": "MB/s",
+            "extra": "2805 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 1011683,
+            "unit": "B/op",
+            "extra": "2805 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 21063,
+            "unit": "allocs/op",
+            "extra": "2805 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 408899,
+            "unit": "ns/op\t25131.33 MB/s\t 1011682 B/op\t   21063 allocs/op",
+            "extra": "2760 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 408899,
+            "unit": "ns/op",
+            "extra": "2760 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 25131.33,
+            "unit": "MB/s",
+            "extra": "2760 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 1011682,
+            "unit": "B/op",
+            "extra": "2760 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 21063,
+            "unit": "allocs/op",
+            "extra": "2760 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 413473,
+            "unit": "ns/op\t24853.37 MB/s\t 1011683 B/op\t   21063 allocs/op",
+            "extra": "2908 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 413473,
+            "unit": "ns/op",
+            "extra": "2908 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 24853.37,
+            "unit": "MB/s",
+            "extra": "2908 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 1011683,
+            "unit": "B/op",
+            "extra": "2908 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 21063,
+            "unit": "allocs/op",
+            "extra": "2908 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 405819,
+            "unit": "ns/op\t25322.09 MB/s\t 1011681 B/op\t   21063 allocs/op",
+            "extra": "2839 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 405819,
+            "unit": "ns/op",
+            "extra": "2839 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 25322.09,
+            "unit": "MB/s",
+            "extra": "2839 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 1011681,
+            "unit": "B/op",
+            "extra": "2839 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 21063,
+            "unit": "allocs/op",
+            "extra": "2839 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 406765,
+            "unit": "ns/op\t25263.18 MB/s\t 1011681 B/op\t   21063 allocs/op",
+            "extra": "2857 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 406765,
+            "unit": "ns/op",
+            "extra": "2857 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 25263.18,
+            "unit": "MB/s",
+            "extra": "2857 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 1011681,
+            "unit": "B/op",
+            "extra": "2857 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 21063,
+            "unit": "allocs/op",
+            "extra": "2857 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 443649,
+            "unit": "ns/op\t23162.86 MB/s\t 1011686 B/op\t   21063 allocs/op",
+            "extra": "2710 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 443649,
+            "unit": "ns/op",
+            "extra": "2710 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 23162.86,
+            "unit": "MB/s",
+            "extra": "2710 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 1011686,
+            "unit": "B/op",
+            "extra": "2710 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 21063,
+            "unit": "allocs/op",
+            "extra": "2710 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 445174,
+            "unit": "ns/op\t23083.54 MB/s\t 1011687 B/op\t   21063 allocs/op",
+            "extra": "2706 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 445174,
+            "unit": "ns/op",
+            "extra": "2706 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 23083.54,
+            "unit": "MB/s",
+            "extra": "2706 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 1011687,
+            "unit": "B/op",
+            "extra": "2706 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 21063,
+            "unit": "allocs/op",
+            "extra": "2706 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 406608,
+            "unit": "ns/op\t25272.97 MB/s\t 1011682 B/op\t   21063 allocs/op",
+            "extra": "2778 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 406608,
+            "unit": "ns/op",
+            "extra": "2778 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 25272.97,
+            "unit": "MB/s",
+            "extra": "2778 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 1011682,
+            "unit": "B/op",
+            "extra": "2778 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 21063,
+            "unit": "allocs/op",
+            "extra": "2778 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 406072,
+            "unit": "ns/op\t25306.31 MB/s\t 1011681 B/op\t   21063 allocs/op",
+            "extra": "2880 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 406072,
+            "unit": "ns/op",
+            "extra": "2880 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 25306.31,
+            "unit": "MB/s",
+            "extra": "2880 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 1011681,
+            "unit": "B/op",
+            "extra": "2880 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 21063,
+            "unit": "allocs/op",
+            "extra": "2880 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 410847,
+            "unit": "ns/op\t25012.18 MB/s\t 1011682 B/op\t   21063 allocs/op",
+            "extra": "2586 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 410847,
+            "unit": "ns/op",
+            "extra": "2586 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 25012.18,
+            "unit": "MB/s",
+            "extra": "2586 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 1011682,
+            "unit": "B/op",
+            "extra": "2586 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 21063,
+            "unit": "allocs/op",
+            "extra": "2586 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 75764,
+            "unit": "ns/op\t13570.22 MB/s\t   78088 B/op\t    2557 allocs/op",
+            "extra": "15832 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 75764,
+            "unit": "ns/op",
+            "extra": "15832 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 13570.22,
+            "unit": "MB/s",
+            "extra": "15832 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 78088,
+            "unit": "B/op",
+            "extra": "15832 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2557,
+            "unit": "allocs/op",
+            "extra": "15832 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 79596,
+            "unit": "ns/op\t12916.97 MB/s\t   78056 B/op\t    2557 allocs/op",
+            "extra": "15007 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 79596,
+            "unit": "ns/op",
+            "extra": "15007 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 12916.97,
+            "unit": "MB/s",
+            "extra": "15007 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 78056,
+            "unit": "B/op",
+            "extra": "15007 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2557,
+            "unit": "allocs/op",
+            "extra": "15007 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 76213,
+            "unit": "ns/op\t13490.25 MB/s\t   78088 B/op\t    2557 allocs/op",
+            "extra": "15686 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 76213,
+            "unit": "ns/op",
+            "extra": "15686 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 13490.25,
+            "unit": "MB/s",
+            "extra": "15686 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 78088,
+            "unit": "B/op",
+            "extra": "15686 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2557,
+            "unit": "allocs/op",
+            "extra": "15686 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 75973,
+            "unit": "ns/op\t13532.90 MB/s\t   78088 B/op\t    2557 allocs/op",
+            "extra": "15710 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 75973,
+            "unit": "ns/op",
+            "extra": "15710 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 13532.9,
+            "unit": "MB/s",
+            "extra": "15710 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 78088,
+            "unit": "B/op",
+            "extra": "15710 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2557,
+            "unit": "allocs/op",
+            "extra": "15710 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 75708,
+            "unit": "ns/op\t13580.36 MB/s\t   78088 B/op\t    2557 allocs/op",
+            "extra": "15774 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 75708,
+            "unit": "ns/op",
+            "extra": "15774 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 13580.36,
+            "unit": "MB/s",
+            "extra": "15774 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 78088,
+            "unit": "B/op",
+            "extra": "15774 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2557,
+            "unit": "allocs/op",
+            "extra": "15774 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 74064,
+            "unit": "ns/op\t13881.74 MB/s\t   78088 B/op\t    2557 allocs/op",
+            "extra": "16179 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 74064,
+            "unit": "ns/op",
+            "extra": "16179 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 13881.74,
+            "unit": "MB/s",
+            "extra": "16179 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 78088,
+            "unit": "B/op",
+            "extra": "16179 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2557,
+            "unit": "allocs/op",
+            "extra": "16179 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 74307,
+            "unit": "ns/op\t13836.29 MB/s\t   78088 B/op\t    2557 allocs/op",
+            "extra": "16239 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 74307,
+            "unit": "ns/op",
+            "extra": "16239 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 13836.29,
+            "unit": "MB/s",
+            "extra": "16239 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 78088,
+            "unit": "B/op",
+            "extra": "16239 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2557,
+            "unit": "allocs/op",
+            "extra": "16239 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 75286,
+            "unit": "ns/op\t13656.44 MB/s\t   78088 B/op\t    2557 allocs/op",
+            "extra": "15855 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 75286,
+            "unit": "ns/op",
+            "extra": "15855 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 13656.44,
+            "unit": "MB/s",
+            "extra": "15855 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 78088,
+            "unit": "B/op",
+            "extra": "15855 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2557,
+            "unit": "allocs/op",
+            "extra": "15855 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 75332,
+            "unit": "ns/op\t13648.07 MB/s\t   78088 B/op\t    2557 allocs/op",
+            "extra": "16056 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 75332,
+            "unit": "ns/op",
+            "extra": "16056 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 13648.07,
+            "unit": "MB/s",
+            "extra": "16056 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 78088,
+            "unit": "B/op",
+            "extra": "16056 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2557,
+            "unit": "allocs/op",
+            "extra": "16056 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv)",
+            "value": 75701,
+            "unit": "ns/op\t13581.51 MB/s\t   78088 B/op\t    2557 allocs/op",
+            "extra": "15962 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - ns/op",
+            "value": 75701,
+            "unit": "ns/op",
+            "extra": "15962 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - MB/s",
+            "value": 13581.51,
+            "unit": "MB/s",
+            "extra": "15962 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - B/op",
+            "value": 78088,
+            "unit": "B/op",
+            "extra": "15962 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkParser_Parse_Small (github.com/stuckj/mkvdup/internal/mkv) - allocs/op",
+            "value": 2557,
+            "unit": "allocs/op",
+            "extra": "15962 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1159068,
+            "unit": "ns/op\t   25152 B/op\t       9 allocs/op",
+            "extra": "957 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1159068,
+            "unit": "ns/op",
+            "extra": "957 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 25152,
+            "unit": "B/op",
+            "extra": "957 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 9,
+            "unit": "allocs/op",
+            "extra": "957 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1132718,
+            "unit": "ns/op\t   25152 B/op\t       9 allocs/op",
+            "extra": "1118 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1132718,
+            "unit": "ns/op",
+            "extra": "1118 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 25152,
+            "unit": "B/op",
+            "extra": "1118 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 9,
+            "unit": "allocs/op",
+            "extra": "1118 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1208457,
+            "unit": "ns/op\t   25152 B/op\t       9 allocs/op",
+            "extra": "937 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1208457,
+            "unit": "ns/op",
+            "extra": "937 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 25152,
+            "unit": "B/op",
+            "extra": "937 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 9,
+            "unit": "allocs/op",
+            "extra": "937 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1240164,
+            "unit": "ns/op\t   25152 B/op\t       9 allocs/op",
+            "extra": "958 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1240164,
+            "unit": "ns/op",
+            "extra": "958 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 25152,
+            "unit": "B/op",
+            "extra": "958 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 9,
+            "unit": "allocs/op",
+            "extra": "958 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1101641,
+            "unit": "ns/op\t   25152 B/op\t       9 allocs/op",
+            "extra": "1204 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1101641,
+            "unit": "ns/op",
+            "extra": "1204 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 25152,
+            "unit": "B/op",
+            "extra": "1204 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 9,
+            "unit": "allocs/op",
+            "extra": "1204 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1232269,
+            "unit": "ns/op\t   25152 B/op\t       9 allocs/op",
+            "extra": "1167 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1232269,
+            "unit": "ns/op",
+            "extra": "1167 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 25152,
+            "unit": "B/op",
+            "extra": "1167 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 9,
+            "unit": "allocs/op",
+            "extra": "1167 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1018255,
+            "unit": "ns/op\t   25152 B/op\t       9 allocs/op",
+            "extra": "1171 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1018255,
+            "unit": "ns/op",
+            "extra": "1171 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 25152,
+            "unit": "B/op",
+            "extra": "1171 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 9,
+            "unit": "allocs/op",
+            "extra": "1171 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1099166,
+            "unit": "ns/op\t   25152 B/op\t       9 allocs/op",
+            "extra": "1165 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1099166,
+            "unit": "ns/op",
+            "extra": "1165 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 25152,
+            "unit": "B/op",
+            "extra": "1165 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 9,
+            "unit": "allocs/op",
+            "extra": "1165 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1249773,
+            "unit": "ns/op\t   25152 B/op\t       9 allocs/op",
+            "extra": "1171 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1249773,
+            "unit": "ns/op",
+            "extra": "1171 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 25152,
+            "unit": "B/op",
+            "extra": "1171 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 9,
+            "unit": "allocs/op",
+            "extra": "1171 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1097847,
+            "unit": "ns/op\t   25152 B/op\t       9 allocs/op",
+            "extra": "975 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1097847,
+            "unit": "ns/op",
+            "extra": "975 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 25152,
+            "unit": "B/op",
+            "extra": "975 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 9,
+            "unit": "allocs/op",
+            "extra": "975 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1067405,
+            "unit": "ns/op\t   83904 B/op\t      14 allocs/op",
+            "extra": "1122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1067405,
+            "unit": "ns/op",
+            "extra": "1122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 83904,
+            "unit": "B/op",
+            "extra": "1122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "1122 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1064586,
+            "unit": "ns/op\t   83904 B/op\t      14 allocs/op",
+            "extra": "1154 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1064586,
+            "unit": "ns/op",
+            "extra": "1154 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 83904,
+            "unit": "B/op",
+            "extra": "1154 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "1154 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1053289,
+            "unit": "ns/op\t   83904 B/op\t      14 allocs/op",
+            "extra": "1116 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1053289,
+            "unit": "ns/op",
+            "extra": "1116 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 83904,
+            "unit": "B/op",
+            "extra": "1116 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "1116 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1088703,
+            "unit": "ns/op\t   83904 B/op\t      14 allocs/op",
+            "extra": "1138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1088703,
+            "unit": "ns/op",
+            "extra": "1138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 83904,
+            "unit": "B/op",
+            "extra": "1138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "1138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1059543,
+            "unit": "ns/op\t   83904 B/op\t      14 allocs/op",
+            "extra": "1052 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1059543,
+            "unit": "ns/op",
+            "extra": "1052 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 83904,
+            "unit": "B/op",
+            "extra": "1052 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "1052 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1057207,
+            "unit": "ns/op\t   83904 B/op\t      14 allocs/op",
+            "extra": "1138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1057207,
+            "unit": "ns/op",
+            "extra": "1138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 83904,
+            "unit": "B/op",
+            "extra": "1138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "1138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1041910,
+            "unit": "ns/op\t   83904 B/op\t      14 allocs/op",
+            "extra": "1131 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1041910,
+            "unit": "ns/op",
+            "extra": "1131 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 83904,
+            "unit": "B/op",
+            "extra": "1131 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "1131 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1028655,
+            "unit": "ns/op\t   83904 B/op\t      14 allocs/op",
+            "extra": "1167 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1028655,
+            "unit": "ns/op",
+            "extra": "1167 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 83904,
+            "unit": "B/op",
+            "extra": "1167 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "1167 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1017341,
+            "unit": "ns/op\t   83904 B/op\t      14 allocs/op",
+            "extra": "1162 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1017341,
+            "unit": "ns/op",
+            "extra": "1162 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 83904,
+            "unit": "B/op",
+            "extra": "1162 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "1162 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source)",
+            "value": 1060161,
+            "unit": "ns/op\t   83904 B/op\t      14 allocs/op",
+            "extra": "1126 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 1060161,
+            "unit": "ns/op",
+            "extra": "1126 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 83904,
+            "unit": "B/op",
+            "extra": "1126 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "1126 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 882262,
+            "unit": "ns/op\t11885.09 MB/s\t   49152 B/op\t       1 allocs/op",
+            "extra": "1351 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 882262,
+            "unit": "ns/op",
+            "extra": "1351 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 11885.09,
+            "unit": "MB/s",
+            "extra": "1351 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 49152,
+            "unit": "B/op",
+            "extra": "1351 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "1351 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 890578,
+            "unit": "ns/op\t11774.11 MB/s\t   49152 B/op\t       1 allocs/op",
+            "extra": "1423 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 890578,
+            "unit": "ns/op",
+            "extra": "1423 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 11774.11,
+            "unit": "MB/s",
+            "extra": "1423 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 49152,
+            "unit": "B/op",
+            "extra": "1423 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "1423 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 886424,
+            "unit": "ns/op\t11829.29 MB/s\t   49152 B/op\t       1 allocs/op",
+            "extra": "1340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 886424,
+            "unit": "ns/op",
+            "extra": "1340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 11829.29,
+            "unit": "MB/s",
+            "extra": "1340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 49152,
+            "unit": "B/op",
+            "extra": "1340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "1340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 858461,
+            "unit": "ns/op\t12214.60 MB/s\t   49152 B/op\t       1 allocs/op",
+            "extra": "1398 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 858461,
+            "unit": "ns/op",
+            "extra": "1398 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 12214.6,
+            "unit": "MB/s",
+            "extra": "1398 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 49152,
+            "unit": "B/op",
+            "extra": "1398 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "1398 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 882771,
+            "unit": "ns/op\t11878.23 MB/s\t   49152 B/op\t       1 allocs/op",
+            "extra": "1366 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 882771,
+            "unit": "ns/op",
+            "extra": "1366 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 11878.23,
+            "unit": "MB/s",
+            "extra": "1366 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 49152,
+            "unit": "B/op",
+            "extra": "1366 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "1366 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 877883,
+            "unit": "ns/op\t11944.38 MB/s\t   49152 B/op\t       1 allocs/op",
+            "extra": "1369 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 877883,
+            "unit": "ns/op",
+            "extra": "1369 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 11944.38,
+            "unit": "MB/s",
+            "extra": "1369 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 49152,
+            "unit": "B/op",
+            "extra": "1369 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "1369 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 878788,
+            "unit": "ns/op\t11932.07 MB/s\t   49152 B/op\t       1 allocs/op",
+            "extra": "1354 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 878788,
+            "unit": "ns/op",
+            "extra": "1354 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 11932.07,
+            "unit": "MB/s",
+            "extra": "1354 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 49152,
+            "unit": "B/op",
+            "extra": "1354 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "1354 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 889768,
+            "unit": "ns/op\t11784.82 MB/s\t   49152 B/op\t       1 allocs/op",
+            "extra": "1323 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 889768,
+            "unit": "ns/op",
+            "extra": "1323 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 11784.82,
+            "unit": "MB/s",
+            "extra": "1323 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 49152,
+            "unit": "B/op",
+            "extra": "1323 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "1323 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 857448,
+            "unit": "ns/op\t12229.04 MB/s\t   49152 B/op\t       1 allocs/op",
+            "extra": "1382 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 857448,
+            "unit": "ns/op",
+            "extra": "1382 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 12229.04,
+            "unit": "MB/s",
+            "extra": "1382 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 49152,
+            "unit": "B/op",
+            "extra": "1382 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "1382 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 894961,
+            "unit": "ns/op\t11716.44 MB/s\t   49152 B/op\t       1 allocs/op",
+            "extra": "1366 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 894961,
+            "unit": "ns/op",
+            "extra": "1366 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 11716.44,
+            "unit": "MB/s",
+            "extra": "1366 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 49152,
+            "unit": "B/op",
+            "extra": "1366 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "1366 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10273855,
+            "unit": "ns/op\t1020.63 MB/s\t  128192 B/op\t      13 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10273855,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 1020.63,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 128192,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 13,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10814718,
+            "unit": "ns/op\t 969.58 MB/s\t  128192 B/op\t      13 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10814718,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 969.58,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 128192,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 13,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10495547,
+            "unit": "ns/op\t 999.07 MB/s\t  128192 B/op\t      13 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10495547,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 999.07,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 128192,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 13,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10560447,
+            "unit": "ns/op\t 992.93 MB/s\t  128192 B/op\t      13 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10560447,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 992.93,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 128192,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 13,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10862255,
+            "unit": "ns/op\t 965.34 MB/s\t  128192 B/op\t      13 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10862255,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 965.34,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 128192,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 13,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 13166364,
+            "unit": "ns/op\t 796.41 MB/s\t  128192 B/op\t      13 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 13166364,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 796.41,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 128192,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 13,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 12688633,
+            "unit": "ns/op\t 826.39 MB/s\t  128192 B/op\t      13 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 12688633,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 826.39,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 128192,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 13,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10886220,
+            "unit": "ns/op\t 963.21 MB/s\t  128192 B/op\t      13 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10886220,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 963.21,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 128192,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 13,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10318108,
+            "unit": "ns/op\t1016.25 MB/s\t  128192 B/op\t      13 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10318108,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 1016.25,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 128192,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 13,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10285429,
+            "unit": "ns/op\t1019.48 MB/s\t  128192 B/op\t      13 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10285429,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 1019.48,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 128192,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAudioSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 13,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10882768,
+            "unit": "ns/op\t 963.52 MB/s\t  115265 B/op\t      12 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10882768,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 963.52,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 115265,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 11054252,
+            "unit": "ns/op\t 948.57 MB/s\t  115264 B/op\t      12 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 11054252,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 948.57,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 115264,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10752038,
+            "unit": "ns/op\t 975.23 MB/s\t  115264 B/op\t      12 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10752038,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 975.23,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 115264,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10956837,
+            "unit": "ns/op\t 957.01 MB/s\t  115264 B/op\t      12 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10956837,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 957.01,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 115264,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10763200,
+            "unit": "ns/op\t 974.22 MB/s\t  115264 B/op\t      12 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10763200,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 974.22,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 115264,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10774281,
+            "unit": "ns/op\t 973.22 MB/s\t  115264 B/op\t      12 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10774281,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 973.22,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 115264,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10869814,
+            "unit": "ns/op\t 964.67 MB/s\t  115264 B/op\t      12 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10869814,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 964.67,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 115264,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10957661,
+            "unit": "ns/op\t 956.93 MB/s\t  115264 B/op\t      12 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10957661,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 956.93,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 115264,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10927274,
+            "unit": "ns/op\t 959.60 MB/s\t  115264 B/op\t      12 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10927274,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 959.6,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 115264,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source)",
+            "value": 10978490,
+            "unit": "ns/op\t 955.12 MB/s\t  115264 B/op\t      12 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 10978490,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - MB/s",
+            "value": 955.12,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 115264,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindAllSyncPoints_Large (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.438,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "344542143 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.438,
+            "unit": "ns/op",
+            "extra": "344542143 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "344542143 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "344542143 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.42,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "350357949 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.42,
+            "unit": "ns/op",
+            "extra": "350357949 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "350357949 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "350357949 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.507,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "355764901 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.507,
+            "unit": "ns/op",
+            "extra": "355764901 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "355764901 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "355764901 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.525,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "338760213 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.525,
+            "unit": "ns/op",
+            "extra": "338760213 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "338760213 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "338760213 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.52,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "334691764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.52,
+            "unit": "ns/op",
+            "extra": "334691764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "334691764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "334691764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.443,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "355301834 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.443,
+            "unit": "ns/op",
+            "extra": "355301834 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "355301834 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "355301834 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.534,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "341029923 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.534,
+            "unit": "ns/op",
+            "extra": "341029923 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "341029923 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "341029923 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.468,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "344877860 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.468,
+            "unit": "ns/op",
+            "extra": "344877860 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "344877860 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "344877860 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.559,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "350575734 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.559,
+            "unit": "ns/op",
+            "extra": "350575734 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "350575734 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "350575734 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.488,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "350368057 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.488,
+            "unit": "ns/op",
+            "extra": "350368057 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "350368057 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "350368057 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.598,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "334408188 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.598,
+            "unit": "ns/op",
+            "extra": "334408188 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "334408188 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "334408188 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.616,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "339626342 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.616,
+            "unit": "ns/op",
+            "extra": "339626342 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "339626342 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "339626342 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.677,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "337583571 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.677,
+            "unit": "ns/op",
+            "extra": "337583571 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "337583571 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "337583571 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.689,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "334488086 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.689,
+            "unit": "ns/op",
+            "extra": "334488086 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "334488086 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "334488086 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.581,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "334751557 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.581,
+            "unit": "ns/op",
+            "extra": "334751557 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "334751557 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "334751557 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.496,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "321782979 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.496,
+            "unit": "ns/op",
+            "extra": "321782979 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "321782979 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "321782979 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.659,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "326538873 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.659,
+            "unit": "ns/op",
+            "extra": "326538873 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "326538873 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "326538873 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.605,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "335709022 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.605,
+            "unit": "ns/op",
+            "extra": "335709022 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "335709022 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "335709022 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.544,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "334239016 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.544,
+            "unit": "ns/op",
+            "extra": "334239016 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "334239016 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "334239016 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.585,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "335655744 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.585,
+            "unit": "ns/op",
+            "extra": "335655744 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "335655744 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "335655744 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.669,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "331060915 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.669,
+            "unit": "ns/op",
+            "extra": "331060915 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "331060915 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "331060915 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.512,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "323800071 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.512,
+            "unit": "ns/op",
+            "extra": "323800071 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "323800071 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "323800071 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.586,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "343780495 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.586,
+            "unit": "ns/op",
+            "extra": "343780495 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "343780495 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "343780495 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.612,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "331877341 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.612,
+            "unit": "ns/op",
+            "extra": "331877341 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "331877341 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "331877341 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.597,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "333069114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.597,
+            "unit": "ns/op",
+            "extra": "333069114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "333069114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "333069114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.581,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "327881461 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.581,
+            "unit": "ns/op",
+            "extra": "327881461 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "327881461 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "327881461 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.564,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "334482960 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.564,
+            "unit": "ns/op",
+            "extra": "334482960 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "334482960 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "334482960 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.574,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "342026120 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.574,
+            "unit": "ns/op",
+            "extra": "342026120 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "342026120 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "342026120 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.517,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "336516768 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.517,
+            "unit": "ns/op",
+            "extra": "336516768 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "336516768 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "336516768 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.58,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "340191214 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.58,
+            "unit": "ns/op",
+            "extra": "340191214 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "340191214 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "340191214 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.966,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "304588687 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.966,
+            "unit": "ns/op",
+            "extra": "304588687 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "304588687 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "304588687 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.924,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "306599623 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.924,
+            "unit": "ns/op",
+            "extra": "306599623 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "306599623 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "306599623 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.943,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "301757685 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.943,
+            "unit": "ns/op",
+            "extra": "301757685 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "301757685 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "301757685 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.813,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "315512896 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.813,
+            "unit": "ns/op",
+            "extra": "315512896 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "315512896 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "315512896 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.899,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "313155633 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.899,
+            "unit": "ns/op",
+            "extra": "313155633 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "313155633 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "313155633 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.93,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "299808326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.93,
+            "unit": "ns/op",
+            "extra": "299808326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "299808326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "299808326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 4.088,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "305593906 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 4.088,
+            "unit": "ns/op",
+            "extra": "305593906 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "305593906 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "305593906 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 4.103,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "303093681 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 4.103,
+            "unit": "ns/op",
+            "extra": "303093681 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "303093681 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "303093681 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.971,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "299595168 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.971,
+            "unit": "ns/op",
+            "extra": "299595168 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "299595168 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "299595168 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 4.225,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "305197410 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 4.225,
+            "unit": "ns/op",
+            "extra": "305197410 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "305197410 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "305197410 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.678,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "334971867 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.678,
+            "unit": "ns/op",
+            "extra": "334971867 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "334971867 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "334971867 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.591,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "332941740 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.591,
+            "unit": "ns/op",
+            "extra": "332941740 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "332941740 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "332941740 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.723,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "328797696 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.723,
+            "unit": "ns/op",
+            "extra": "328797696 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "328797696 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "328797696 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.714,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "328295312 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.714,
+            "unit": "ns/op",
+            "extra": "328295312 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "328295312 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "328295312 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.776,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "317259469 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.776,
+            "unit": "ns/op",
+            "extra": "317259469 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "317259469 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "317259469 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.773,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "317565691 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.773,
+            "unit": "ns/op",
+            "extra": "317565691 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "317565691 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "317565691 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.831,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "314124354 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.831,
+            "unit": "ns/op",
+            "extra": "314124354 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "314124354 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "314124354 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.655,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "323521257 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.655,
+            "unit": "ns/op",
+            "extra": "323521257 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "323521257 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "323521257 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.724,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "300002673 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.724,
+            "unit": "ns/op",
+            "extra": "300002673 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "300002673 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "300002673 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.783,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "314081670 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.783,
+            "unit": "ns/op",
+            "extra": "314081670 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "314081670 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "314081670 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 4.503,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "275589128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 4.503,
+            "unit": "ns/op",
+            "extra": "275589128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "275589128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "275589128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 4.526,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "266270053 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 4.526,
+            "unit": "ns/op",
+            "extra": "266270053 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "266270053 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "266270053 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 4.529,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "248979729 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 4.529,
+            "unit": "ns/op",
+            "extra": "248979729 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "248979729 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "248979729 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 4.528,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "264729216 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 4.528,
+            "unit": "ns/op",
+            "extra": "264729216 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "264729216 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "264729216 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 4.464,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "264984592 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 4.464,
+            "unit": "ns/op",
+            "extra": "264984592 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "264984592 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "264984592 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 4.334,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "275621570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 4.334,
+            "unit": "ns/op",
+            "extra": "275621570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "275621570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "275621570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 4.484,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "278386621 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 4.484,
+            "unit": "ns/op",
+            "extra": "278386621 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "278386621 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "278386621 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 4.265,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "253568940 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 4.265,
+            "unit": "ns/op",
+            "extra": "253568940 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "253568940 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "253568940 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 4.261,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "277883156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 4.261,
+            "unit": "ns/op",
+            "extra": "277883156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "277883156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "277883156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 4.369,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "263980040 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 4.369,
+            "unit": "ns/op",
+            "extra": "263980040 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "263980040 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHintedByteRead/lpcm/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "263980040 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 50.38,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "22532458 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 50.38,
+            "unit": "ns/op",
+            "extra": "22532458 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "22532458 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22532458 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 46.53,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "22696038 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 46.53,
+            "unit": "ns/op",
+            "extra": "22696038 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "22696038 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22696038 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 50.71,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "24236994 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 50.71,
+            "unit": "ns/op",
+            "extra": "24236994 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "24236994 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "24236994 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 47.05,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "22652492 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 47.05,
+            "unit": "ns/op",
+            "extra": "22652492 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "22652492 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22652492 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 47.75,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "22737528 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 47.75,
+            "unit": "ns/op",
+            "extra": "22737528 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "22737528 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22737528 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 51.68,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "25452865 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 51.68,
+            "unit": "ns/op",
+            "extra": "25452865 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "25452865 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "25452865 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 49.08,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "21081502 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 49.08,
+            "unit": "ns/op",
+            "extra": "21081502 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "21081502 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "21081502 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 46.8,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "25514234 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 46.8,
+            "unit": "ns/op",
+            "extra": "25514234 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "25514234 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "25514234 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 47,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "22876545 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 47,
+            "unit": "ns/op",
+            "extra": "22876545 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "22876545 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22876545 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 49.05,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "22725105 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 49.05,
+            "unit": "ns/op",
+            "extra": "22725105 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "22725105 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22725105 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 52.81,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "22580134 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 52.81,
+            "unit": "ns/op",
+            "extra": "22580134 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "22580134 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22580134 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 52.97,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "21923986 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 52.97,
+            "unit": "ns/op",
+            "extra": "21923986 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "21923986 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "21923986 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 53.43,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "21938257 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 53.43,
+            "unit": "ns/op",
+            "extra": "21938257 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "21938257 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "21938257 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 54.59,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "21032796 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 54.59,
+            "unit": "ns/op",
+            "extra": "21032796 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "21032796 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "21032796 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 54.49,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "22875170 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 54.49,
+            "unit": "ns/op",
+            "extra": "22875170 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "22875170 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22875170 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 53.27,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "22296308 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 53.27,
+            "unit": "ns/op",
+            "extra": "22296308 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "22296308 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22296308 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 53.07,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "22491687 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 53.07,
+            "unit": "ns/op",
+            "extra": "22491687 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "22491687 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22491687 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 55.7,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "22746842 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 55.7,
+            "unit": "ns/op",
+            "extra": "22746842 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "22746842 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22746842 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 52.5,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "22144290 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 52.5,
+            "unit": "ns/op",
+            "extra": "22144290 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "22144290 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22144290 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source)",
+            "value": 51.78,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "23330552 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 51.78,
+            "unit": "ns/op",
+            "extra": "23330552 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "23330552 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/parser (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "23330552 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 52.91,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "21888140 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 52.91,
+            "unit": "ns/op",
+            "extra": "21888140 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "21888140 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "21888140 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 50.94,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "21795616 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 50.94,
+            "unit": "ns/op",
+            "extra": "21795616 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "21795616 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "21795616 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 50.87,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "22378333 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 50.87,
+            "unit": "ns/op",
+            "extra": "22378333 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "22378333 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22378333 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 49.78,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "21194150 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 49.78,
+            "unit": "ns/op",
+            "extra": "21194150 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "21194150 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "21194150 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 48.71,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "23631949 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 48.71,
+            "unit": "ns/op",
+            "extra": "23631949 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "23631949 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "23631949 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 51.96,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "24529776 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 51.96,
+            "unit": "ns/op",
+            "extra": "24529776 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "24529776 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "24529776 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 49.71,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "22399159 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 49.71,
+            "unit": "ns/op",
+            "extra": "22399159 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "22399159 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22399159 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 50.44,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "22978844 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 50.44,
+            "unit": "ns/op",
+            "extra": "22978844 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "22978844 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22978844 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 48.73,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "21509112 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 48.73,
+            "unit": "ns/op",
+            "extra": "21509112 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "21509112 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "21509112 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 56.16,
+            "unit": "ns/op\t       2 B/op\t       0 allocs/op",
+            "extra": "22251823 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 56.16,
+            "unit": "ns/op",
+            "extra": "22251823 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 2,
+            "unit": "B/op",
+            "extra": "22251823 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/video/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "22251823 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 31.2,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "33425199 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 31.2,
+            "unit": "ns/op",
+            "extra": "33425199 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "33425199 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "33425199 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 31.69,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "37336182 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 31.69,
+            "unit": "ns/op",
+            "extra": "37336182 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "37336182 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "37336182 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 32.3,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "37229614 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 32.3,
+            "unit": "ns/op",
+            "extra": "37229614 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "37229614 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "37229614 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 31.89,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "38027271 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 31.89,
+            "unit": "ns/op",
+            "extra": "38027271 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "38027271 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "38027271 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 32.29,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "34134319 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 32.29,
+            "unit": "ns/op",
+            "extra": "34134319 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "34134319 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "34134319 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 30.65,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "33444774 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 30.65,
+            "unit": "ns/op",
+            "extra": "33444774 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "33444774 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "33444774 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 31.62,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "36774234 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 31.62,
+            "unit": "ns/op",
+            "extra": "36774234 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "36774234 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "36774234 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 30.27,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "34735794 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 30.27,
+            "unit": "ns/op",
+            "extra": "34735794 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "34735794 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "34735794 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 30.6,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "36802323 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 30.6,
+            "unit": "ns/op",
+            "extra": "36802323 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "36802323 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "36802323 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source)",
+            "value": 29.8,
+            "unit": "ns/op\t       1 B/op\t       0 allocs/op",
+            "extra": "35639996 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 29.8,
+            "unit": "ns/op",
+            "extra": "35639996 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 1,
+            "unit": "B/op",
+            "extra": "35639996 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkESRead/ac3/vobset (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "35639996 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source)",
+            "value": 2.416,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "529848427 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 2.416,
+            "unit": "ns/op",
+            "extra": "529848427 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "529848427 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "529848427 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source)",
+            "value": 2.05,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "545464086 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 2.05,
+            "unit": "ns/op",
+            "extra": "545464086 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "545464086 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "545464086 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source)",
+            "value": 2.667,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "549224486 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 2.667,
+            "unit": "ns/op",
+            "extra": "549224486 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "549224486 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "549224486 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source)",
+            "value": 2.059,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "583016496 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 2.059,
+            "unit": "ns/op",
+            "extra": "583016496 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "583016496 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "583016496 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source)",
+            "value": 2.079,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "571096992 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 2.079,
+            "unit": "ns/op",
+            "extra": "571096992 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "571096992 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "571096992 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source)",
+            "value": 2.1,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "602191131 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 2.1,
+            "unit": "ns/op",
+            "extra": "602191131 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "602191131 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "602191131 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source)",
+            "value": 2.061,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "489906518 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 2.061,
+            "unit": "ns/op",
+            "extra": "489906518 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "489906518 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "489906518 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source)",
+            "value": 2.036,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "598960840 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 2.036,
+            "unit": "ns/op",
+            "extra": "598960840 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "598960840 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "598960840 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source)",
+            "value": 2.438,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "544956217 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 2.438,
+            "unit": "ns/op",
+            "extra": "544956217 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "544956217 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "544956217 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source)",
+            "value": 2.055,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "536125074 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 2.055,
+            "unit": "ns/op",
+            "extra": "536125074 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "536125074 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/slice (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "536125074 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.247,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "366662524 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.247,
+            "unit": "ns/op",
+            "extra": "366662524 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "366662524 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "366662524 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.241,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "372393889 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.241,
+            "unit": "ns/op",
+            "extra": "372393889 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "372393889 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "372393889 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.177,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "368661570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.177,
+            "unit": "ns/op",
+            "extra": "368661570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "368661570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "368661570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.358,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "375544910 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.358,
+            "unit": "ns/op",
+            "extra": "375544910 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "375544910 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "375544910 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.264,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "332989807 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.264,
+            "unit": "ns/op",
+            "extra": "332989807 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "332989807 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "332989807 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.243,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "370323332 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.243,
+            "unit": "ns/op",
+            "extra": "370323332 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "370323332 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "370323332 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.187,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "370614951 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.187,
+            "unit": "ns/op",
+            "extra": "370614951 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "370614951 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "370614951 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.242,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "379707921 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.242,
+            "unit": "ns/op",
+            "extra": "379707921 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "379707921 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "379707921 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.255,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "369330855 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.255,
+            "unit": "ns/op",
+            "extra": "369330855 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "369330855 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "369330855 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source)",
+            "value": 3.285,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "367604821 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 3.285,
+            "unit": "ns/op",
+            "extra": "367604821 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "367604821 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRangeByteRead/runs (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "367604821 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source)",
+            "value": 20016,
+            "unit": "ns/op\t   21888 B/op\t       3 allocs/op",
+            "extra": "60290 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 20016,
+            "unit": "ns/op",
+            "extra": "60290 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 21888,
+            "unit": "B/op",
+            "extra": "60290 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "60290 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source)",
+            "value": 20107,
+            "unit": "ns/op\t   21888 B/op\t       3 allocs/op",
+            "extra": "55238 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 20107,
+            "unit": "ns/op",
+            "extra": "55238 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 21888,
+            "unit": "B/op",
+            "extra": "55238 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "55238 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source)",
+            "value": 20367,
+            "unit": "ns/op\t   21888 B/op\t       3 allocs/op",
+            "extra": "58976 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 20367,
+            "unit": "ns/op",
+            "extra": "58976 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 21888,
+            "unit": "B/op",
+            "extra": "58976 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "58976 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source)",
+            "value": 20267,
+            "unit": "ns/op\t   21888 B/op\t       3 allocs/op",
+            "extra": "59269 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 20267,
+            "unit": "ns/op",
+            "extra": "59269 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 21888,
+            "unit": "B/op",
+            "extra": "59269 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "59269 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source)",
+            "value": 21279,
+            "unit": "ns/op\t   21888 B/op\t       3 allocs/op",
+            "extra": "60547 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 21279,
+            "unit": "ns/op",
+            "extra": "60547 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 21888,
+            "unit": "B/op",
+            "extra": "60547 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "60547 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source)",
+            "value": 19821,
+            "unit": "ns/op\t   21888 B/op\t       3 allocs/op",
+            "extra": "59718 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 19821,
+            "unit": "ns/op",
+            "extra": "59718 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 21888,
+            "unit": "B/op",
+            "extra": "59718 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "59718 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source)",
+            "value": 20214,
+            "unit": "ns/op\t   21888 B/op\t       3 allocs/op",
+            "extra": "59690 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 20214,
+            "unit": "ns/op",
+            "extra": "59690 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 21888,
+            "unit": "B/op",
+            "extra": "59690 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "59690 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source)",
+            "value": 19875,
+            "unit": "ns/op\t   21888 B/op\t       3 allocs/op",
+            "extra": "59074 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 19875,
+            "unit": "ns/op",
+            "extra": "59074 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 21888,
+            "unit": "B/op",
+            "extra": "59074 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "59074 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source)",
+            "value": 21791,
+            "unit": "ns/op\t   21888 B/op\t       3 allocs/op",
+            "extra": "58258 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 21791,
+            "unit": "ns/op",
+            "extra": "58258 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 21888,
+            "unit": "B/op",
+            "extra": "58258 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "58258 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source)",
+            "value": 20655,
+            "unit": "ns/op\t   21888 B/op\t       3 allocs/op",
+            "extra": "57081 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - ns/op",
+            "value": 20655,
+            "unit": "ns/op",
+            "extra": "57081 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - B/op",
+            "value": 21888,
+            "unit": "B/op",
+            "extra": "57081 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindVideoStartCodes (github.com/stuckj/mkvdup/internal/source) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "57081 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2155460,
+            "unit": "ns/op\t1844.21 MB/s\t  434976 B/op\t    1008 allocs/op",
+            "extra": "550 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2155460,
+            "unit": "ns/op",
+            "extra": "550 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1844.21,
+            "unit": "MB/s",
+            "extra": "550 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 434976,
+            "unit": "B/op",
+            "extra": "550 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1008,
+            "unit": "allocs/op",
+            "extra": "550 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2450399,
+            "unit": "ns/op\t1622.23 MB/s\t  434976 B/op\t    1008 allocs/op",
+            "extra": "472 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2450399,
+            "unit": "ns/op",
+            "extra": "472 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1622.23,
+            "unit": "MB/s",
+            "extra": "472 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 434976,
+            "unit": "B/op",
+            "extra": "472 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1008,
+            "unit": "allocs/op",
+            "extra": "472 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2156988,
+            "unit": "ns/op\t1842.90 MB/s\t  434977 B/op\t    1008 allocs/op",
+            "extra": "547 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2156988,
+            "unit": "ns/op",
+            "extra": "547 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1842.9,
+            "unit": "MB/s",
+            "extra": "547 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 434977,
+            "unit": "B/op",
+            "extra": "547 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1008,
+            "unit": "allocs/op",
+            "extra": "547 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2117773,
+            "unit": "ns/op\t1877.02 MB/s\t  434977 B/op\t    1008 allocs/op",
+            "extra": "558 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2117773,
+            "unit": "ns/op",
+            "extra": "558 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1877.02,
+            "unit": "MB/s",
+            "extra": "558 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 434977,
+            "unit": "B/op",
+            "extra": "558 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1008,
+            "unit": "allocs/op",
+            "extra": "558 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2115820,
+            "unit": "ns/op\t1878.76 MB/s\t  434977 B/op\t    1008 allocs/op",
+            "extra": "556 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2115820,
+            "unit": "ns/op",
+            "extra": "556 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1878.76,
+            "unit": "MB/s",
+            "extra": "556 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 434977,
+            "unit": "B/op",
+            "extra": "556 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1008,
+            "unit": "allocs/op",
+            "extra": "556 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2092959,
+            "unit": "ns/op\t1899.28 MB/s\t  434976 B/op\t    1008 allocs/op",
+            "extra": "570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2092959,
+            "unit": "ns/op",
+            "extra": "570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1899.28,
+            "unit": "MB/s",
+            "extra": "570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 434976,
+            "unit": "B/op",
+            "extra": "570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1008,
+            "unit": "allocs/op",
+            "extra": "570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2098728,
+            "unit": "ns/op\t1894.06 MB/s\t  434977 B/op\t    1008 allocs/op",
+            "extra": "556 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2098728,
+            "unit": "ns/op",
+            "extra": "556 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1894.06,
+            "unit": "MB/s",
+            "extra": "556 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 434977,
+            "unit": "B/op",
+            "extra": "556 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1008,
+            "unit": "allocs/op",
+            "extra": "556 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2126768,
+            "unit": "ns/op\t1869.08 MB/s\t  434976 B/op\t    1008 allocs/op",
+            "extra": "570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2126768,
+            "unit": "ns/op",
+            "extra": "570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1869.08,
+            "unit": "MB/s",
+            "extra": "570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 434976,
+            "unit": "B/op",
+            "extra": "570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1008,
+            "unit": "allocs/op",
+            "extra": "570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2215782,
+            "unit": "ns/op\t1794.00 MB/s\t  434976 B/op\t    1008 allocs/op",
+            "extra": "529 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2215782,
+            "unit": "ns/op",
+            "extra": "529 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1794,
+            "unit": "MB/s",
+            "extra": "529 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 434976,
+            "unit": "B/op",
+            "extra": "529 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1008,
+            "unit": "allocs/op",
+            "extra": "529 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2162471,
+            "unit": "ns/op\t1838.23 MB/s\t  434980 B/op\t    1008 allocs/op",
+            "extra": "555 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2162471,
+            "unit": "ns/op",
+            "extra": "555 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1838.23,
+            "unit": "MB/s",
+            "extra": "555 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 434980,
+            "unit": "B/op",
+            "extra": "555 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Small_125V_125A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1008,
+            "unit": "allocs/op",
+            "extra": "555 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8578795,
+            "unit": "ns/op\t1835.74 MB/s\t  920216 B/op\t    3852 allocs/op",
+            "extra": "138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8578795,
+            "unit": "ns/op",
+            "extra": "138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1835.74,
+            "unit": "MB/s",
+            "extra": "138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920216,
+            "unit": "B/op",
+            "extra": "138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8635671,
+            "unit": "ns/op\t1823.65 MB/s\t  920224 B/op\t    3852 allocs/op",
+            "extra": "136 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8635671,
+            "unit": "ns/op",
+            "extra": "136 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1823.65,
+            "unit": "MB/s",
+            "extra": "136 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920224,
+            "unit": "B/op",
+            "extra": "136 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "136 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 9028089,
+            "unit": "ns/op\t1744.38 MB/s\t  920219 B/op\t    3852 allocs/op",
+            "extra": "129 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 9028089,
+            "unit": "ns/op",
+            "extra": "129 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1744.38,
+            "unit": "MB/s",
+            "extra": "129 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920219,
+            "unit": "B/op",
+            "extra": "129 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "129 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8578183,
+            "unit": "ns/op\t1835.87 MB/s\t  920215 B/op\t    3852 allocs/op",
+            "extra": "139 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8578183,
+            "unit": "ns/op",
+            "extra": "139 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1835.87,
+            "unit": "MB/s",
+            "extra": "139 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920215,
+            "unit": "B/op",
+            "extra": "139 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "139 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8466380,
+            "unit": "ns/op\t1860.11 MB/s\t  920216 B/op\t    3852 allocs/op",
+            "extra": "140 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8466380,
+            "unit": "ns/op",
+            "extra": "140 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1860.11,
+            "unit": "MB/s",
+            "extra": "140 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920216,
+            "unit": "B/op",
+            "extra": "140 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "140 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8352127,
+            "unit": "ns/op\t1885.56 MB/s\t  920216 B/op\t    3852 allocs/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8352127,
+            "unit": "ns/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1885.56,
+            "unit": "MB/s",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920216,
+            "unit": "B/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8723109,
+            "unit": "ns/op\t1805.37 MB/s\t  920217 B/op\t    3852 allocs/op",
+            "extra": "135 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8723109,
+            "unit": "ns/op",
+            "extra": "135 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1805.37,
+            "unit": "MB/s",
+            "extra": "135 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920217,
+            "unit": "B/op",
+            "extra": "135 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "135 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8751282,
+            "unit": "ns/op\t1799.56 MB/s\t  920216 B/op\t    3852 allocs/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8751282,
+            "unit": "ns/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1799.56,
+            "unit": "MB/s",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920216,
+            "unit": "B/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8541387,
+            "unit": "ns/op\t1843.78 MB/s\t  920216 B/op\t    3852 allocs/op",
+            "extra": "139 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8541387,
+            "unit": "ns/op",
+            "extra": "139 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1843.78,
+            "unit": "MB/s",
+            "extra": "139 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920216,
+            "unit": "B/op",
+            "extra": "139 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "139 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8440591,
+            "unit": "ns/op\t1865.80 MB/s\t  920216 B/op\t    3852 allocs/op",
+            "extra": "140 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8440591,
+            "unit": "ns/op",
+            "extra": "140 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1865.8,
+            "unit": "MB/s",
+            "extra": "140 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920216,
+            "unit": "B/op",
+            "extra": "140 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Medium_500V_500A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "140 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 17848049,
+            "unit": "ns/op\t1811.76 MB/s\t 1578016 B/op\t    7654 allocs/op",
+            "extra": "66 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 17848049,
+            "unit": "ns/op",
+            "extra": "66 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1811.76,
+            "unit": "MB/s",
+            "extra": "66 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 1578016,
+            "unit": "B/op",
+            "extra": "66 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 7654,
+            "unit": "allocs/op",
+            "extra": "66 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 18096573,
+            "unit": "ns/op\t1786.87 MB/s\t 1578016 B/op\t    7654 allocs/op",
+            "extra": "66 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 18096573,
+            "unit": "ns/op",
+            "extra": "66 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1786.87,
+            "unit": "MB/s",
+            "extra": "66 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 1578016,
+            "unit": "B/op",
+            "extra": "66 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 7654,
+            "unit": "allocs/op",
+            "extra": "66 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 17561218,
+            "unit": "ns/op\t1841.35 MB/s\t 1578015 B/op\t    7654 allocs/op",
+            "extra": "69 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 17561218,
+            "unit": "ns/op",
+            "extra": "69 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1841.35,
+            "unit": "MB/s",
+            "extra": "69 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 1578015,
+            "unit": "B/op",
+            "extra": "69 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 7654,
+            "unit": "allocs/op",
+            "extra": "69 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 17446051,
+            "unit": "ns/op\t1853.50 MB/s\t 1578016 B/op\t    7654 allocs/op",
+            "extra": "67 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 17446051,
+            "unit": "ns/op",
+            "extra": "67 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1853.5,
+            "unit": "MB/s",
+            "extra": "67 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 1578016,
+            "unit": "B/op",
+            "extra": "67 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 7654,
+            "unit": "allocs/op",
+            "extra": "67 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 17547128,
+            "unit": "ns/op\t1842.83 MB/s\t 1578016 B/op\t    7654 allocs/op",
+            "extra": "61 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 17547128,
+            "unit": "ns/op",
+            "extra": "61 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1842.83,
+            "unit": "MB/s",
+            "extra": "61 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 1578016,
+            "unit": "B/op",
+            "extra": "61 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 7654,
+            "unit": "allocs/op",
+            "extra": "61 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 17645322,
+            "unit": "ns/op\t1832.57 MB/s\t 1578015 B/op\t    7654 allocs/op",
+            "extra": "67 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 17645322,
+            "unit": "ns/op",
+            "extra": "67 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1832.57,
+            "unit": "MB/s",
+            "extra": "67 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 1578015,
+            "unit": "B/op",
+            "extra": "67 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 7654,
+            "unit": "allocs/op",
+            "extra": "67 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 17433598,
+            "unit": "ns/op\t1854.83 MB/s\t 1578016 B/op\t    7654 allocs/op",
+            "extra": "70 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 17433598,
+            "unit": "ns/op",
+            "extra": "70 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1854.83,
+            "unit": "MB/s",
+            "extra": "70 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 1578016,
+            "unit": "B/op",
+            "extra": "70 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 7654,
+            "unit": "allocs/op",
+            "extra": "70 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 17357135,
+            "unit": "ns/op\t1863.00 MB/s\t 1578015 B/op\t    7654 allocs/op",
+            "extra": "69 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 17357135,
+            "unit": "ns/op",
+            "extra": "69 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1863,
+            "unit": "MB/s",
+            "extra": "69 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 1578015,
+            "unit": "B/op",
+            "extra": "69 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 7654,
+            "unit": "allocs/op",
+            "extra": "69 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 18618054,
+            "unit": "ns/op\t1736.83 MB/s\t 1578018 B/op\t    7654 allocs/op",
+            "extra": "68 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 18618054,
+            "unit": "ns/op",
+            "extra": "68 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1736.83,
+            "unit": "MB/s",
+            "extra": "68 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 1578018,
+            "unit": "B/op",
+            "extra": "68 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 7654,
+            "unit": "allocs/op",
+            "extra": "68 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 17476028,
+            "unit": "ns/op\t1850.32 MB/s\t 1578016 B/op\t    7654 allocs/op",
+            "extra": "67 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 17476028,
+            "unit": "ns/op",
+            "extra": "67 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1850.32,
+            "unit": "MB/s",
+            "extra": "67 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 1578016,
+            "unit": "B/op",
+            "extra": "67 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_EndToEnd/Large_1000V_1000A (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 7654,
+            "unit": "allocs/op",
+            "extra": "67 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8323748,
+            "unit": "ns/op\t1891.99 MB/s\t  920183 B/op\t    3852 allocs/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8323748,
+            "unit": "ns/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1891.99,
+            "unit": "MB/s",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920183,
+            "unit": "B/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8204769,
+            "unit": "ns/op\t1919.42 MB/s\t  920184 B/op\t    3852 allocs/op",
+            "extra": "146 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8204769,
+            "unit": "ns/op",
+            "extra": "146 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1919.42,
+            "unit": "MB/s",
+            "extra": "146 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920184,
+            "unit": "B/op",
+            "extra": "146 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "146 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8174504,
+            "unit": "ns/op\t1926.53 MB/s\t  920184 B/op\t    3852 allocs/op",
+            "extra": "146 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8174504,
+            "unit": "ns/op",
+            "extra": "146 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1926.53,
+            "unit": "MB/s",
+            "extra": "146 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920184,
+            "unit": "B/op",
+            "extra": "146 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "146 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8233920,
+            "unit": "ns/op\t1912.63 MB/s\t  920185 B/op\t    3852 allocs/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8233920,
+            "unit": "ns/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1912.63,
+            "unit": "MB/s",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920185,
+            "unit": "B/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8301414,
+            "unit": "ns/op\t1897.08 MB/s\t  920184 B/op\t    3852 allocs/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8301414,
+            "unit": "ns/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1897.08,
+            "unit": "MB/s",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920184,
+            "unit": "B/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8445928,
+            "unit": "ns/op\t1864.62 MB/s\t  920184 B/op\t    3852 allocs/op",
+            "extra": "141 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8445928,
+            "unit": "ns/op",
+            "extra": "141 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1864.62,
+            "unit": "MB/s",
+            "extra": "141 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920184,
+            "unit": "B/op",
+            "extra": "141 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "141 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8281912,
+            "unit": "ns/op\t1901.55 MB/s\t  920184 B/op\t    3852 allocs/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8281912,
+            "unit": "ns/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1901.55,
+            "unit": "MB/s",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920184,
+            "unit": "B/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "144 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8311893,
+            "unit": "ns/op\t1894.69 MB/s\t  920184 B/op\t    3852 allocs/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8311893,
+            "unit": "ns/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1894.69,
+            "unit": "MB/s",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920184,
+            "unit": "B/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8243241,
+            "unit": "ns/op\t1910.47 MB/s\t  920183 B/op\t    3852 allocs/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8243241,
+            "unit": "ns/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1910.47,
+            "unit": "MB/s",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920183,
+            "unit": "B/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8066962,
+            "unit": "ns/op\t1952.21 MB/s\t  920184 B/op\t    3852 allocs/op",
+            "extra": "146 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8066962,
+            "unit": "ns/op",
+            "extra": "146 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1952.21,
+            "unit": "MB/s",
+            "extra": "146 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920184,
+            "unit": "B/op",
+            "extra": "146 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_1 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3852,
+            "unit": "allocs/op",
+            "extra": "146 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 5661529,
+            "unit": "ns/op\t2781.66 MB/s\t  920364 B/op\t    3853 allocs/op",
+            "extra": "219 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 5661529,
+            "unit": "ns/op",
+            "extra": "219 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 2781.66,
+            "unit": "MB/s",
+            "extra": "219 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920364,
+            "unit": "B/op",
+            "extra": "219 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3853,
+            "unit": "allocs/op",
+            "extra": "219 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 5485385,
+            "unit": "ns/op\t2870.98 MB/s\t  920360 B/op\t    3853 allocs/op",
+            "extra": "207 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 5485385,
+            "unit": "ns/op",
+            "extra": "207 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 2870.98,
+            "unit": "MB/s",
+            "extra": "207 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920360,
+            "unit": "B/op",
+            "extra": "207 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3853,
+            "unit": "allocs/op",
+            "extra": "207 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 10303970,
+            "unit": "ns/op\t1528.38 MB/s\t  920360 B/op\t    3853 allocs/op",
+            "extra": "124 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 10303970,
+            "unit": "ns/op",
+            "extra": "124 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1528.38,
+            "unit": "MB/s",
+            "extra": "124 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920360,
+            "unit": "B/op",
+            "extra": "124 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3853,
+            "unit": "allocs/op",
+            "extra": "124 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 10970682,
+            "unit": "ns/op\t1435.50 MB/s\t  920361 B/op\t    3853 allocs/op",
+            "extra": "132 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 10970682,
+            "unit": "ns/op",
+            "extra": "132 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1435.5,
+            "unit": "MB/s",
+            "extra": "132 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920361,
+            "unit": "B/op",
+            "extra": "132 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3853,
+            "unit": "allocs/op",
+            "extra": "132 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 13793333,
+            "unit": "ns/op\t1141.74 MB/s\t  920375 B/op\t    3853 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 13793333,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1141.74,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920375,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3853,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 10368227,
+            "unit": "ns/op\t1518.91 MB/s\t  920414 B/op\t    3853 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 10368227,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1518.91,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920414,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3853,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8589394,
+            "unit": "ns/op\t1833.47 MB/s\t  920386 B/op\t    3853 allocs/op",
+            "extra": "193 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8589394,
+            "unit": "ns/op",
+            "extra": "193 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1833.47,
+            "unit": "MB/s",
+            "extra": "193 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920386,
+            "unit": "B/op",
+            "extra": "193 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3853,
+            "unit": "allocs/op",
+            "extra": "193 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 11795088,
+            "unit": "ns/op\t1335.17 MB/s\t  920370 B/op\t    3853 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 11795088,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1335.17,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920370,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3853,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 9025416,
+            "unit": "ns/op\t1744.90 MB/s\t  920409 B/op\t    3853 allocs/op",
+            "extra": "156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 9025416,
+            "unit": "ns/op",
+            "extra": "156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1744.9,
+            "unit": "MB/s",
+            "extra": "156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920409,
+            "unit": "B/op",
+            "extra": "156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3853,
+            "unit": "allocs/op",
+            "extra": "156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8491926,
+            "unit": "ns/op\t1854.52 MB/s\t  920361 B/op\t    3853 allocs/op",
+            "extra": "127 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8491926,
+            "unit": "ns/op",
+            "extra": "127 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1854.52,
+            "unit": "MB/s",
+            "extra": "127 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920361,
+            "unit": "B/op",
+            "extra": "127 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_2 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3853,
+            "unit": "allocs/op",
+            "extra": "127 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 13028231,
+            "unit": "ns/op\t1208.79 MB/s\t  920864 B/op\t    3855 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 13028231,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1208.79,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920864,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3855,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8882084,
+            "unit": "ns/op\t1773.06 MB/s\t  920711 B/op\t    3855 allocs/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8882084,
+            "unit": "ns/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1773.06,
+            "unit": "MB/s",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920711,
+            "unit": "B/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3855,
+            "unit": "allocs/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 11827517,
+            "unit": "ns/op\t1331.51 MB/s\t  920769 B/op\t    3855 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 11827517,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1331.51,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920769,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3855,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 7308186,
+            "unit": "ns/op\t2154.90 MB/s\t  920728 B/op\t    3855 allocs/op",
+            "extra": "156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 7308186,
+            "unit": "ns/op",
+            "extra": "156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 2154.9,
+            "unit": "MB/s",
+            "extra": "156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920728,
+            "unit": "B/op",
+            "extra": "156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3855,
+            "unit": "allocs/op",
+            "extra": "156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8608019,
+            "unit": "ns/op\t1829.51 MB/s\t  920713 B/op\t    3855 allocs/op",
+            "extra": "123 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8608019,
+            "unit": "ns/op",
+            "extra": "123 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1829.51,
+            "unit": "MB/s",
+            "extra": "123 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920713,
+            "unit": "B/op",
+            "extra": "123 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3855,
+            "unit": "allocs/op",
+            "extra": "123 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 11371611,
+            "unit": "ns/op\t1384.89 MB/s\t  920711 B/op\t    3855 allocs/op",
+            "extra": "126 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 11371611,
+            "unit": "ns/op",
+            "extra": "126 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1384.89,
+            "unit": "MB/s",
+            "extra": "126 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920711,
+            "unit": "B/op",
+            "extra": "126 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3855,
+            "unit": "allocs/op",
+            "extra": "126 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 13697053,
+            "unit": "ns/op\t1149.77 MB/s\t  920726 B/op\t    3855 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 13697053,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1149.77,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920726,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3855,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 10498580,
+            "unit": "ns/op\t1500.05 MB/s\t  920712 B/op\t    3855 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 10498580,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1500.05,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920712,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3855,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 8665112,
+            "unit": "ns/op\t1817.45 MB/s\t  920712 B/op\t    3855 allocs/op",
+            "extra": "138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 8665112,
+            "unit": "ns/op",
+            "extra": "138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1817.45,
+            "unit": "MB/s",
+            "extra": "138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920712,
+            "unit": "B/op",
+            "extra": "138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3855,
+            "unit": "allocs/op",
+            "extra": "138 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 7846645,
+            "unit": "ns/op\t2007.03 MB/s\t  920712 B/op\t    3855 allocs/op",
+            "extra": "133 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 7846645,
+            "unit": "ns/op",
+            "extra": "133 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 2007.03,
+            "unit": "MB/s",
+            "extra": "133 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 920712,
+            "unit": "B/op",
+            "extra": "133 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_4 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3855,
+            "unit": "allocs/op",
+            "extra": "133 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 10660612,
+            "unit": "ns/op\t1477.25 MB/s\t  921445 B/op\t    3859 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 10660612,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1477.25,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 921445,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3859,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 9700752,
+            "unit": "ns/op\t1623.42 MB/s\t  921417 B/op\t    3859 allocs/op",
+            "extra": "187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 9700752,
+            "unit": "ns/op",
+            "extra": "187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1623.42,
+            "unit": "MB/s",
+            "extra": "187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 921417,
+            "unit": "B/op",
+            "extra": "187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3859,
+            "unit": "allocs/op",
+            "extra": "187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 17254906,
+            "unit": "ns/op\t 912.69 MB/s\t  921476 B/op\t    3859 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 17254906,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 912.69,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 921476,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3859,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 11143232,
+            "unit": "ns/op\t1413.27 MB/s\t  921417 B/op\t    3859 allocs/op",
+            "extra": "128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 11143232,
+            "unit": "ns/op",
+            "extra": "128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1413.27,
+            "unit": "MB/s",
+            "extra": "128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 921417,
+            "unit": "B/op",
+            "extra": "128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3859,
+            "unit": "allocs/op",
+            "extra": "128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 11126587,
+            "unit": "ns/op\t1415.39 MB/s\t  921416 B/op\t    3859 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 11126587,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1415.39,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 921416,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3859,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 12639757,
+            "unit": "ns/op\t1245.94 MB/s\t  921416 B/op\t    3859 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 12639757,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1245.94,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 921416,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3859,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6679564,
+            "unit": "ns/op\t2357.70 MB/s\t  921419 B/op\t    3859 allocs/op",
+            "extra": "170 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6679564,
+            "unit": "ns/op",
+            "extra": "170 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 2357.7,
+            "unit": "MB/s",
+            "extra": "170 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 921419,
+            "unit": "B/op",
+            "extra": "170 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3859,
+            "unit": "allocs/op",
+            "extra": "170 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 9356792,
+            "unit": "ns/op\t1683.10 MB/s\t  921416 B/op\t    3859 allocs/op",
+            "extra": "135 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 9356792,
+            "unit": "ns/op",
+            "extra": "135 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1683.1,
+            "unit": "MB/s",
+            "extra": "135 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 921416,
+            "unit": "B/op",
+            "extra": "135 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3859,
+            "unit": "allocs/op",
+            "extra": "135 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 9601175,
+            "unit": "ns/op\t1640.26 MB/s\t  921416 B/op\t    3859 allocs/op",
+            "extra": "156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 9601175,
+            "unit": "ns/op",
+            "extra": "156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1640.26,
+            "unit": "MB/s",
+            "extra": "156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 921416,
+            "unit": "B/op",
+            "extra": "156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3859,
+            "unit": "allocs/op",
+            "extra": "156 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 12464368,
+            "unit": "ns/op\t1263.48 MB/s\t  921416 B/op\t    3859 allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 12464368,
+            "unit": "ns/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 1263.48,
+            "unit": "MB/s",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 921416,
+            "unit": "B/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMatch_Parallel/Workers_8 (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3859,
+            "unit": "allocs/op",
+            "extra": "100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 113.9,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "10401772 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 113.9,
+            "unit": "ns/op",
+            "extra": "10401772 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "10401772 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "10401772 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 115.7,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "10766980 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 115.7,
+            "unit": "ns/op",
+            "extra": "10766980 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "10766980 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "10766980 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 113,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "10679058 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 113,
+            "unit": "ns/op",
+            "extra": "10679058 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "10679058 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "10679058 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 112.3,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "10605614 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 112.3,
+            "unit": "ns/op",
+            "extra": "10605614 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "10605614 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "10605614 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 111.6,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "10652904 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 111.6,
+            "unit": "ns/op",
+            "extra": "10652904 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "10652904 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "10652904 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 111.5,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "10677232 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 111.5,
+            "unit": "ns/op",
+            "extra": "10677232 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "10677232 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "10677232 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 111.3,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "10737910 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 111.3,
+            "unit": "ns/op",
+            "extra": "10737910 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "10737910 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "10737910 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 109.6,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "10711189 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 109.6,
+            "unit": "ns/op",
+            "extra": "10711189 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "10711189 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "10711189 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 110.9,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "11008533 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 110.9,
+            "unit": "ns/op",
+            "extra": "11008533 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "11008533 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "11008533 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 109.7,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "10927608 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 109.7,
+            "unit": "ns/op",
+            "extra": "10927608 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "10927608 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "10927608 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 310.1,
+            "unit": "ns/op\t     256 B/op\t       3 allocs/op",
+            "extra": "3856183 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 310.1,
+            "unit": "ns/op",
+            "extra": "3856183 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 256,
+            "unit": "B/op",
+            "extra": "3856183 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "3856183 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 311,
+            "unit": "ns/op\t     256 B/op\t       3 allocs/op",
+            "extra": "3822831 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 311,
+            "unit": "ns/op",
+            "extra": "3822831 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 256,
+            "unit": "B/op",
+            "extra": "3822831 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "3822831 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 308.9,
+            "unit": "ns/op\t     256 B/op\t       3 allocs/op",
+            "extra": "3926821 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 308.9,
+            "unit": "ns/op",
+            "extra": "3926821 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 256,
+            "unit": "B/op",
+            "extra": "3926821 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "3926821 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 310.6,
+            "unit": "ns/op\t     256 B/op\t       3 allocs/op",
+            "extra": "3839331 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 310.6,
+            "unit": "ns/op",
+            "extra": "3839331 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 256,
+            "unit": "B/op",
+            "extra": "3839331 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "3839331 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 301.1,
+            "unit": "ns/op\t     256 B/op\t       3 allocs/op",
+            "extra": "3964434 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 301.1,
+            "unit": "ns/op",
+            "extra": "3964434 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 256,
+            "unit": "B/op",
+            "extra": "3964434 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "3964434 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 302.1,
+            "unit": "ns/op\t     256 B/op\t       3 allocs/op",
+            "extra": "3974827 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 302.1,
+            "unit": "ns/op",
+            "extra": "3974827 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 256,
+            "unit": "B/op",
+            "extra": "3974827 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "3974827 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 302.2,
+            "unit": "ns/op\t     256 B/op\t       3 allocs/op",
+            "extra": "3977790 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 302.2,
+            "unit": "ns/op",
+            "extra": "3977790 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 256,
+            "unit": "B/op",
+            "extra": "3977790 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "3977790 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 306.6,
+            "unit": "ns/op\t     256 B/op\t       3 allocs/op",
+            "extra": "3998648 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 306.6,
+            "unit": "ns/op",
+            "extra": "3998648 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 256,
+            "unit": "B/op",
+            "extra": "3998648 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "3998648 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 308,
+            "unit": "ns/op\t     256 B/op\t       3 allocs/op",
+            "extra": "3979080 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 308,
+            "unit": "ns/op",
+            "extra": "3979080 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 256,
+            "unit": "B/op",
+            "extra": "3979080 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "3979080 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 307.7,
+            "unit": "ns/op\t     256 B/op\t       3 allocs/op",
+            "extra": "3910876 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 307.7,
+            "unit": "ns/op",
+            "extra": "3910876 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 256,
+            "unit": "B/op",
+            "extra": "3910876 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Video_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "3910876 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1229,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "997114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1229,
+            "unit": "ns/op",
+            "extra": "997114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "997114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "997114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1210,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "924726 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1210,
+            "unit": "ns/op",
+            "extra": "924726 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "924726 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "924726 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1286,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "960244 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1286,
+            "unit": "ns/op",
+            "extra": "960244 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "960244 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "960244 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1207,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "1000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1207,
+            "unit": "ns/op",
+            "extra": "1000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "1000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "1000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1223,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "978265 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1223,
+            "unit": "ns/op",
+            "extra": "978265 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "978265 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "978265 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1280,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "944367 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1280,
+            "unit": "ns/op",
+            "extra": "944367 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "944367 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "944367 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1247,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "988340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1247,
+            "unit": "ns/op",
+            "extra": "988340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "988340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "988340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1300,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "990463 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1300,
+            "unit": "ns/op",
+            "extra": "990463 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "990463 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "990463 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1322,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "861578 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1322,
+            "unit": "ns/op",
+            "extra": "861578 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "861578 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "861578 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1254,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "956108 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1254,
+            "unit": "ns/op",
+            "extra": "956108 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "956108 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "956108 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 4926,
+            "unit": "ns/op\t     640 B/op\t       5 allocs/op",
+            "extra": "241208 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 4926,
+            "unit": "ns/op",
+            "extra": "241208 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 640,
+            "unit": "B/op",
+            "extra": "241208 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "241208 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 5025,
+            "unit": "ns/op\t     640 B/op\t       5 allocs/op",
+            "extra": "236739 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 5025,
+            "unit": "ns/op",
+            "extra": "236739 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 640,
+            "unit": "B/op",
+            "extra": "236739 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "236739 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 5101,
+            "unit": "ns/op\t     640 B/op\t       5 allocs/op",
+            "extra": "232936 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 5101,
+            "unit": "ns/op",
+            "extra": "232936 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 640,
+            "unit": "B/op",
+            "extra": "232936 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "232936 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 4968,
+            "unit": "ns/op\t     640 B/op\t       5 allocs/op",
+            "extra": "214292 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 4968,
+            "unit": "ns/op",
+            "extra": "214292 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 640,
+            "unit": "B/op",
+            "extra": "214292 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "214292 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 5083,
+            "unit": "ns/op\t     640 B/op\t       5 allocs/op",
+            "extra": "244332 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 5083,
+            "unit": "ns/op",
+            "extra": "244332 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 640,
+            "unit": "B/op",
+            "extra": "244332 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "244332 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 4939,
+            "unit": "ns/op\t     640 B/op\t       5 allocs/op",
+            "extra": "245038 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 4939,
+            "unit": "ns/op",
+            "extra": "245038 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 640,
+            "unit": "B/op",
+            "extra": "245038 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "245038 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 4827,
+            "unit": "ns/op\t     640 B/op\t       5 allocs/op",
+            "extra": "248731 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 4827,
+            "unit": "ns/op",
+            "extra": "248731 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 640,
+            "unit": "B/op",
+            "extra": "248731 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "248731 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 4940,
+            "unit": "ns/op\t     640 B/op\t       5 allocs/op",
+            "extra": "242150 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 4940,
+            "unit": "ns/op",
+            "extra": "242150 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 640,
+            "unit": "B/op",
+            "extra": "242150 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "242150 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 4875,
+            "unit": "ns/op\t     640 B/op\t       5 allocs/op",
+            "extra": "247513 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 4875,
+            "unit": "ns/op",
+            "extra": "247513 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 640,
+            "unit": "B/op",
+            "extra": "247513 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "247513 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 4936,
+            "unit": "ns/op\t     640 B/op\t       5 allocs/op",
+            "extra": "239612 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 4936,
+            "unit": "ns/op",
+            "extra": "239612 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 640,
+            "unit": "B/op",
+            "extra": "239612 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes/Audio_4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "239612 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 180.1,
+            "unit": "ns/op\t      16 B/op\t       1 allocs/op",
+            "extra": "6577693 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 180.1,
+            "unit": "ns/op",
+            "extra": "6577693 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 16,
+            "unit": "B/op",
+            "extra": "6577693 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "6577693 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 181.7,
+            "unit": "ns/op\t      16 B/op\t       1 allocs/op",
+            "extra": "6495182 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 181.7,
+            "unit": "ns/op",
+            "extra": "6495182 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 16,
+            "unit": "B/op",
+            "extra": "6495182 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "6495182 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 180.1,
+            "unit": "ns/op\t      16 B/op\t       1 allocs/op",
+            "extra": "6638119 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 180.1,
+            "unit": "ns/op",
+            "extra": "6638119 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 16,
+            "unit": "B/op",
+            "extra": "6638119 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "6638119 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 180.7,
+            "unit": "ns/op\t      16 B/op\t       1 allocs/op",
+            "extra": "6559346 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 180.7,
+            "unit": "ns/op",
+            "extra": "6559346 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 16,
+            "unit": "B/op",
+            "extra": "6559346 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "6559346 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 184.4,
+            "unit": "ns/op\t      16 B/op\t       1 allocs/op",
+            "extra": "6678196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 184.4,
+            "unit": "ns/op",
+            "extra": "6678196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 16,
+            "unit": "B/op",
+            "extra": "6678196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "6678196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 181.1,
+            "unit": "ns/op\t      16 B/op\t       1 allocs/op",
+            "extra": "6643584 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 181.1,
+            "unit": "ns/op",
+            "extra": "6643584 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 16,
+            "unit": "B/op",
+            "extra": "6643584 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "6643584 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 185.3,
+            "unit": "ns/op\t      16 B/op\t       1 allocs/op",
+            "extra": "6668503 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 185.3,
+            "unit": "ns/op",
+            "extra": "6668503 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 16,
+            "unit": "B/op",
+            "extra": "6668503 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "6668503 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 179.8,
+            "unit": "ns/op\t      16 B/op\t       1 allocs/op",
+            "extra": "6571424 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 179.8,
+            "unit": "ns/op",
+            "extra": "6571424 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 16,
+            "unit": "B/op",
+            "extra": "6571424 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "6571424 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 182.4,
+            "unit": "ns/op\t      16 B/op\t       1 allocs/op",
+            "extra": "6596172 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 182.4,
+            "unit": "ns/op",
+            "extra": "6596172 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 16,
+            "unit": "B/op",
+            "extra": "6596172 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "6596172 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 181.3,
+            "unit": "ns/op\t      16 B/op\t       1 allocs/op",
+            "extra": "6567939 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 181.3,
+            "unit": "ns/op",
+            "extra": "6567939 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 16,
+            "unit": "B/op",
+            "extra": "6567939 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkExtractProbeHashes_NoSync (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "6567939 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6362,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "188388 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6362,
+            "unit": "ns/op",
+            "extra": "188388 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "188388 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "188388 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6582,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "180849 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6582,
+            "unit": "ns/op",
+            "extra": "180849 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "180849 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "180849 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6455,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "186277 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6455,
+            "unit": "ns/op",
+            "extra": "186277 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "186277 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "186277 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6633,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "180973 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6633,
+            "unit": "ns/op",
+            "extra": "180973 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "180973 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "180973 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6330,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "189139 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6330,
+            "unit": "ns/op",
+            "extra": "189139 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "189139 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "189139 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6214,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "190474 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6214,
+            "unit": "ns/op",
+            "extra": "190474 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "190474 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "190474 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6203,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "191788 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6203,
+            "unit": "ns/op",
+            "extra": "191788 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "191788 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "191788 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6693,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "180730 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6693,
+            "unit": "ns/op",
+            "extra": "180730 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "180730 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "180730 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6570,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "181581 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6570,
+            "unit": "ns/op",
+            "extra": "181581 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "181581 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "181581 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6198,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "195511 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6198,
+            "unit": "ns/op",
+            "extra": "195511 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "195511 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHashLookup (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "195511 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2425,
+            "unit": "ns/op\t   14808 B/op\t      12 allocs/op",
+            "extra": "546698 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2425,
+            "unit": "ns/op",
+            "extra": "546698 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 14808,
+            "unit": "B/op",
+            "extra": "546698 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "546698 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2321,
+            "unit": "ns/op\t   14808 B/op\t      12 allocs/op",
+            "extra": "533049 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2321,
+            "unit": "ns/op",
+            "extra": "533049 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 14808,
+            "unit": "B/op",
+            "extra": "533049 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "533049 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2278,
+            "unit": "ns/op\t   14808 B/op\t      12 allocs/op",
+            "extra": "554493 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2278,
+            "unit": "ns/op",
+            "extra": "554493 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 14808,
+            "unit": "B/op",
+            "extra": "554493 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "554493 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2283,
+            "unit": "ns/op\t   14808 B/op\t      12 allocs/op",
+            "extra": "531610 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2283,
+            "unit": "ns/op",
+            "extra": "531610 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 14808,
+            "unit": "B/op",
+            "extra": "531610 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "531610 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2526,
+            "unit": "ns/op\t   14808 B/op\t      12 allocs/op",
+            "extra": "530733 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2526,
+            "unit": "ns/op",
+            "extra": "530733 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 14808,
+            "unit": "B/op",
+            "extra": "530733 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "530733 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2379,
+            "unit": "ns/op\t   14808 B/op\t      12 allocs/op",
+            "extra": "514839 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2379,
+            "unit": "ns/op",
+            "extra": "514839 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 14808,
+            "unit": "B/op",
+            "extra": "514839 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "514839 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2307,
+            "unit": "ns/op\t   14808 B/op\t      12 allocs/op",
+            "extra": "520056 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2307,
+            "unit": "ns/op",
+            "extra": "520056 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 14808,
+            "unit": "B/op",
+            "extra": "520056 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "520056 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2347,
+            "unit": "ns/op\t   14808 B/op\t      12 allocs/op",
+            "extra": "523114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2347,
+            "unit": "ns/op",
+            "extra": "523114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 14808,
+            "unit": "B/op",
+            "extra": "523114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "523114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2265,
+            "unit": "ns/op\t   14808 B/op\t      12 allocs/op",
+            "extra": "537946 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2265,
+            "unit": "ns/op",
+            "extra": "537946 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 14808,
+            "unit": "B/op",
+            "extra": "537946 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "537946 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 2317,
+            "unit": "ns/op\t   14808 B/op\t      12 allocs/op",
+            "extra": "512692 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 2317,
+            "unit": "ns/op",
+            "extra": "512692 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 14808,
+            "unit": "B/op",
+            "extra": "512692 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "512692 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1729,
+            "unit": "ns/op\t    9432 B/op\t      11 allocs/op",
+            "extra": "658520 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1729,
+            "unit": "ns/op",
+            "extra": "658520 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 9432,
+            "unit": "B/op",
+            "extra": "658520 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 11,
+            "unit": "allocs/op",
+            "extra": "658520 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1695,
+            "unit": "ns/op\t    9432 B/op\t      11 allocs/op",
+            "extra": "708484 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1695,
+            "unit": "ns/op",
+            "extra": "708484 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 9432,
+            "unit": "B/op",
+            "extra": "708484 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 11,
+            "unit": "allocs/op",
+            "extra": "708484 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1677,
+            "unit": "ns/op\t    9432 B/op\t      11 allocs/op",
+            "extra": "718326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1677,
+            "unit": "ns/op",
+            "extra": "718326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 9432,
+            "unit": "B/op",
+            "extra": "718326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 11,
+            "unit": "allocs/op",
+            "extra": "718326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1697,
+            "unit": "ns/op\t    9432 B/op\t      11 allocs/op",
+            "extra": "686094 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1697,
+            "unit": "ns/op",
+            "extra": "686094 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 9432,
+            "unit": "B/op",
+            "extra": "686094 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 11,
+            "unit": "allocs/op",
+            "extra": "686094 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1661,
+            "unit": "ns/op\t    9432 B/op\t      11 allocs/op",
+            "extra": "735164 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1661,
+            "unit": "ns/op",
+            "extra": "735164 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 9432,
+            "unit": "B/op",
+            "extra": "735164 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 11,
+            "unit": "allocs/op",
+            "extra": "735164 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1820,
+            "unit": "ns/op\t    9432 B/op\t      11 allocs/op",
+            "extra": "714118 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1820,
+            "unit": "ns/op",
+            "extra": "714118 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 9432,
+            "unit": "B/op",
+            "extra": "714118 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 11,
+            "unit": "allocs/op",
+            "extra": "714118 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1683,
+            "unit": "ns/op\t    9432 B/op\t      11 allocs/op",
+            "extra": "734266 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1683,
+            "unit": "ns/op",
+            "extra": "734266 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 9432,
+            "unit": "B/op",
+            "extra": "734266 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 11,
+            "unit": "allocs/op",
+            "extra": "734266 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1709,
+            "unit": "ns/op\t    9432 B/op\t      11 allocs/op",
+            "extra": "724760 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1709,
+            "unit": "ns/op",
+            "extra": "724760 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 9432,
+            "unit": "B/op",
+            "extra": "724760 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 11,
+            "unit": "allocs/op",
+            "extra": "724760 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1734,
+            "unit": "ns/op\t    9432 B/op\t      11 allocs/op",
+            "extra": "699861 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1734,
+            "unit": "ns/op",
+            "extra": "699861 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 9432,
+            "unit": "B/op",
+            "extra": "699861 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 11,
+            "unit": "allocs/op",
+            "extra": "699861 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 1741,
+            "unit": "ns/op\t    9432 B/op\t      11 allocs/op",
+            "extra": "728536 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 1741,
+            "unit": "ns/op",
+            "extra": "728536 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 9432,
+            "unit": "B/op",
+            "extra": "728536 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/100_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 11,
+            "unit": "allocs/op",
+            "extra": "728536 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 17315,
+            "unit": "ns/op\t  125272 B/op\t      15 allocs/op",
+            "extra": "62811 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 17315,
+            "unit": "ns/op",
+            "extra": "62811 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 125272,
+            "unit": "B/op",
+            "extra": "62811 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 15,
+            "unit": "allocs/op",
+            "extra": "62811 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 16152,
+            "unit": "ns/op\t  125272 B/op\t      15 allocs/op",
+            "extra": "79105 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 16152,
+            "unit": "ns/op",
+            "extra": "79105 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 125272,
+            "unit": "B/op",
+            "extra": "79105 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 15,
+            "unit": "allocs/op",
+            "extra": "79105 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 15390,
+            "unit": "ns/op\t  125272 B/op\t      15 allocs/op",
+            "extra": "78808 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 15390,
+            "unit": "ns/op",
+            "extra": "78808 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 125272,
+            "unit": "B/op",
+            "extra": "78808 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 15,
+            "unit": "allocs/op",
+            "extra": "78808 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 15690,
+            "unit": "ns/op\t  125272 B/op\t      15 allocs/op",
+            "extra": "77779 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 15690,
+            "unit": "ns/op",
+            "extra": "77779 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 125272,
+            "unit": "B/op",
+            "extra": "77779 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 15,
+            "unit": "allocs/op",
+            "extra": "77779 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 15703,
+            "unit": "ns/op\t  125272 B/op\t      15 allocs/op",
+            "extra": "77526 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 15703,
+            "unit": "ns/op",
+            "extra": "77526 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 125272,
+            "unit": "B/op",
+            "extra": "77526 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 15,
+            "unit": "allocs/op",
+            "extra": "77526 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 15347,
+            "unit": "ns/op\t  125272 B/op\t      15 allocs/op",
+            "extra": "77571 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 15347,
+            "unit": "ns/op",
+            "extra": "77571 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 125272,
+            "unit": "B/op",
+            "extra": "77571 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 15,
+            "unit": "allocs/op",
+            "extra": "77571 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 15768,
+            "unit": "ns/op\t  125272 B/op\t      15 allocs/op",
+            "extra": "74553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 15768,
+            "unit": "ns/op",
+            "extra": "74553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 125272,
+            "unit": "B/op",
+            "extra": "74553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 15,
+            "unit": "allocs/op",
+            "extra": "74553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 15801,
+            "unit": "ns/op\t  125272 B/op\t      15 allocs/op",
+            "extra": "76868 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 15801,
+            "unit": "ns/op",
+            "extra": "76868 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 125272,
+            "unit": "B/op",
+            "extra": "76868 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 15,
+            "unit": "allocs/op",
+            "extra": "76868 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 15725,
+            "unit": "ns/op\t  125272 B/op\t      15 allocs/op",
+            "extra": "78819 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 15725,
+            "unit": "ns/op",
+            "extra": "78819 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 125272,
+            "unit": "B/op",
+            "extra": "78819 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 15,
+            "unit": "allocs/op",
+            "extra": "78819 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 16136,
+            "unit": "ns/op\t  125272 B/op\t      15 allocs/op",
+            "extra": "77461 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 16136,
+            "unit": "ns/op",
+            "extra": "77461 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 125272,
+            "unit": "B/op",
+            "extra": "77461 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_NoOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 15,
+            "unit": "allocs/op",
+            "extra": "77461 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 11862,
+            "unit": "ns/op\t   84312 B/op\t      14 allocs/op",
+            "extra": "107187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 11862,
+            "unit": "ns/op",
+            "extra": "107187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 84312,
+            "unit": "B/op",
+            "extra": "107187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "107187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 12629,
+            "unit": "ns/op\t   84312 B/op\t      14 allocs/op",
+            "extra": "95037 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 12629,
+            "unit": "ns/op",
+            "extra": "95037 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 84312,
+            "unit": "B/op",
+            "extra": "95037 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "95037 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 11866,
+            "unit": "ns/op\t   84312 B/op\t      14 allocs/op",
+            "extra": "94606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 11866,
+            "unit": "ns/op",
+            "extra": "94606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 84312,
+            "unit": "B/op",
+            "extra": "94606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "94606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 11109,
+            "unit": "ns/op\t   84312 B/op\t      14 allocs/op",
+            "extra": "107602 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 11109,
+            "unit": "ns/op",
+            "extra": "107602 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 84312,
+            "unit": "B/op",
+            "extra": "107602 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "107602 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 11356,
+            "unit": "ns/op\t   84312 B/op\t      14 allocs/op",
+            "extra": "103101 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 11356,
+            "unit": "ns/op",
+            "extra": "103101 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 84312,
+            "unit": "B/op",
+            "extra": "103101 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "103101 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 11243,
+            "unit": "ns/op\t   84312 B/op\t      14 allocs/op",
+            "extra": "106554 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 11243,
+            "unit": "ns/op",
+            "extra": "106554 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 84312,
+            "unit": "B/op",
+            "extra": "106554 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "106554 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 11306,
+            "unit": "ns/op\t   84312 B/op\t      14 allocs/op",
+            "extra": "107821 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 11306,
+            "unit": "ns/op",
+            "extra": "107821 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 84312,
+            "unit": "B/op",
+            "extra": "107821 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "107821 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 11338,
+            "unit": "ns/op\t   84312 B/op\t      14 allocs/op",
+            "extra": "108724 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 11338,
+            "unit": "ns/op",
+            "extra": "108724 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 84312,
+            "unit": "B/op",
+            "extra": "108724 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "108724 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 11035,
+            "unit": "ns/op\t   84312 B/op\t      14 allocs/op",
+            "extra": "107316 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 11035,
+            "unit": "ns/op",
+            "extra": "107316 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 84312,
+            "unit": "B/op",
+            "extra": "107316 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "107316 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 10990,
+            "unit": "ns/op\t   84312 B/op\t      14 allocs/op",
+            "extra": "109768 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 10990,
+            "unit": "ns/op",
+            "extra": "109768 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 84312,
+            "unit": "B/op",
+            "extra": "109768 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/1000_50pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "109768 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 423893,
+            "unit": "ns/op\t 2238823 B/op\t      23 allocs/op",
+            "extra": "3688 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 423893,
+            "unit": "ns/op",
+            "extra": "3688 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 2238823,
+            "unit": "B/op",
+            "extra": "3688 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "3688 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 453493,
+            "unit": "ns/op\t 2238821 B/op\t      23 allocs/op",
+            "extra": "2844 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 453493,
+            "unit": "ns/op",
+            "extra": "2844 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 2238821,
+            "unit": "B/op",
+            "extra": "2844 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "2844 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 406067,
+            "unit": "ns/op\t 2238822 B/op\t      23 allocs/op",
+            "extra": "2480 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 406067,
+            "unit": "ns/op",
+            "extra": "2480 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 2238822,
+            "unit": "B/op",
+            "extra": "2480 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "2480 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 477557,
+            "unit": "ns/op\t 2238821 B/op\t      23 allocs/op",
+            "extra": "2557 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 477557,
+            "unit": "ns/op",
+            "extra": "2557 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 2238821,
+            "unit": "B/op",
+            "extra": "2557 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "2557 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 424449,
+            "unit": "ns/op\t 2238824 B/op\t      23 allocs/op",
+            "extra": "3540 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 424449,
+            "unit": "ns/op",
+            "extra": "3540 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 2238824,
+            "unit": "B/op",
+            "extra": "3540 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "3540 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 406847,
+            "unit": "ns/op\t 2238823 B/op\t      23 allocs/op",
+            "extra": "3308 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 406847,
+            "unit": "ns/op",
+            "extra": "3308 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 2238823,
+            "unit": "B/op",
+            "extra": "3308 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "3308 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 413257,
+            "unit": "ns/op\t 2238822 B/op\t      23 allocs/op",
+            "extra": "2600 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 413257,
+            "unit": "ns/op",
+            "extra": "2600 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 2238822,
+            "unit": "B/op",
+            "extra": "2600 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "2600 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 467918,
+            "unit": "ns/op\t 2238823 B/op\t      23 allocs/op",
+            "extra": "3411 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 467918,
+            "unit": "ns/op",
+            "extra": "3411 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 2238823,
+            "unit": "B/op",
+            "extra": "3411 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "3411 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 461421,
+            "unit": "ns/op\t 2238820 B/op\t      23 allocs/op",
+            "extra": "2442 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 461421,
+            "unit": "ns/op",
+            "extra": "2442 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 2238820,
+            "unit": "B/op",
+            "extra": "2442 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "2442 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 492701,
+            "unit": "ns/op\t 2238823 B/op\t      23 allocs/op",
+            "extra": "2325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 492701,
+            "unit": "ns/op",
+            "extra": "2325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 2238823,
+            "unit": "B/op",
+            "extra": "2325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMergeRegions/10000_10pctOverlap (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "2325 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6.481,
+            "unit": "ns/op\t9875.58 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "187321334 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6.481,
+            "unit": "ns/op",
+            "extra": "187321334 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 9875.58,
+            "unit": "MB/s",
+            "extra": "187321334 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "187321334 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "187321334 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6.991,
+            "unit": "ns/op\t9154.35 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "175702414 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6.991,
+            "unit": "ns/op",
+            "extra": "175702414 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 9154.35,
+            "unit": "MB/s",
+            "extra": "175702414 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "175702414 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "175702414 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6.879,
+            "unit": "ns/op\t9303.65 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "178485634 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6.879,
+            "unit": "ns/op",
+            "extra": "178485634 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 9303.65,
+            "unit": "MB/s",
+            "extra": "178485634 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "178485634 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "178485634 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6.543,
+            "unit": "ns/op\t9781.55 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "181438960 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6.543,
+            "unit": "ns/op",
+            "extra": "181438960 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 9781.55,
+            "unit": "MB/s",
+            "extra": "181438960 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "181438960 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "181438960 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6.339,
+            "unit": "ns/op\t10095.74 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "189386347 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6.339,
+            "unit": "ns/op",
+            "extra": "189386347 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 10095.74,
+            "unit": "MB/s",
+            "extra": "189386347 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "189386347 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "189386347 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6.478,
+            "unit": "ns/op\t9879.99 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "185218326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6.478,
+            "unit": "ns/op",
+            "extra": "185218326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 9879.99,
+            "unit": "MB/s",
+            "extra": "185218326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "185218326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "185218326 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6.587,
+            "unit": "ns/op\t9715.72 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "180688800 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6.587,
+            "unit": "ns/op",
+            "extra": "180688800 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 9715.72,
+            "unit": "MB/s",
+            "extra": "180688800 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "180688800 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "180688800 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6.529,
+            "unit": "ns/op\t9802.08 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "183606673 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6.529,
+            "unit": "ns/op",
+            "extra": "183606673 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 9802.08,
+            "unit": "MB/s",
+            "extra": "183606673 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "183606673 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "183606673 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6.495,
+            "unit": "ns/op\t9853.31 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "184652604 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6.495,
+            "unit": "ns/op",
+            "extra": "184652604 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 9853.31,
+            "unit": "MB/s",
+            "extra": "184652604 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "184652604 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "184652604 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 6.54,
+            "unit": "ns/op\t9785.91 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "182759736 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 6.54,
+            "unit": "ns/op",
+            "extra": "182759736 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 9785.91,
+            "unit": "MB/s",
+            "extra": "182759736 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "182759736 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/64B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "182759736 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 15.05,
+            "unit": "ns/op\t17015.25 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "80208278 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 15.05,
+            "unit": "ns/op",
+            "extra": "80208278 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 17015.25,
+            "unit": "MB/s",
+            "extra": "80208278 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "80208278 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "80208278 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 14.31,
+            "unit": "ns/op\t17893.85 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "80640402 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 14.31,
+            "unit": "ns/op",
+            "extra": "80640402 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 17893.85,
+            "unit": "MB/s",
+            "extra": "80640402 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "80640402 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "80640402 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 14.67,
+            "unit": "ns/op\t17447.49 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "76692874 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 14.67,
+            "unit": "ns/op",
+            "extra": "76692874 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 17447.49,
+            "unit": "MB/s",
+            "extra": "76692874 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "76692874 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "76692874 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 14.93,
+            "unit": "ns/op\t17143.16 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "81154278 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 14.93,
+            "unit": "ns/op",
+            "extra": "81154278 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 17143.16,
+            "unit": "MB/s",
+            "extra": "81154278 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "81154278 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "81154278 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 14.73,
+            "unit": "ns/op\t17379.60 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "81316382 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 14.73,
+            "unit": "ns/op",
+            "extra": "81316382 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 17379.6,
+            "unit": "MB/s",
+            "extra": "81316382 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "81316382 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "81316382 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 14.36,
+            "unit": "ns/op\t17831.44 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "83581081 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 14.36,
+            "unit": "ns/op",
+            "extra": "83581081 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 17831.44,
+            "unit": "MB/s",
+            "extra": "83581081 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "83581081 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "83581081 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 14.46,
+            "unit": "ns/op\t17706.46 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "82003302 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 14.46,
+            "unit": "ns/op",
+            "extra": "82003302 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 17706.46,
+            "unit": "MB/s",
+            "extra": "82003302 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "82003302 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "82003302 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 14.37,
+            "unit": "ns/op\t17818.17 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "84599194 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 14.37,
+            "unit": "ns/op",
+            "extra": "84599194 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 17818.17,
+            "unit": "MB/s",
+            "extra": "84599194 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "84599194 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "84599194 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 14.72,
+            "unit": "ns/op\t17387.78 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "81423027 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 14.72,
+            "unit": "ns/op",
+            "extra": "81423027 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 17387.78,
+            "unit": "MB/s",
+            "extra": "81423027 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "81423027 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "81423027 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 14.48,
+            "unit": "ns/op\t17675.42 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "80628027 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 14.48,
+            "unit": "ns/op",
+            "extra": "80628027 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 17675.42,
+            "unit": "MB/s",
+            "extra": "80628027 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "80628027 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/256B (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "80628027 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 45.9,
+            "unit": "ns/op\t22310.61 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "25958456 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 45.9,
+            "unit": "ns/op",
+            "extra": "25958456 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 22310.61,
+            "unit": "MB/s",
+            "extra": "25958456 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "25958456 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "25958456 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 45.1,
+            "unit": "ns/op\t22703.04 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "26685604 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 45.1,
+            "unit": "ns/op",
+            "extra": "26685604 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 22703.04,
+            "unit": "MB/s",
+            "extra": "26685604 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "26685604 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "26685604 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 45.73,
+            "unit": "ns/op\t22391.46 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "27116187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 45.73,
+            "unit": "ns/op",
+            "extra": "27116187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 22391.46,
+            "unit": "MB/s",
+            "extra": "27116187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "27116187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "27116187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 46,
+            "unit": "ns/op\t22262.37 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "25775796 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 46,
+            "unit": "ns/op",
+            "extra": "25775796 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 22262.37,
+            "unit": "MB/s",
+            "extra": "25775796 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "25775796 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "25775796 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 50.51,
+            "unit": "ns/op\t20273.43 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "26924336 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 50.51,
+            "unit": "ns/op",
+            "extra": "26924336 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 20273.43,
+            "unit": "MB/s",
+            "extra": "26924336 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "26924336 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "26924336 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 45.06,
+            "unit": "ns/op\t22724.55 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "26046848 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 45.06,
+            "unit": "ns/op",
+            "extra": "26046848 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 22724.55,
+            "unit": "MB/s",
+            "extra": "26046848 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "26046848 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "26046848 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 44.59,
+            "unit": "ns/op\t22963.52 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "26014213 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 44.59,
+            "unit": "ns/op",
+            "extra": "26014213 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 22963.52,
+            "unit": "MB/s",
+            "extra": "26014213 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "26014213 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "26014213 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 46.3,
+            "unit": "ns/op\t22118.67 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "27305454 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 46.3,
+            "unit": "ns/op",
+            "extra": "27305454 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 22118.67,
+            "unit": "MB/s",
+            "extra": "27305454 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "27305454 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "27305454 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 46.1,
+            "unit": "ns/op\t22214.16 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "27191516 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 46.1,
+            "unit": "ns/op",
+            "extra": "27191516 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 22214.16,
+            "unit": "MB/s",
+            "extra": "27191516 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "27191516 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "27191516 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 46.45,
+            "unit": "ns/op\t22044.48 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "25768252 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 46.45,
+            "unit": "ns/op",
+            "extra": "25768252 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 22044.48,
+            "unit": "MB/s",
+            "extra": "25768252 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "25768252 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/1KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "25768252 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 174.5,
+            "unit": "ns/op\t23471.53 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "6870120 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 174.5,
+            "unit": "ns/op",
+            "extra": "6870120 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 23471.53,
+            "unit": "MB/s",
+            "extra": "6870120 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "6870120 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "6870120 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 175,
+            "unit": "ns/op\t23408.45 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "6883453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 175,
+            "unit": "ns/op",
+            "extra": "6883453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 23408.45,
+            "unit": "MB/s",
+            "extra": "6883453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "6883453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "6883453 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 174.6,
+            "unit": "ns/op\t23454.33 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "6861862 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 174.6,
+            "unit": "ns/op",
+            "extra": "6861862 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 23454.33,
+            "unit": "MB/s",
+            "extra": "6861862 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "6861862 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "6861862 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 168.7,
+            "unit": "ns/op\t24286.41 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "6621621 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 168.7,
+            "unit": "ns/op",
+            "extra": "6621621 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 24286.41,
+            "unit": "MB/s",
+            "extra": "6621621 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "6621621 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "6621621 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 169.9,
+            "unit": "ns/op\t24101.42 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "7200153 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 169.9,
+            "unit": "ns/op",
+            "extra": "7200153 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 24101.42,
+            "unit": "MB/s",
+            "extra": "7200153 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "7200153 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "7200153 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 173.9,
+            "unit": "ns/op\t23552.59 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "7146277 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 173.9,
+            "unit": "ns/op",
+            "extra": "7146277 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 23552.59,
+            "unit": "MB/s",
+            "extra": "7146277 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "7146277 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "7146277 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 179.6,
+            "unit": "ns/op\t22808.22 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "6806272 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 179.6,
+            "unit": "ns/op",
+            "extra": "6806272 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 22808.22,
+            "unit": "MB/s",
+            "extra": "6806272 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "6806272 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "6806272 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 173.7,
+            "unit": "ns/op\t23575.68 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "6883239 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 173.7,
+            "unit": "ns/op",
+            "extra": "6883239 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 23575.68,
+            "unit": "MB/s",
+            "extra": "6883239 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "6883239 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "6883239 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 171.8,
+            "unit": "ns/op\t23837.56 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "6903808 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 171.8,
+            "unit": "ns/op",
+            "extra": "6903808 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 23837.56,
+            "unit": "MB/s",
+            "extra": "6903808 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "6903808 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "6903808 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher)",
+            "value": 176.4,
+            "unit": "ns/op\t23216.56 MB/s\t       0 B/op\t       0 allocs/op",
+            "extra": "6864381 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - ns/op",
+            "value": 176.4,
+            "unit": "ns/op",
+            "extra": "6864381 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - MB/s",
+            "value": 23216.56,
+            "unit": "MB/s",
+            "extra": "6864381 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "6864381 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkXXHash/4KB (github.com/stuckj/mkvdup/internal/matcher) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "6864381 times\n4 procs"
           }
         ]
       }
