@@ -137,11 +137,10 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v7
         with:
-          # Pinned exactly, like nfpm/benchstat/staticcheck: an unpinned '1.26'
-          # picks up new patch releases without warning, and a bare '>=' would
-          # roll onto 1.27 the day it ships. Must stay >= 1.26.4 for nfpm
-          # v2.47.0+.
-          go-version: '1.26.5'  # keep in sync with the pinned nfpm version below
+          # go.mod's toolchain line pins the exact version for every workflow, so a
+          # Go security release is one change there, which dep-update-check makes.
+          # Must stay >= 1.26.4 for nfpm v2.47.0+.
+          go-version-file: go.mod
 
       - name: Build binary
         env:
@@ -170,7 +169,7 @@ jobs:
       # GOTOOLCHAIN=local -- hence an exact version, matching how benchstat and
       # staticcheck are pinned in the other workflows.
       #
-      # v2.47.0 requires Go >= 1.26.4, satisfied by go-version 1.26.5 above.
+      # v2.47.0 requires Go >= 1.26.4, satisfied by go.mod's toolchain line.
       # Bump these two together, never independently: raising nfpm past what the
       # pinned Go supports breaks releases *and only releases*, so it would not
       # surface until a release was attempted.
@@ -777,7 +776,7 @@ jobs:
   build-arch:
     needs: [prepare, release]
     runs-on: ubuntu-latest
-    # Unpinned deliberately, unlike go-version and nfpm above. Docker Hub does
+    # Unpinned deliberately, unlike Go and nfpm above. Docker Hub does
     # publish dated tags, but pinning one would not pin what actually matters --
     # the job installs its toolchain with pacman from the current repositories
     # either way -- and the dated tags are pruned, so a pin becomes a broken

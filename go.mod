@@ -2,7 +2,7 @@ module github.com/stuckj/mkvdup
 
 go 1.26.0
 
-toolchain go1.26.3
+toolchain go1.26.12
 
 require (
 	github.com/cespare/xxhash/v2 v2.3.0
