@@ -40,8 +40,8 @@ completely unexecuted behind green checks (#201).
   GitHub scans the *entire* message, body included, for `[skip ci]`, `[ci skip]`, `[no ci]`,
   `[skip actions]` and `[actions skip]`. A commit whose body merely *explains* the markers
   disables CI on itself. The affected runs are never created, so nothing reports as "skipped" and
-  the PR still looks green from whatever is not skip-ci gated — here CodeQL and the
-  `pull_request_target` project job. This bites disproportionately often because release tooling
+  the PR still looks green from whatever is not skip-ci gated — here
+  CodeQL. This bites disproportionately often because release tooling
   is exactly what needs to talk about the markers. When writing about them use the regex form
   `\[(skip ci|...)\]` — safe, since the bracket is followed by `(` — or prose like "skip-ci
   marker". It survives merge too: GitHub seeds the squash message from the commit messages, so a
