@@ -322,7 +322,8 @@ mkvdup mount /mnt/videos expanded.yaml
 
 When new `.mkvdup.yaml` files are added, re-run `expand-config` to regenerate
 the explicit config, then reload the running mount (`mkvdup reload` or SIGHUP).
-If the file list hasn't changed, the output file is not rewritten. See
+If the file list hasn't changed, the output file is not rewritten. Glob
+characters in the paths (such as `{` or `[`) are escaped in the output. See
 [docs/CLI.md](docs/CLI.md#expand-config) for full details.
 
 ### Mount via fstab

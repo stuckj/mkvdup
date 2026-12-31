@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"syscall"
 
+	"github.com/stuckj/mkvdup/internal/dedup"
 	"gopkg.in/yaml.v3"
 )
 
@@ -396,8 +397,9 @@ func recalcIncludes(root *yaml.Node, srcDir, dstDir string) {
 		// Recalculate the relative portion. Glob patterns may contain
 		// wildcards, but the directory prefix is what needs adjusting.
 		// recalcRelativePath works on the path as-is since filepath.Rel
-		// handles non-existent paths fine.
-		recalced, err := recalcRelativePath(srcDir, dstDir, entry.Value)
+		// handles non-existent paths fine. Directory names that end up in the
+		// pattern are literal, so escape their glob characters.
+		recalced, err := recalcRelativePath(dedup.EscapeGlob(srcDir), dedup.EscapeGlob(dstDir), entry.Value)
 		if err == nil {
 			entry.Value = recalced
 		}

@@ -621,6 +621,11 @@ format, so it works directly with
 .B mount
 as a config argument. If the output file already exists and the includes
 list is unchanged, the file is not rewritten.
+.PP
+Glob characters in a matched path ({ } [ ] * ? \e) are escaped, so each
+entry matches exactly its own file. An
+.B includes
+entry that matches no files is left out, with a warning on stderr.
 .SH CONFIG FILE FORMAT
 The YAML config file for mounting specifies the dedup file, source directory,
 and virtual file name:
@@ -675,6 +680,19 @@ Included configs can themselves contain
 .B includes
 (recursive). Circular includes are detected and skipped.
 Relative include patterns are resolved against the including config file's directory.
+An entry that matches no files is not an error, but logs a warning.
+.PP
+Every entry is read as a glob pattern, so glob characters in a file name must
+be escaped: \e{ \e} \e[ \e] \e* \e? for the literal characters, and [\e\e] for a
+literal backslash. Leave the entry unquoted or use single quotes, since YAML
+treats a backslash specially in double quotes:
+.PP
+.RS
+.nf
+includes:
+  \- '/data/dedup/Clip \e{edition\-Extended\e}.mkvdup.yaml'
+.fi
+.RE
 .SH FSTAB AND SYSTEMD
 @PACKAGE_NAME@ can be mounted via /etc/fstab or systemd mount units using the
 mount.@PACKAGE_NAME@ helper script. The mount helper automatically enables

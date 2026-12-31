@@ -5,7 +5,6 @@ import (
 	"path/filepath"
 	"sort"
 
-	"github.com/bmatcuk/doublestar/v4"
 	"gopkg.in/yaml.v3"
 )
 
@@ -45,9 +44,11 @@ func resolveIncludePaths(configPaths []string) ([]string, error) {
 
 // ExpandConfigFile reads a config file, resolves its includes glob patterns
 // to explicit paths (single level, no recursion), and returns the expanded
-// config as YAML bytes. All other settings (on_error_command, virtual_files,
-// top-level name/dedup_file/source_dir) are preserved unchanged. The included
-// files themselves are not modified — they can still contain their own globs.
+// config as YAML bytes. Glob characters in the paths are escaped, so each entry
+// matches exactly its own file and expanding the output again changes nothing.
+// All other settings (on_error_command, virtual_files, top-level
+// name/dedup_file/source_dir) are preserved unchanged. The included files
+// themselves are not modified — they can still contain their own globs.
 func ExpandConfigFile(configPath string) ([]byte, error) {
 	realPath, _, cf, err := openConfigFile(configPath)
 	if err != nil {
@@ -72,16 +73,13 @@ func ExpandConfigFile(configPath string) ([]byte, error) {
 	}
 
 	// Resolve each include glob pattern to explicit paths (single level only).
-	configDir := filepath.Dir(realPath)
 	seen := make(map[string]bool)
 	var resolved []string
 	for _, pattern := range cf.Includes {
-		pattern = resolveRelative(configDir, pattern)
-		matches, err := doublestar.FilepathGlob(pattern)
+		matches, err := matchInclude(realPath, pattern)
 		if err != nil {
-			return nil, fmt.Errorf("expand include pattern %q in %s: %w", pattern, realPath, err)
+			return nil, err
 		}
-		sort.Strings(matches)
 		for _, match := range matches {
 			abs, err := filepath.Abs(match)
 			if err != nil {
@@ -100,7 +98,11 @@ func ExpandConfigFile(configPath string) ([]byte, error) {
 	}
 
 	// Replace includes with the resolved explicit paths (sorted globally).
+	// Entries are read back as globs, so escape them to match only their file.
 	sort.Strings(resolved)
+	for i, path := range resolved {
+		resolved[i] = EscapeGlob(path)
+	}
 	cf.Includes = resolved
 
 	out, err := yaml.Marshal(cf)
