@@ -1,14 +1,14 @@
 Package: mkvdup
-Version: 1.11.1
+Version: 1.11.2
 Architecture: arm64
 Maintainer: stuckj <stuckj@users.noreply.github.com>
 Installed-Size: 5371
 Depends: fuse3
-Filename: pool/main/mkvdup_1.11.1_arm64.deb
-Size: 2160034
-MD5sum: 10bec67e606f73b89951c2eb6e28ce8d
-SHA1: 47cfbd27c0d3b7a2a61fadc040abad49a99d4536
-SHA256: 219614e710009957e530f5ff03f108223b78bbf7703e474fc05f7316e40ada90
+Filename: pool/main/mkvdup_1.11.2_arm64.deb
+Size: 2162078
+MD5sum: 83411d1edd01b64fb4fdd57c7b9bff2f
+SHA1: 4f0b172597e4c5cae7961c2eb978364d39200eaf
+SHA256: 21b662387d2fa3ef8a33b0a34b122c3d9007923c1d37286e34f6c1a5e813b047
 Section: video
 Priority: optional
 Homepage: https://github.com/stuckj/mkvdup
