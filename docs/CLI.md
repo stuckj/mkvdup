@@ -408,7 +408,7 @@ mkvdup validate --strict config1.yaml config2.yaml
 
 **Validations performed:**
 1. YAML syntax and required fields (`name`, `dedup_file`, `source_dir`)
-2. Include resolution (glob patterns, cycle detection)
+2. Include resolution (glob patterns, cycle detection). An entry that matches no files logs a warning to stderr; it is not counted in the summary and does not fail `--strict`, because a wildcard over an empty folder is valid
 3. Path existence: dedup file exists, source directory exists and is a directory
 4. Dedup file header: magic number, version, source file metadata
 5. Name validation: rejects `..` components and empty names
@@ -583,6 +583,15 @@ on_error_command:
 
 The output is a drop-in replacement for the original config. Include paths are sorted alphabetically and deduplicated. If `--output` targets an existing file and the content is unchanged, the file is not rewritten.
 
+Entries in `includes` are always read as glob patterns, so glob characters in a matched path (`{ } [ ] * ? \`) are escaped in the output and each entry matches exactly its own file. For example, `/data/Clip {edition-Extended}.mkvdup.yaml` is written as:
+
+```yaml
+includes:
+  - /data/Clip \{edition-Extended\}.mkvdup.yaml
+```
+
+Expanding an already expanded config changes nothing but the header comments. An `includes` entry that matches no files is left out of the output, with a warning on stderr. See [Include behavior](FUSE.md#config-files-with-includes) for the escaping rules.
+
 **Recommended workflow:**
 1. Keep a mount config with include globs as the source of truth
 2. Run `mkvdup expand-config config.yaml --output expanded.yaml`
@@ -629,6 +638,7 @@ mkvdup relocate --force <source.mkvdup> <destination>
 - The `.mkvdup.yaml` sidecar (if present) is moved alongside the `.mkvdup` file
 - The `dedup_file` path in the sidecar is updated to reference the new `.mkvdup` location
 - Relative `source_dir` paths in the sidecar are recalculated so they resolve to the same absolute location from the new position; absolute `source_dir` paths are preserved unchanged
+- Relative `includes` patterns are recalculated the same way; glob characters in directory names added to a pattern are escaped
 - Before moving, validates that source directories referenced by the sidecar are reachable from the destination; if validation fails, no files are moved
 - Creates destination directories as needed
 

@@ -9,7 +9,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/bmatcuk/doublestar/v4"
 	"github.com/stuckj/mkvdup/internal/security"
 	"gopkg.in/yaml.v3"
 )
@@ -255,12 +254,10 @@ func walkConfig(configPath string, seen map[string]bool, visit configVisitor) er
 
 	// Recurse into includes.
 	for _, pattern := range cf.Includes {
-		pattern = resolveRelative(configDir, pattern)
-		matches, err := doublestar.FilepathGlob(pattern)
+		matches, err := matchInclude(realPath, pattern)
 		if err != nil {
-			return fmt.Errorf("expand include pattern %q in %s: %w", pattern, realPath, err)
+			return err
 		}
-		sort.Strings(matches)
 		for _, match := range matches {
 			if err := walkConfig(match, seen, visit); err != nil {
 				return err

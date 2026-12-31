@@ -413,6 +413,7 @@ Options:
 Validations performed:
     - YAML syntax and required fields (name, dedup_file, source_dir)
     - Include cycle detection
+    - Includes entries that match no files (logged; not counted by --strict)
     - Dedup file existence and header validity
     - Source directory existence
     - Duplicate virtual file names (warning)
@@ -503,6 +504,10 @@ directly with mount:
 
 If the --output file already exists and the content is unchanged,
 the file is not rewritten (avoiding unnecessary reloads).
+
+Glob characters in a matched path ({ } [ ] * ? \) are escaped, so each
+entry matches exactly its own file. An includes entry that matches no
+files is left out, with a warning.
 
 Recommended workflow:
     1. Keep a mount config with include globs as the source of truth

@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"log"
 	"log/syslog"
 	"os"
@@ -36,6 +37,12 @@ func expandConfigDir(dir string) ([]string, error) {
 		return nil, fmt.Errorf("no YAML files (.yaml, .yml) found in %s", dir)
 	}
 	return paths, nil
+}
+
+// openSyslog opens the daemon's syslog connection. A variable so tests can
+// capture what the daemon logs.
+var openSyslog = func() (io.WriteCloser, error) {
+	return syslog.New(syslog.LOG_INFO|syslog.LOG_DAEMON, "mkvdup")
 }
 
 // mountFuse mounts a FUSE filesystem exposing dedup files as MKV files.
@@ -94,6 +101,21 @@ func mountFuse(mountpoint string, configPaths []string, opts MountOptions) error
 			return err
 		}
 		configPaths = expanded
+	}
+
+	// In daemon mode, redirect log output to syslog before anything logs: the
+	// child's stderr is /dev/null from the start, so warnings about the config
+	// would otherwise be lost. --log-file still gets a copy.
+	if daemon.IsChild() {
+		if w, err := openSyslog(); err == nil {
+			defer w.Close()
+			if logFile != nil {
+				log.SetOutput(io.MultiWriter(w, logFile))
+			} else {
+				log.SetOutput(w)
+				log.SetFlags(0) // syslog adds its own timestamp
+			}
+		}
 	}
 
 	// Set up permission store
@@ -182,18 +204,6 @@ func mountFuse(mountpoint string, configPaths []string, opts MountOptions) error
 	// Enable FUSE kernel notifications (NotifyDelete, NotifyEntry, etc.)
 	// now that the go-fuse bridge is initialized.
 	root.SetMounted()
-
-	// In daemon mode, redirect log output to syslog before starting watchers
-	// so that all log.Printf calls (from watchers, doReload, BuildDirectoryTree)
-	// go to syslog. Must happen before daemon.Detach() which redirects stderr
-	// to /dev/null.
-	if daemon.IsChild() {
-		if w, err := syslog.New(syslog.LOG_INFO|syslog.LOG_DAEMON, "mkvdup"); err == nil {
-			log.SetOutput(w)
-			log.SetFlags(0) // syslog adds its own timestamp
-			defer w.Close()
-		}
-	}
 
 	// Set up source file watcher (monitors source files for changes)
 	var sourceWatcher *mkvfuse.SourceWatcher
