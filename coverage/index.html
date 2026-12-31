@@ -67,7 +67,7 @@
 				
 				<option value="file5">github.com/stuckj/mkvdup/cmd/mkvdup/cmd_helpers.go (75.0%)</option>
 				
-				<option value="file6">github.com/stuckj/mkvdup/cmd/mkvdup/cmd_info.go (74.7%)</option>
+				<option value="file6">github.com/stuckj/mkvdup/cmd/mkvdup/cmd_info.go (78.7%)</option>
 				
 				<option value="file7">github.com/stuckj/mkvdup/cmd/mkvdup/cmd_mount.go (12.8%)</option>
 				
@@ -111,7 +111,7 @@
 				
 				<option value="file27">github.com/stuckj/mkvdup/internal/fuse/config_watcher.go (66.9%)</option>
 				
-				<option value="file28">github.com/stuckj/mkvdup/internal/fuse/fs.go (100.0%)</option>
+				<option value="file28">github.com/stuckj/mkvdup/internal/fuse/fs.go (98.2%)</option>
 				
 				<option value="file29">github.com/stuckj/mkvdup/internal/fuse/fs_dir.go (80.9%)</option>
 				
@@ -1101,7 +1101,7 @@ func createDedupWithIndex(mkvPath, sourceDir, outputPath, virtualName string,
                         for fi := range usedFiles </span><span class="cov4" title="23">{
                                 sortedFiles = append(sortedFiles, fi)
                         }</span>
-                        <span class="cov3" title="11">sort.Slice(sortedFiles, func(i, j int) bool </span><span class="cov3" title="12">{ return sortedFiles[i] &lt; sortedFiles[j] }</span>)
+                        <span class="cov3" title="11">sort.Slice(sortedFiles, func(i, j int) bool </span><span class="cov4" title="17">{ return sortedFiles[i] &lt; sortedFiles[j] }</span>)
 
                         <span class="cov3" title="11">var rangeMaps []dedup.RangeMapData
                         for _, fi := range sortedFiles </span><span class="cov4" title="23">{
@@ -2050,29 +2050,29 @@ import (
 )
 
 // formatInt formats an integer with thousands separators (e.g., 1234567 → "1,234,567").
-func formatInt(n int64) string <span class="cov9" title="64">{
+func formatInt(n int64) string <span class="cov9" title="79">{
         s := strconv.FormatInt(n, 10)
-        if len(s) &lt;= 3 </span><span class="cov8" title="50">{
+        if len(s) &lt;= 3 </span><span class="cov9" title="62">{
                 return s
         }</span>
         // Insert commas from the right
-        <span class="cov6" title="14">var result []byte
-        for i, c := range s </span><span class="cov10" title="85">{
-                if i &gt; 0 &amp;&amp; (len(s)-i)%3 == 0 </span><span class="cov6" title="19">{
+        <span class="cov6" title="17">var result []byte
+        for i, c := range s </span><span class="cov10" title="97">{
+                if i &gt; 0 &amp;&amp; (len(s)-i)%3 == 0 </span><span class="cov7" title="22">{
                         result = append(result, ',')
                 }</span>
-                <span class="cov10" title="85">result = append(result, byte(c))</span>
+                <span class="cov10" title="97">result = append(result, byte(c))</span>
         }
-        <span class="cov6" title="14">return string(result)</span>
+        <span class="cov6" title="17">return string(result)</span>
 }
 
 // plural returns singular when n == 1, plural otherwise.
 // Example: plural(n, "file", "files")
-func plural(n int, singular, pl string) string <span class="cov9" title="80">{
-        if n == 1 </span><span class="cov8" title="35">{
+func plural(n int, singular, pl string) string <span class="cov9" title="89">{
+        if n == 1 </span><span class="cov8" title="37">{
                 return singular
         }</span>
-        <span class="cov8" title="45">return pl</span>
+        <span class="cov8" title="52">return pl</span>
 }
 
 // isTerminal returns true if stdin is a terminal (not piped).
@@ -2210,76 +2210,80 @@ func infoReport(dedupPath string, reader *dedup.Reader, info map[string]any, hid
                 report.SavingsPercent = savingsPercent(report.MKVSize, report.DedupSize)
         }</span>
         <span class="cov1" title="1">hasUsedFlags := reader.HasSourceUsedFlags()
-        for _, sf := range reader.SourceFiles() </span><span class="cov3" title="2">{
+        for _, sf := range reader.SourceFiles() </span><span class="cov2" title="2">{
                 if hideUnused &amp;&amp; hasUsedFlags &amp;&amp; !sf.Used </span><span class="cov0" title="0">{
                         continue</span>
                 }
-                <span class="cov3" title="2">f := infoSourceFileJSON{Path: sf.RelativePath, Size: sf.Size}
-                if hasUsedFlags </span><span class="cov3" title="2">{
+                <span class="cov2" title="2">f := infoSourceFileJSON{Path: sf.RelativePath, Size: sf.Size}
+                if hasUsedFlags </span><span class="cov2" title="2">{
                         used := sf.Used
                         f.Used = &amp;used
                 }</span>
-                <span class="cov3" title="2">report.Files = append(report.Files, f)</span>
+                <span class="cov2" title="2">report.Files = append(report.Files, f)</span>
         }
         <span class="cov1" title="1">return report</span>
 }
 
 // calculateFileChecksum calculates xxhash checksum of a file.
-func calculateFileChecksum(path string) (uint64, error) <span class="cov9" title="17">{
+func calculateFileChecksum(path string) (uint64, error) <span class="cov8" title="17">{
         return calculateFileChecksumWithProgress(path, 0, "")
 }</span>
 
 // calculateFileChecksumWithProgress calculates xxhash checksum of a file,
 // showing inline progress when expectedSize &gt; 0.
-func calculateFileChecksumWithProgress(path string, expectedSize int64, displayName string) (uint64, error) <span class="cov10" title="21">{
+func calculateFileChecksumWithProgress(path string, expectedSize int64, displayName string) (uint64, error) <span class="cov10" title="28">{
         f, err := os.Open(path)
         if err != nil </span><span class="cov1" title="1">{
                 return 0, err
         }</span>
-        <span class="cov9" title="20">defer f.Close()
+        <span class="cov9" title="27">defer f.Close()
 
         hasher := xxhash.New()
         showProgress := expectedSize &gt; 0
 
-        if !showProgress </span><span class="cov9" title="16">{
+        if !showProgress </span><span class="cov8" title="16">{
                 if _, err := io.Copy(hasher, f); err != nil </span><span class="cov0" title="0">{
                         return 0, err
                 }</span>
-                <span class="cov9" title="16">return hasher.Sum64(), nil</span>
+                <span class="cov8" title="16">return hasher.Sum64(), nil</span>
         }
 
-        <span class="cov5" title="4">buf := make([]byte, 4*1024*1024) // 4MB buffer
+        <span class="cov7" title="11">buf := make([]byte, 4*1024*1024) // 4MB buffer
         var processed int64
         lastProgress := time.Time{}
 
-        for </span><span class="cov7" title="8">{
+        for </span><span class="cov9" title="21">{
                 n, err := f.Read(buf)
-                if n &gt; 0 </span><span class="cov5" title="4">{
+                if n &gt; 0 </span><span class="cov7" title="10">{
                         if _, werr := hasher.Write(buf[:n]); werr != nil </span><span class="cov0" title="0">{
                                 return 0, werr
                         }</span>
-                        <span class="cov5" title="4">processed += int64(n)
+                        <span class="cov7" title="10">processed += int64(n)
 
-                        if time.Since(lastProgress) &gt; 500*time.Millisecond </span><span class="cov5" title="4">{
+                        if time.Since(lastProgress) &gt; 500*time.Millisecond </span><span class="cov7" title="10">{
                                 pct := float64(processed) / float64(expectedSize) * 100
                                 fmt.Fprintf(infoOut(), "\r  Verifying %s... %.1f%%", displayName, pct)
                                 lastProgress = time.Now()
                         }</span>
                 }
-                <span class="cov7" title="8">if err == io.EOF </span><span class="cov5" title="4">{
+                <span class="cov9" title="21">if err == io.EOF </span><span class="cov7" title="10">{
                         break</span>
                 }
-                <span class="cov5" title="4">if err != nil </span><span class="cov0" title="0">{
+                <span class="cov7" title="11">if err != nil </span><span class="cov1" title="1">{
                         return 0, err
                 }</span>
         }
 
         // Clear progress line
-        <span class="cov5" title="4">progressText := fmt.Sprintf("  Verifying %s... 100.0%%", displayName)
+        <span class="cov7" title="10">progressText := fmt.Sprintf("  Verifying %s... 100.0%%", displayName)
         fmt.Fprintf(infoOut(), "\r%s\r", strings.Repeat(" ", len(progressText)))
 
         return hasher.Sum64(), nil</span>
 }
+
+// hashSourceFile reads and hashes one source file for check. It is a variable
+// so tests can count the reads.
+var hashSourceFile = calculateFileChecksumWithProgress
 
 // checkJSON is the check --json document.
 type checkJSON struct {
@@ -2309,7 +2313,7 @@ type checkSourceFileJSON struct {
 
 // checkDedup checks the integrity of a dedup file and its source files.
 // With --json, the report goes to stdout and the progress text to stderr.
-func checkDedup(dedupPath, sourceDir string, sourceChecksums bool) error <span class="cov8" title="11">{
+func checkDedup(dedupPath, sourceDir string, sourceChecksums bool) error <span class="cov8" title="16">{
         report := checkJSON{
                 SchemaVersion:   jsonSchemaVersion,
                 Command:         "check",
@@ -2321,19 +2325,19 @@ func checkDedup(dedupPath, sourceDir string, sourceChecksums bool) error <span c
         }
         err := runCheck(&amp;report, sourceChecksums)
         report.Status = "passed"
-        if err != nil </span><span class="cov7" title="8">{
+        if err != nil </span><span class="cov7" title="12">{
                 report.Status = "failed"
                 report.Error = err.Error()
         }</span>
-        <span class="cov8" title="11">if jsonOutput </span><span class="cov4" title="3">{
+        <span class="cov8" title="16">if jsonOutput </span><span class="cov6" title="8">{
                 if jerr := emitJSON(report); jerr != nil </span><span class="cov0" title="0">{
                         return jerr
                 }</span>
         }
-        <span class="cov8" title="11">return err</span>
+        <span class="cov8" title="16">return err</span>
 }
 
-func runCheck(report *checkJSON, sourceChecksums bool) error <span class="cov8" title="11">{
+func runCheck(report *checkJSON, sourceChecksums bool) error <span class="cov8" title="16">{
         out := infoOut()
         dedupPath, sourceDir := report.DedupFile, report.SourceDir
         fmt.Fprintf(out, "Checking dedup file: %s\n", dedupPath)
@@ -2342,10 +2346,10 @@ func runCheck(report *checkJSON, sourceChecksums bool) error <span class="cov8" 
 
         // Phase 1: Open and verify dedup file integrity
         reader, err := dedup.NewReader(dedupPath, sourceDir)
-        if err != nil </span><span class="cov3" title="2">{
+        if err != nil </span><span class="cov2" title="2">{
                 return fmt.Errorf("open dedup file: %w", err)
         }</span>
-        <span class="cov7" title="9">defer reader.Close()
+        <span class="cov8" title="14">defer reader.Close()
 
         fmt.Fprint(out, "Checking dedup file integrity...")
         if err := reader.VerifyIntegrity(); err != nil </span><span class="cov1" title="1">{
@@ -2353,74 +2357,87 @@ func runCheck(report *checkJSON, sourceChecksums bool) error <span class="cov8" 
                 report.Integrity = "failed"
                 return fmt.Errorf("integrity check: %w", err)
         }</span>
-        <span class="cov7" title="8">fmt.Fprintln(out, " OK")
+        <span class="cov7" title="13">fmt.Fprintln(out, " OK")
         report.Integrity = "ok"
 
         // Phase 2: Check source files exist with correct sizes
         sourceFiles := reader.SourceFiles()
         fmt.Fprintf(out, "\nChecking source files (%d %s)...\n", len(sourceFiles), plural(len(sourceFiles), "file", "files"))
 
-        for _, sf := range sourceFiles </span><span class="cov7" title="10">{
+        for _, sf := range sourceFiles </span><span class="cov9" title="25">{
                 f := checkSourceFileJSON{Path: sf.RelativePath, Size: sf.Size, Status: "ok", Checksum: "not_checked"}
                 sfPath := filepath.Join(sourceDir, sf.RelativePath)
                 stat, err := os.Stat(sfPath)
                 switch </span>{
-                case err != nil:<span class="cov3" title="2">
+                case err != nil:<span class="cov2" title="2">
                         fmt.Fprintf(out, "  FAILED  %s: %v\n", sf.RelativePath, err)
                         f.Status, f.Error = "error", err.Error()
-                        if os.IsNotExist(err) </span><span class="cov3" title="2">{
+                        if os.IsNotExist(err) </span><span class="cov2" title="2">{
                                 f.Status = "missing"
                         }</span>
-                case stat.Size() != sf.Size:<span class="cov4" title="3">
+                case stat.Size() != sf.Size:<span class="cov3" title="3">
                         fmt.Fprintf(out, "  FAILED  %s: size mismatch (expected %s, got %s)\n",
                                 sf.RelativePath, formatInt(sf.Size), formatInt(stat.Size()))
                         actual := stat.Size()
                         f.Status, f.ActualSize = "size_mismatch", &amp;actual</span>
-                default:<span class="cov5" title="5">
+                default:<span class="cov9" title="20">
                         fmt.Fprintf(out, "  OK      %s (%s bytes)\n", sf.RelativePath, formatInt(sf.Size))</span>
                 }
-                <span class="cov7" title="10">if f.Status != "ok" </span><span class="cov5" title="5">{
+                <span class="cov9" title="25">if f.Status != "ok" </span><span class="cov5" title="5">{
                         report.Errors++
                 }</span>
-                <span class="cov7" title="10">report.Files = append(report.Files, f)</span>
+                <span class="cov9" title="25">report.Files = append(report.Files, f)</span>
         }
 
         // Phase 3: Optionally verify source file checksums
-        <span class="cov7" title="8">if sourceChecksums </span><span class="cov5" title="5">{
-                if report.Errors &gt; 0 </span><span class="cov3" title="2">{
+        <span class="cov7" title="13">if sourceChecksums </span><span class="cov7" title="10">{
+                if report.Errors &gt; 0 </span><span class="cov2" title="2">{
                         fmt.Fprintln(out, "\nSkipping source checksum verification due to earlier errors")
-                }</span> else<span class="cov4" title="3"> {
+                }</span> else<span class="cov6" title="8"> {
                         fmt.Fprintf(out, "\nVerifying source file checksums...\n")
-                        for i, sf := range sourceFiles </span><span class="cov5" title="4">{
+
+                        // A Blu-ray ISO has one entry per M2TS region, all with the ISO's
+                        // path, so read each distinct path only once.
+                        type hashResult struct {
+                                checksum uint64
+                                err      error
+                        }
+                        hashed := make(map[string]hashResult)
+
+                        for i, sf := range sourceFiles </span><span class="cov8" title="19">{
                                 f := &amp;report.Files[i]
                                 sfPath := filepath.Join(sourceDir, sf.RelativePath)
 
-                                checksum, err := calculateFileChecksumWithProgress(sfPath, sf.Size, sf.RelativePath)
-                                if err != nil </span><span class="cov0" title="0">{
-                                        fmt.Fprintf(out, "  FAILED  %s: %v\n", sf.RelativePath, err)
-                                        f.Status, f.Checksum, f.Error = "error", "error", err.Error()
+                                res, ok := hashed[sfPath]
+                                if !ok </span><span class="cov7" title="11">{
+                                        res.checksum, res.err = hashSourceFile(sfPath, sf.Size, sf.RelativePath)
+                                        hashed[sfPath] = res
+                                }</span>
+                                <span class="cov8" title="19">if res.err != nil </span><span class="cov3" title="3">{
+                                        fmt.Fprintf(out, "  FAILED  %s: %v\n", sf.RelativePath, res.err)
+                                        f.Status, f.Checksum, f.Error = "error", "error", res.err.Error()
                                         report.Errors++
                                         continue</span>
                                 }
-                                <span class="cov5" title="4">if checksum != sf.Checksum </span><span class="cov1" title="1">{
+                                <span class="cov8" title="16">if res.checksum != sf.Checksum </span><span class="cov5" title="6">{
                                         fmt.Fprintf(out, "  FAILED  %s: checksum mismatch (expected %016x, got %016x)\n",
-                                                sf.RelativePath, sf.Checksum, checksum)
+                                                sf.RelativePath, sf.Checksum, res.checksum)
                                         f.Status, f.Checksum = "checksum_mismatch", "mismatch"
                                         report.Errors++
                                         continue</span>
                                 }
-                                <span class="cov4" title="3">f.Checksum = "ok"
+                                <span class="cov7" title="10">f.Checksum = "ok"
                                 fmt.Fprintf(out, "  OK      %s\n", sf.RelativePath)</span>
                         }
                 }
         }
 
         // Final summary
-        <span class="cov7" title="8">fmt.Fprintln(out)
-        if report.Errors &gt; 0 </span><span class="cov5" title="5">{
+        <span class="cov7" title="13">fmt.Fprintln(out)
+        if report.Errors &gt; 0 </span><span class="cov6" title="9">{
                 return fmt.Errorf("check FAILED: %d %s found", report.Errors, plural(report.Errors, "error", "errors"))
         }</span>
-        <span class="cov4" title="3">fmt.Fprintln(out, "Check PASSED")
+        <span class="cov4" title="4">fmt.Fprintln(out, "Check PASSED")
         return nil</span>
 }
 </pre>
@@ -4855,7 +4872,7 @@ Checks performed:
     - Index and delta checksum verification
     - Source file existence and size
     With --source-checksums:
-    - Source file checksum verification (reads entire files)
+    - Source file checksum verification (reads each file once, in full)
 
 Examples:
     mkvdup check movie.mkvdup /media/dvd-backups
@@ -5136,15 +5153,15 @@ var jsonCommands = map[string]bool{
 
 // infoOut is where informational and progress output goes: stdout, or stderr
 // while stdout is reserved for JSON.
-func infoOut() io.Writer <span class="cov10" title="331">{
-        if jsonOutput </span><span class="cov8" title="102">{
+func infoOut() io.Writer <span class="cov10" title="348">{
+        if jsonOutput </span><span class="cov8" title="119">{
                 return os.Stderr
         }</span>
         <span class="cov9" title="229">return os.Stdout</span>
 }
 
 // writeJSON writes v as an indented JSON document.
-func writeJSON(w io.Writer, v any) error <span class="cov4" title="12">{
+func writeJSON(w io.Writer, v any) error <span class="cov5" title="17">{
         enc := json.NewEncoder(w)
         enc.SetIndent("", "  ")
         return enc.Encode(v)
@@ -5164,11 +5181,11 @@ func writeJSONFile(path string, v any) error <span class="cov2" title="2">{
 }
 
 // emitJSON writes v to stdout and reports a failure to do so.
-func emitJSON(v any) error <span class="cov4" title="10">{
+func emitJSON(v any) error <span class="cov5" title="15">{
         if err := writeJSON(os.Stdout, v); err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("write JSON: %w", err)
         }</span>
-        <span class="cov4" title="10">return nil</span>
+        <span class="cov5" title="15">return nil</span>
 }
 
 // savingsPercent returns the space saved by a dedup file as a percentage of
@@ -5181,9 +5198,9 @@ func savingsPercent(mkvSize, dedupSize int64) float64 <span class="cov5" title="
 }
 
 // sourceTypeName names the source type stored in a dedup file header.
-func sourceTypeName(t uint8) string <span class="cov4" title="7">{
+func sourceTypeName(t uint8) string <span class="cov3" title="7">{
         switch t </span>{
-        case 0:<span class="cov4" title="7">
+        case 0:<span class="cov3" title="7">
                 return "DVD"</span>
         case 1:<span class="cov0" title="0">
                 return "Blu-ray"</span>
@@ -7102,7 +7119,7 @@ type RawEntry struct {
 //        bits 3-7: reserved
 
 // ToEntry converts a RawEntry to an Entry by parsing the byte arrays.
-func (r *RawEntry) ToEntry() Entry <span class="cov10" title="1261777">{
+func (r *RawEntry) ToEntry() Entry <span class="cov10" title="1261812">{
         e := Entry{
                 MkvOffset:        int64(binary.LittleEndian.Uint64(r.MkvOffset[:])),
                 Length:           int64(binary.LittleEndian.Uint64(r.Length[:])),
@@ -7137,8 +7154,8 @@ type File struct {
 }
 
 // creatorVersionSize returns the on-disk size of the creator version field.
-func creatorVersionSize(v string) int64 <span class="cov4" title="115">{
-        if v == "" </span><span class="cov3" title="90">{
+func creatorVersionSize(v string) int64 <span class="cov4" title="120">{
+        if v == "" </span><span class="cov3" title="95">{
                 return 0
         }</span>
         <span class="cov3" title="25">return 2 + int64(len(v))</span>
@@ -7173,7 +7190,7 @@ func FromMatcherEntry(e matcher.Entry) Entry <span class="cov8" title="156986">{
 }</span>
 
 // ToSourceFile converts source.File to dedup SourceFile.
-func ToSourceFile(sf source.File) SourceFile <span class="cov3" title="101">{
+func ToSourceFile(sf source.File) SourceFile <span class="cov4" title="116">{
         return SourceFile{
                 RelativePath: sf.RelativePath,
                 Size:         sf.Size,
@@ -7302,7 +7319,7 @@ func findDefaults(ranges source.RangeList) (defaultGap int64, defaultSize int) <
         <span class="cov3" title="106">var bestGap int64
         bestGapCount := 0
         for gap, count := range gapCounts </span><span class="cov4" title="747">{
-                if count &gt; bestGapCount </span><span class="cov3" title="152">{
+                if count &gt; bestGapCount </span><span class="cov3" title="148">{
                         bestGap = gap
                         bestGapCount = count
                 }</span>
@@ -7311,7 +7328,7 @@ func findDefaults(ranges source.RangeList) (defaultGap int64, defaultSize int) <
         <span class="cov3" title="106">var bestSize int
         bestSizeCount := 0
         for size, count := range sizeCounts </span><span class="cov4" title="621">{
-                if count &gt; bestSizeCount </span><span class="cov3" title="139">{
+                if count &gt; bestSizeCount </span><span class="cov3" title="141">{
                         bestSize = size
                         bestSizeCount = count
                 }</span>
@@ -8163,29 +8180,29 @@ type ESReader interface {
 
 // NewReader opens a dedup file for reading with entry access initialized immediately.
 // Use NewReaderLazy for faster initialization when entries can be accessed on first read.
-func NewReader(dedupPath, sourceDir string) (*Reader, error) <span class="cov3" title="113">{
+func NewReader(dedupPath, sourceDir string) (*Reader, error) <span class="cov3" title="118">{
         r, err := NewReaderLazy(dedupPath, sourceDir)
         if err != nil </span><span class="cov2" title="14">{
                 return nil, err
         }</span>
 
         // Force immediate entry access initialization
-        <span class="cov3" title="99">if err := r.initEntryAccess(); err != nil </span><span class="cov0" title="0">{
+        <span class="cov3" title="104">if err := r.initEntryAccess(); err != nil </span><span class="cov0" title="0">{
                 r.Close()
                 return nil, fmt.Errorf("init entry access: %w", err)
         }</span>
 
-        <span class="cov3" title="99">return r, nil</span>
+        <span class="cov3" title="104">return r, nil</span>
 }
 
 // NewReaderLazy opens a dedup file but only reads the header.
 // Entries are loaded lazily on first Read. Use this for fast mount times with many files.
-func NewReaderLazy(dedupPath, sourceDir string) (*Reader, error) <span class="cov4" title="216">{
+func NewReaderLazy(dedupPath, sourceDir string) (*Reader, error) <span class="cov4" title="221">{
         f, err := os.Open(dedupPath)
         if err != nil </span><span class="cov2" title="9">{
                 return nil, fmt.Errorf("open dedup file: %w", err)
         }</span>
-        <span class="cov4" title="207">defer f.Close()
+        <span class="cov4" title="212">defer f.Close()
 
         file, err := parseHeaderOnly(f)
         if err != nil </span><span class="cov2" title="11">{
@@ -8193,12 +8210,12 @@ func NewReaderLazy(dedupPath, sourceDir string) (*Reader, error) <span class="co
         }</span>
 
         // Memory-map the dedup file
-        <span class="cov4" title="196">dedupMmap, err := mmap.Open(dedupPath)
+        <span class="cov4" title="201">dedupMmap, err := mmap.Open(dedupPath)
         if err != nil </span><span class="cov0" title="0">{
                 return nil, fmt.Errorf("mmap dedup file: %w", err)
         }</span>
 
-        <span class="cov4" title="196">return &amp;Reader{
+        <span class="cov4" title="201">return &amp;Reader{
                 file:         file,
                 dedupMmap:    dedupMmap,
                 dedupPath:    dedupPath,
@@ -8273,22 +8290,22 @@ func (r *Reader) LoadSourceFilesPread(timeout time.Duration) error <span class="
 }
 
 // Close releases all resources.
-func (r *Reader) Close() error <span class="cov3" title="191">{
-        if r.dedupMmap != nil </span><span class="cov3" title="191">{
+func (r *Reader) Close() error <span class="cov4" title="196">{
+        if r.dedupMmap != nil </span><span class="cov4" title="196">{
                 r.dedupMmap.Close()
         }</span>
-        <span class="cov3" title="191">for _, sf := range r.sourceFiles </span><span class="cov3" title="51">{
+        <span class="cov4" title="196">for _, sf := range r.sourceFiles </span><span class="cov3" title="51">{
                 if sf != nil </span><span class="cov3" title="49">{
                         sf.Close()
                 }</span>
         }
-        <span class="cov3" title="191">return nil</span>
+        <span class="cov4" title="196">return nil</span>
 }
 
 // initEntryAccess initializes direct mmap access to entries (no parsing into []Entry).
 // This is called lazily on first entry access.
-func (r *Reader) initEntryAccess() error <span class="cov6" title="22528">{
-        r.entriesOnce.Do(func() </span><span class="cov3" title="147">{
+func (r *Reader) initEntryAccess() error <span class="cov6" title="22538">{
+        r.entriesOnce.Do(func() </span><span class="cov3" title="152">{
                 // Calculate index start offset
                 r.indexStart = r.file.headerSize + r.calculateSourceFilesSize()
                 r.entryCount = int(r.file.Header.EntryCount)
@@ -8302,7 +8319,7 @@ func (r *Reader) initEntryAccess() error <span class="cov6" title="22528">{
                 }</span>
 
                 // Build block index for fast random access lookup
-                <span class="cov3" title="147">r.buildBlockIndex()
+                <span class="cov3" title="152">r.buildBlockIndex()
 
                 // V4/V6/V8/V9: parse range map section
                 if r.hasRangeMaps() </span><span class="cov2" title="24">{
@@ -8312,7 +8329,7 @@ func (r *Reader) initEntryAccess() error <span class="cov6" title="22528">{
                         }</span>
                 }
         })
-        <span class="cov6" title="22528">return r.entriesErr</span>
+        <span class="cov6" title="22538">return r.entriesErr</span>
 }
 
 // initRangeMaps parses the range map section from the mmap'd dedup file.
@@ -8345,12 +8362,12 @@ func (r *Reader) initRangeMaps() error <span class="cov2" title="24">{
 }
 
 // hasRangeMaps returns true if this dedup file uses range maps (V4/V6/V8/V9).
-func (r *Reader) hasRangeMaps() bool <span class="cov4" title="229">{
+func (r *Reader) hasRangeMaps() bool <span class="cov4" title="249">{
         switch r.file.Header.Version </span>{
         case VersionRangeMap, VersionRangeMapCreator, VersionRangeMapUsed, VersionLPCM24:<span class="cov3" title="37">
                 return true</span>
         }
-        <span class="cov3" title="192">return false</span>
+        <span class="cov4" title="212">return false</span>
 }
 
 // HasRangeMaps returns true if this dedup file uses V4/V6/V8/V9 range maps.
@@ -8362,12 +8379,12 @@ func (r *Reader) HasRangeMaps() bool <span class="cov1" title="1">{
 }</span>
 
 // HasSourceUsedFlags returns true if the dedup file has per-source-file Used flags (V7+).
-func (r *Reader) HasSourceUsedFlags() bool <span class="cov3" title="152">{
+func (r *Reader) HasSourceUsedFlags() bool <span class="cov3" title="157">{
         switch r.file.Header.Version </span>{
         case VersionUsed, VersionRangeMapUsed, VersionLPCM24:<span class="cov3" title="40">
                 return true</span>
         }
-        <span class="cov3" title="112">return false</span>
+        <span class="cov3" title="117">return false</span>
 }
 
 // buildBlockIndex creates a mapping from block numbers to entry indices.
@@ -8378,9 +8395,9 @@ func (r *Reader) HasSourceUsedFlags() bool <span class="cov3" title="152">{
 //
 // Algorithm: single pass over all entries, filling block slots as we go.
 // Time: O(entryCount + blockCount), Space: O(blockCount).
-func (r *Reader) buildBlockIndex() <span class="cov3" title="147">{
+func (r *Reader) buildBlockIndex() <span class="cov3" title="152">{
         originalSize := r.file.Header.OriginalSize
-        if originalSize &lt;= 0 || r.entryCount == 0 </span><span class="cov2" title="21">{
+        if originalSize &lt;= 0 || r.entryCount == 0 </span><span class="cov2" title="26">{
                 return
         }</span>
 
@@ -8412,12 +8429,12 @@ func (r *Reader) getEntry(idx int) (Entry, bool) <span class="cov8" title="12772
 
         // Check cache first (with lock)
         <span class="cov8" title="1277234">r.cacheMu.Lock()
-        if r.lastEntryValid &amp;&amp; r.lastEntryIdx == idx </span><span class="cov6" title="15483">{
+        if r.lastEntryValid &amp;&amp; r.lastEntryIdx == idx </span><span class="cov6" title="15448">{
                 entry := r.lastEntry
                 r.cacheMu.Unlock()
                 return entry, true
         }</span>
-        <span class="cov8" title="1261751">r.cacheMu.Unlock()
+        <span class="cov8" title="1261786">r.cacheMu.Unlock()
 
         // Parse entry from mmap using RawEntry (no lock needed - mmap is read-only)
         offset := r.indexStart + int64(idx)*EntrySize
@@ -8428,7 +8445,7 @@ func (r *Reader) getEntry(idx int) (Entry, bool) <span class="cov8" title="12772
 
         // Parse using RawEntry for portable unaligned access
         // Layout: MkvOffset(8) + Length(8) + Source(2) + SourceOffset(8) + ESFlags(1) + AudioSubStreamID(1) = 28
-        <span class="cov8" title="1261751">var raw RawEntry
+        <span class="cov8" title="1261786">var raw RawEntry
         copy(raw.MkvOffset[:], data[0:8])
         copy(raw.Length[:], data[8:16])
         copy(raw.Source[:], data[16:18])
@@ -8450,35 +8467,35 @@ func (r *Reader) getEntry(idx int) (Entry, bool) <span class="cov8" title="12772
 
 // getMkvOffset returns just the MkvOffset for entry at idx (for binary search).
 // This avoids full entry parsing when only the offset is needed.
-func (r *Reader) getMkvOffset(idx int) (int64, bool) <span class="cov10" title="7483406">{
+func (r *Reader) getMkvOffset(idx int) (int64, bool) <span class="cov10" title="7483681">{
         if idx &lt; 0 || idx &gt;= r.entryCount </span><span class="cov1" title="4">{
                 return 0, false
         }</span>
 
-        <span class="cov9" title="7483402">offset := r.indexStart + int64(idx)*EntrySize
+        <span class="cov9" title="7483677">offset := r.indexStart + int64(idx)*EntrySize
         data := r.dedupMmap.Slice(offset, 8) // Only read MkvOffset field (first 8 bytes)
         if len(data) &lt; 8 </span><span class="cov0" title="0">{
                 return 0, false
         }</span>
 
-        <span class="cov9" title="7483402">return int64(binary.LittleEndian.Uint64(data)), true</span>
+        <span class="cov9" title="7483677">return int64(binary.LittleEndian.Uint64(data)), true</span>
 }
 
 // getEntryLength returns just the Length for entry at idx (for binary search).
 // This avoids full entry parsing when only offset and length are needed.
-func (r *Reader) getEntryLength(idx int) (int64, bool) <span class="cov4" title="963">{
+func (r *Reader) getEntryLength(idx int) (int64, bool) <span class="cov5" title="1238">{
         if idx &lt; 0 || idx &gt;= r.entryCount </span><span class="cov1" title="4">{
                 return 0, false
         }</span>
 
         // Length is at offset 8 within each entry (after MkvOffset)
-        <span class="cov4" title="959">offset := r.indexStart + int64(idx)*EntrySize + 8
+        <span class="cov5" title="1234">offset := r.indexStart + int64(idx)*EntrySize + 8
         data := r.dedupMmap.Slice(offset, 8)
         if len(data) &lt; 8 </span><span class="cov0" title="0">{
                 return 0, false
         }</span>
 
-        <span class="cov4" title="959">return int64(binary.LittleEndian.Uint64(data)), true</span>
+        <span class="cov5" title="1234">return int64(binary.LittleEndian.Uint64(data)), true</span>
 }
 
 // OriginalSize returns the size of the original MKV file.
@@ -8492,7 +8509,7 @@ func (r *Reader) OriginalChecksum() uint64 <span class="cov1" title="2">{
 }</span>
 
 // SourceFiles returns the list of source files.
-func (r *Reader) SourceFiles() []SourceFile <span class="cov2" title="24">{
+func (r *Reader) SourceFiles() []SourceFile <span class="cov2" title="29">{
         return r.file.SourceFiles
 }</span>
 
@@ -8649,24 +8666,24 @@ func (r *Reader) findStartEntry(offset int64) int <span class="cov6" title="1561
         // Fast path: check if offset is within cached entry
         r.cacheMu.Lock()
         if r.lastEntryValid &amp;&amp; r.lastEntryIdx &gt;= 0 &amp;&amp; r.lastEntryIdx &lt; r.entryCount </span><span class="cov6" title="15580">{
-                if offset &gt;= r.lastEntry.MkvOffset &amp;&amp; offset &lt; r.lastEntry.MkvOffset+r.lastEntry.Length </span><span class="cov6" title="15459">{
+                if offset &gt;= r.lastEntry.MkvOffset &amp;&amp; offset &lt; r.lastEntry.MkvOffset+r.lastEntry.Length </span><span class="cov6" title="15413">{
                         idx := r.lastEntryIdx
                         r.cacheMu.Unlock()
                         return idx
                 }</span>
         }
-        <span class="cov3" title="157">r.cacheMu.Unlock()
+        <span class="cov4" title="203">r.cacheMu.Unlock()
 
         // Use block index to narrow binary search range
         var lo, hi int
-        if r.blockIndex != nil </span><span class="cov3" title="156">{
+        if r.blockIndex != nil </span><span class="cov4" title="202">{
                 blockNum := int(offset / blockSize)
                 if blockNum &gt;= len(r.blockIndex) </span><span class="cov0" title="0">{
                         blockNum = len(r.blockIndex) - 1
                 }</span>
-                <span class="cov3" title="156">lo = r.blockIndex[blockNum]
+                <span class="cov4" title="202">lo = r.blockIndex[blockNum]
 
-                if blockNum+1 &lt; len(r.blockIndex) </span><span class="cov3" title="147">{
+                if blockNum+1 &lt; len(r.blockIndex) </span><span class="cov3" title="193">{
                         hi = r.blockIndex[blockNum+1] + 1
                         if hi &gt; r.entryCount </span><span class="cov0" title="0">{
                                 hi = r.entryCount
@@ -8680,16 +8697,16 @@ func (r *Reader) findStartEntry(offset int64) int <span class="cov6" title="1561
         }</span>
 
         // Binary search within [lo, hi) for first entry whose range covers offset
-        <span class="cov3" title="157">return lo + sort.Search(hi-lo, func(i int) bool </span><span class="cov4" title="897">{
+        <span class="cov4" title="203">return lo + sort.Search(hi-lo, func(i int) bool </span><span class="cov5" title="1172">{
                 mkvOffset, ok := r.getMkvOffset(lo + i)
                 if !ok </span><span class="cov0" title="0">{
                         return true
                 }</span>
-                <span class="cov4" title="897">entryLen, ok := r.getEntryLength(lo + i)
+                <span class="cov5" title="1172">entryLen, ok := r.getEntryLength(lo + i)
                 if !ok </span><span class="cov0" title="0">{
                         return true
                 }</span>
-                <span class="cov4" title="897">return mkvOffset+entryLen &gt; offset</span>
+                <span class="cov5" title="1172">return mkvOffset+entryLen &gt; offset</span>
         })
 }
 
@@ -8883,7 +8900,7 @@ func (r *Reader) readSourceInto(fileIndex int, offset int64, dest []byte) error 
 }
 
 // parseHeaderOnly parses just the header and source files (not entries) for fast initialization.
-func parseHeaderOnly(r io.Reader) (*File, error) <span class="cov4" title="207">{
+func parseHeaderOnly(r io.Reader) (*File, error) <span class="cov4" title="212">{
         file := &amp;File{}
 
         // Read and verify magic
@@ -8891,19 +8908,19 @@ func parseHeaderOnly(r io.Reader) (*File, error) <span class="cov4" title="207">
         if _, err := io.ReadFull(r, magic); err != nil </span><span class="cov0" title="0">{
                 return nil, fmt.Errorf("read magic: %w", err)
         }</span>
-        <span class="cov4" title="207">if string(magic) != Magic </span><span class="cov1" title="3">{
+        <span class="cov4" title="212">if string(magic) != Magic </span><span class="cov1" title="3">{
                 return nil, fmt.Errorf("invalid magic: %s", magic)
         }</span>
-        <span class="cov4" title="204">copy(file.Header.Magic[:], magic)
+        <span class="cov4" title="209">copy(file.Header.Magic[:], magic)
 
         // Read version
         if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.Version); err != nil </span><span class="cov0" title="0">{
                 return nil, fmt.Errorf("read version: %w", err)
         }</span>
         // Support versions 3-9. Older versions must be recreated.
-        <span class="cov4" title="204">switch file.Header.Version </span>{
+        <span class="cov4" title="209">switch file.Header.Version </span>{
         case Version, VersionRangeMap, VersionCreator, VersionRangeMapCreator,
-                VersionUsed, VersionRangeMapUsed, VersionLPCM24:<span class="cov4" title="198"></span>
+                VersionUsed, VersionRangeMapUsed, VersionLPCM24:<span class="cov4" title="203"></span>
                 // OK
         case 1:<span class="cov1" title="2">
                 return nil, fmt.Errorf("unsupported version 1 (uses ES offsets); please recreate with 'mkvdup create'")</span>
@@ -8914,30 +8931,30 @@ func parseHeaderOnly(r io.Reader) (*File, error) <span class="cov4" title="207">
         }
 
         // Read flags
-        <span class="cov4" title="198">if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.Flags); err != nil </span><span class="cov1" title="2">{
+        <span class="cov4" title="203">if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.Flags); err != nil </span><span class="cov1" title="2">{
                 return nil, fmt.Errorf("read flags: %w", err)
         }</span>
 
         // Read original size
-        <span class="cov4" title="196">if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.OriginalSize); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="201">if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.OriginalSize); err != nil </span><span class="cov0" title="0">{
                 return nil, fmt.Errorf("read original size: %w", err)
         }</span>
 
         // Read original checksum
-        <span class="cov4" title="196">if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.OriginalChecksum); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="201">if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.OriginalChecksum); err != nil </span><span class="cov0" title="0">{
                 return nil, fmt.Errorf("read original checksum: %w", err)
         }</span>
 
         // Read source type
-        <span class="cov4" title="196">if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.SourceType); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="201">if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.SourceType); err != nil </span><span class="cov0" title="0">{
                 return nil, fmt.Errorf("read source type: %w", err)
         }</span>
 
         // Read uses ES offsets flag
-        <span class="cov4" title="196">if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.UsesESOffsets); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="201">if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.UsesESOffsets); err != nil </span><span class="cov0" title="0">{
                 return nil, fmt.Errorf("read uses ES offsets: %w", err)
         }</span>
-        <span class="cov4" title="196">file.UsesESOffsets = file.Header.UsesESOffsets == 1
+        <span class="cov4" title="201">file.UsesESOffsets = file.Header.UsesESOffsets == 1
 
         // Read source file count
         if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.SourceFileCount); err != nil </span><span class="cov0" title="0">{
@@ -8945,15 +8962,15 @@ func parseHeaderOnly(r io.Reader) (*File, error) <span class="cov4" title="207">
         }</span>
 
         // Read entry count
-        <span class="cov4" title="196">if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.EntryCount); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="201">if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.EntryCount); err != nil </span><span class="cov0" title="0">{
                 return nil, fmt.Errorf("read entry count: %w", err)
         }</span>
 
         // Read delta offset
-        <span class="cov4" title="196">if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.DeltaOffset); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="201">if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.DeltaOffset); err != nil </span><span class="cov0" title="0">{
                 return nil, fmt.Errorf("read delta offset: %w", err)
         }</span>
-        <span class="cov4" title="196">file.DeltaOffset = file.Header.DeltaOffset
+        <span class="cov4" title="201">file.DeltaOffset = file.Header.DeltaOffset
 
         // Read delta size
         if err := binary.Read(r, binary.LittleEndian, &amp;file.Header.DeltaSize); err != nil </span><span class="cov0" title="0">{
@@ -8961,7 +8978,7 @@ func parseHeaderOnly(r io.Reader) (*File, error) <span class="cov4" title="207">
         }</span>
 
         // Read creator version string (V5/V6 only)
-        <span class="cov4" title="196">file.headerSize = int64(HeaderSize)
+        <span class="cov4" title="201">file.headerSize = int64(HeaderSize)
         if file.Header.Version &gt;= VersionCreator </span><span class="cov3" title="39">{
                 var versionLen uint16
                 if err := binary.Read(r, binary.LittleEndian, &amp;versionLen); err != nil </span><span class="cov0" title="0">{
@@ -8981,29 +8998,29 @@ func parseHeaderOnly(r io.Reader) (*File, error) <span class="cov4" title="207">
         }
 
         // Read source files
-        <span class="cov4" title="196">file.SourceFiles = make([]SourceFile, file.Header.SourceFileCount)
-        for i := range file.SourceFiles </span><span class="cov3" title="189">{
+        <span class="cov4" title="201">file.SourceFiles = make([]SourceFile, file.Header.SourceFileCount)
+        for i := range file.SourceFiles </span><span class="cov4" title="204">{
                 var pathLen uint16
                 if err := binary.Read(r, binary.LittleEndian, &amp;pathLen); err != nil </span><span class="cov0" title="0">{
                         return nil, fmt.Errorf("read path length: %w", err)
                 }</span>
 
-                <span class="cov3" title="189">path := make([]byte, pathLen)
+                <span class="cov4" title="204">path := make([]byte, pathLen)
                 if _, err := io.ReadFull(r, path); err != nil </span><span class="cov0" title="0">{
                         return nil, fmt.Errorf("read path: %w", err)
                 }</span>
-                <span class="cov3" title="189">file.SourceFiles[i].RelativePath = string(path)
+                <span class="cov4" title="204">file.SourceFiles[i].RelativePath = string(path)
 
                 if err := binary.Read(r, binary.LittleEndian, &amp;file.SourceFiles[i].Size); err != nil </span><span class="cov0" title="0">{
                         return nil, fmt.Errorf("read file size: %w", err)
                 }</span>
 
-                <span class="cov3" title="189">if err := binary.Read(r, binary.LittleEndian, &amp;file.SourceFiles[i].Checksum); err != nil </span><span class="cov0" title="0">{
+                <span class="cov4" title="204">if err := binary.Read(r, binary.LittleEndian, &amp;file.SourceFiles[i].Checksum); err != nil </span><span class="cov0" title="0">{
                         return nil, fmt.Errorf("read file checksum: %w", err)
                 }</span>
 
                 // V7-V9: read used flag
-                <span class="cov3" title="189">if file.Header.Version == VersionUsed || file.Header.Version == VersionRangeMapUsed || file.Header.Version == VersionLPCM24 </span><span class="cov3" title="58">{
+                <span class="cov4" title="204">if file.Header.Version == VersionUsed || file.Header.Version == VersionRangeMapUsed || file.Header.Version == VersionLPCM24 </span><span class="cov3" title="58">{
                         var used uint8
                         if err := binary.Read(r, binary.LittleEndian, &amp;used); err != nil </span><span class="cov0" title="0">{
                                 return nil, fmt.Errorf("read file used flag: %w", err)
@@ -9013,22 +9030,22 @@ func parseHeaderOnly(r io.Reader) (*File, error) <span class="cov4" title="207">
         }
 
         // Entries are accessed directly from mmap via Reader.getEntry()
-        <span class="cov4" title="196">return file, nil</span>
+        <span class="cov4" title="201">return file, nil</span>
 }
 
 // VerifyIntegrity verifies the dedup file checksums.
-func (r *Reader) VerifyIntegrity() error <span class="cov2" title="29">{
+func (r *Reader) VerifyIntegrity() error <span class="cov3" title="34">{
         // Initialize entry access to get entryCount
         if err := r.initEntryAccess(); err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("init entry access: %w", err)
         }</span>
 
-        <span class="cov2" title="29">footerSz := int64(FooterSize)
+        <span class="cov3" title="34">footerSz := int64(FooterSize)
         if r.hasRangeMaps() </span><span class="cov1" title="4">{
                 footerSz = int64(FooterV4Size)
         }</span>
 
-        <span class="cov2" title="29">fileSize := r.dedupMmap.Size()
+        <span class="cov3" title="34">fileSize := r.dedupMmap.Size()
 
         // Read footer from mmap
         footerOffset := fileSize - footerSz
@@ -9037,7 +9054,7 @@ func (r *Reader) VerifyIntegrity() error <span class="cov2" title="29">{
                 return fmt.Errorf("footer slice out of range")
         }</span>
 
-        <span class="cov2" title="29">var footer Footer
+        <span class="cov3" title="34">var footer Footer
         off := 0
         footer.IndexChecksum = binary.LittleEndian.Uint64(footerData[off : off+8])
         off += 8
@@ -9047,31 +9064,31 @@ func (r *Reader) VerifyIntegrity() error <span class="cov2" title="29">{
                 footer.RangeMapChecksum = binary.LittleEndian.Uint64(footerData[off : off+8])
                 off += 8
         }</span>
-        <span class="cov2" title="29">if string(footerData[off:off+MagicSize]) != Magic </span><span class="cov1" title="4">{
+        <span class="cov3" title="34">if string(footerData[off:off+MagicSize]) != Magic </span><span class="cov1" title="4">{
                 return fmt.Errorf("invalid footer magic")
         }</span>
 
         // Calculate and verify index checksum (zero-copy)
-        <span class="cov2" title="25">indexSize := int(int64(r.entryCount) * EntrySize)
+        <span class="cov2" title="30">indexSize := int(int64(r.entryCount) * EntrySize)
         indexData := r.dedupMmap.Slice(r.indexStart, indexSize)
         if indexData == nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("read index for checksum: slice out of range")
         }</span>
-        <span class="cov2" title="25">if xxhash.Sum64(indexData) != footer.IndexChecksum </span><span class="cov0" title="0">{
+        <span class="cov2" title="30">if xxhash.Sum64(indexData) != footer.IndexChecksum </span><span class="cov0" title="0">{
                 return fmt.Errorf("index checksum mismatch")
         }</span>
 
         // Calculate and verify delta checksum (zero-copy)
-        <span class="cov2" title="25">deltaData := r.dedupMmap.Slice(r.file.DeltaOffset, int(r.file.Header.DeltaSize))
+        <span class="cov2" title="30">deltaData := r.dedupMmap.Slice(r.file.DeltaOffset, int(r.file.Header.DeltaSize))
         if deltaData == nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("read delta for checksum: slice out of range")
         }</span>
-        <span class="cov2" title="25">if xxhash.Sum64(deltaData) != footer.DeltaChecksum </span><span class="cov1" title="2">{
+        <span class="cov2" title="30">if xxhash.Sum64(deltaData) != footer.DeltaChecksum </span><span class="cov1" title="2">{
                 return fmt.Errorf("delta checksum mismatch")
         }</span>
 
         // V4/V6: verify range map checksum
-        <span class="cov2" title="23">if r.hasRangeMaps() </span><span class="cov1" title="4">{
+        <span class="cov2" title="28">if r.hasRangeMaps() </span><span class="cov1" title="4">{
                 rangeMapOffset := r.file.DeltaOffset + r.file.Header.DeltaSize
                 rangeMapSize := int(footerOffset - rangeMapOffset)
                 if rangeMapSize &gt; 0 </span><span class="cov1" title="4">{
@@ -9085,19 +9102,19 @@ func (r *Reader) VerifyIntegrity() error <span class="cov2" title="29">{
                 }
         }
 
-        <span class="cov2" title="23">return nil</span>
+        <span class="cov2" title="28">return nil</span>
 }
 
-func (r *Reader) calculateSourceFilesSize() int64 <span class="cov3" title="147">{
+func (r *Reader) calculateSourceFilesSize() int64 <span class="cov3" title="152">{
         var size int64
         hasUsed := r.HasSourceUsedFlags()
-        for _, sf := range r.file.SourceFiles </span><span class="cov3" title="138">{
+        for _, sf := range r.file.SourceFiles </span><span class="cov3" title="153">{
                 size += 2 + int64(len(sf.RelativePath)) + 8 + 8
                 if hasUsed </span><span class="cov3" title="56">{
                         size += 1
                 }</span>
         }
-        <span class="cov3" title="147">return size</span>
+        <span class="cov3" title="152">return size</span>
 }
 
 // Info returns a summary of the dedup file.
@@ -9170,12 +9187,12 @@ type Writer struct {
 }
 
 // NewWriter creates a new dedup file writer.
-func NewWriter(path string) (*Writer, error) <span class="cov4" title="123">{
+func NewWriter(path string) (*Writer, error) <span class="cov4" title="128">{
         f, err := os.Create(path)
         if err != nil </span><span class="cov1" title="2">{
                 return nil, fmt.Errorf("create file: %w", err)
         }</span>
-        <span class="cov4" title="121">return &amp;Writer{file: f}, nil</span>
+        <span class="cov4" title="126">return &amp;Writer{file: f}, nil</span>
 }
 
 // SetCreatorVersion sets the version string to embed in the file.
@@ -9188,7 +9205,7 @@ func (w *Writer) SetCreatorVersion(v string) <span class="cov3" title="25">{
 }
 
 // SetHeader sets the header information.
-func (w *Writer) SetHeader(originalSize int64, originalChecksum uint64, sourceType source.Type) <span class="cov4" title="117">{
+func (w *Writer) SetHeader(originalSize int64, originalChecksum uint64, sourceType source.Type) <span class="cov4" title="122">{
         copy(w.header.Magic[:], Magic)
         w.header.Version = Version // Default V3; upgraded to V7/V8 in resolveVersion()
         w.header.Flags = 0
@@ -9199,18 +9216,18 @@ func (w *Writer) SetHeader(originalSize int64, originalChecksum uint64, sourceTy
         switch sourceType </span>{
         case source.TypeDVD:<span class="cov4" title="106">
                 w.header.SourceType = SourceTypeDVD</span>
-        case source.TypeBluray:<span class="cov2" title="11">
+        case source.TypeBluray:<span class="cov2" title="16">
                 w.header.SourceType = SourceTypeBluray</span>
         }
 }
 
 // SetSourceFiles sets the source file list.
-func (w *Writer) SetSourceFiles(files []source.File) <span class="cov3" title="81">{
+func (w *Writer) SetSourceFiles(files []source.File) <span class="cov4" title="86">{
         w.sourceFiles = make([]SourceFile, len(files))
-        for i, sf := range files </span><span class="cov4" title="101">{
+        for i, sf := range files </span><span class="cov4" title="116">{
                 w.sourceFiles[i] = ToSourceFile(sf)
         }</span>
-        <span class="cov3" title="81">w.header.SourceFileCount = uint16(len(files))</span>
+        <span class="cov4" title="86">w.header.SourceFileCount = uint16(len(files))</span>
 }
 
 // SetRangeMaps sets the range map data for V4 format.
@@ -9224,7 +9241,7 @@ func (w *Writer) SetRangeMaps(rangeMaps []RangeMapData) <span class="cov2" title
 }</span>
 
 // resolveVersion sets the final file version based on configured features.
-func (w *Writer) resolveVersion() error <span class="cov4" title="115">{
+func (w *Writer) resolveVersion() error <span class="cov4" title="120">{
         for _, e := range w.entries </span><span class="cov9" title="556944">{
                 if e.IsLPCM24 </span><span class="cov1" title="1">{
                         if w.rangeMaps == nil || w.creatorVersion == "" </span><span class="cov0" title="0">{
@@ -9234,28 +9251,28 @@ func (w *Writer) resolveVersion() error <span class="cov4" title="115">{
                         return nil</span>
                 }
         }
-        <span class="cov4" title="114">if w.rangeMaps != nil </span><span class="cov2" title="14">{
+        <span class="cov4" title="119">if w.rangeMaps != nil </span><span class="cov2" title="14">{
                 if w.creatorVersion != "" </span><span class="cov2" title="10">{
                         w.header.Version = VersionRangeMapUsed // V8
                 }</span> else<span class="cov1" title="4"> {
                         w.header.Version = VersionRangeMap // V4
                 }</span>
-        } else<span class="cov4" title="100"> {
+        } else<span class="cov4" title="105"> {
                 if w.creatorVersion != "" </span><span class="cov2" title="14">{
                         w.header.Version = VersionUsed // V7
-                }</span> else<span class="cov4" title="86"> {
+                }</span> else<span class="cov4" title="91"> {
                         w.header.Version = Version // V3
                 }</span>
         }
-        <span class="cov4" title="114">return nil</span>
+        <span class="cov4" title="119">return nil</span>
 }
 
 // computeUsedFlags scans entries and marks which source files are referenced.
-func (w *Writer) computeUsedFlags() <span class="cov4" title="115">{
-        for i := range w.sourceFiles </span><span class="cov4" title="101">{
+func (w *Writer) computeUsedFlags() <span class="cov4" title="120">{
+        for i := range w.sourceFiles </span><span class="cov4" title="116">{
                 w.sourceFiles[i].Used = false
         }</span>
-        <span class="cov4" title="115">for _, e := range w.entries </span><span class="cov10" title="558606">{
+        <span class="cov4" title="120">for _, e := range w.entries </span><span class="cov10" title="558606">{
                 if e.Source &gt; 0 </span><span class="cov9" title="482288">{
                         idx := int(e.Source - 1)
                         if idx &lt; len(w.sourceFiles) </span><span class="cov9" title="478272">{
@@ -9283,7 +9300,7 @@ func (w *Writer) EncodeRangeMaps() (int64, error) <span class="cov2" title="11">
 // SetMatchResult sets the match result (entries and delta).
 // If esConverters is provided and non-empty, ES-offset entries will be converted
 // to raw-offset entries, potentially splitting entries that span multiple ranges.
-func (w *Writer) SetMatchResult(result *matcher.Result, esConverters []source.ESRangeConverter) error <span class="cov4" title="117">{
+func (w *Writer) SetMatchResult(result *matcher.Result, esConverters []source.ESRangeConverter) error <span class="cov4" title="122">{
         // Convert matcher entries to dedup entries
         entries := make([]Entry, len(result.Entries))
         for i, e := range result.Entries </span><span class="cov9" title="156986">{
@@ -9292,7 +9309,7 @@ func (w *Writer) SetMatchResult(result *matcher.Result, esConverters []source.ES
 
         // Convert ES offsets to raw offsets if we have converters.
         // Skip conversion for V4 (range maps handle the mapping at read time).
-        <span class="cov4" title="117">if len(esConverters) &gt; 0 &amp;&amp; w.rangeMaps == nil </span><span class="cov2" title="7">{
+        <span class="cov4" title="122">if len(esConverters) &gt; 0 &amp;&amp; w.rangeMaps == nil </span><span class="cov2" title="7">{
                 var err error
                 entries, err = w.convertESToRawOffsets(entries, esConverters)
                 if err != nil </span><span class="cov1" title="2">{
@@ -9300,17 +9317,17 @@ func (w *Writer) SetMatchResult(result *matcher.Result, esConverters []source.ES
                 }</span>
         }
 
-        <span class="cov4" title="115">w.entries = entries
+        <span class="cov4" title="120">w.entries = entries
         w.header.EntryCount = uint64(len(w.entries))
 
         if result.DeltaFile != nil </span><span class="cov2" title="12">{
                 w.deltaFile = result.DeltaFile
                 w.header.DeltaSize = result.DeltaFile.Size()
-        }</span> else<span class="cov4" title="103"> {
+        }</span> else<span class="cov4" title="108"> {
                 w.deltaData = result.DeltaData
                 w.header.DeltaSize = int64(len(result.DeltaData))
         }</span>
-        <span class="cov4" title="115">return nil</span>
+        <span class="cov4" title="120">return nil</span>
 }
 
 // convertESToRawOffsets converts ES-offset entries to raw-offset entries.
@@ -9371,12 +9388,12 @@ func (w *Writer) convertESToRawOffsets(entries []Entry, esConverters []source.ES
 type WriteProgressFunc func(written, total int64)
 
 // Write writes the dedup file.
-func (w *Writer) Write() error <span class="cov4" title="102">{
+func (w *Writer) Write() error <span class="cov4" title="107">{
         return w.WriteWithProgress(nil)
 }</span>
 
 // WriteWithProgress writes the dedup file with progress reporting.
-func (w *Writer) WriteWithProgress(progress WriteProgressFunc) error <span class="cov4" title="115">{
+func (w *Writer) WriteWithProgress(progress WriteProgressFunc) error <span class="cov4" title="120">{
         // Scan entries to compute per-source Used flags, then determine file version.
         w.computeUsedFlags()
         if err := w.resolveVersion(); err != nil </span><span class="cov0" title="0">{
@@ -9385,7 +9402,7 @@ func (w *Writer) WriteWithProgress(progress WriteProgressFunc) error <span class
 
         // Use pre-encoded range maps if available (from EncodeRangeMaps),
         // otherwise encode now.
-        <span class="cov4" title="115">rangeMapBuf := w.rangeMapBuf
+        <span class="cov4" title="120">rangeMapBuf := w.rangeMapBuf
         if rangeMapBuf == nil &amp;&amp; w.rangeMaps != nil </span><span class="cov1" title="4">{
                 var err error
                 rangeMapBuf, err = encodeRangeMapSection(w.rangeMaps)
@@ -9395,7 +9412,7 @@ func (w *Writer) WriteWithProgress(progress WriteProgressFunc) error <span class
         }
 
         // Calculate offsets and total size
-        <span class="cov4" title="115">sourceFilesSize := w.calculateSourceFilesSize()
+        <span class="cov4" title="120">sourceFilesSize := w.calculateSourceFilesSize()
         cvSize := creatorVersionSize(w.creatorVersion)
         indexSize := int64(len(w.entries)) * EntrySize
         deltaOffset := int64(HeaderSize) + cvSize + sourceFilesSize + indexSize
@@ -9406,20 +9423,20 @@ func (w *Writer) WriteWithProgress(progress WriteProgressFunc) error <span class
                 footerSize = FooterV4Size
         }</span>
 
-        <span class="cov4" title="115">totalSize := deltaOffset + w.header.DeltaSize + int64(len(rangeMapBuf)) + footerSize
+        <span class="cov4" title="120">totalSize := deltaOffset + w.header.DeltaSize + int64(len(rangeMapBuf)) + footerSize
         var written int64
 
         // Write header (includes creator version for V5/V6)
         if err := w.writeHeader(); err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("write header: %w", err)
         }</span>
-        <span class="cov4" title="115">written += int64(HeaderSize) + cvSize
+        <span class="cov4" title="120">written += int64(HeaderSize) + cvSize
 
         // Write source files section
         if err := w.writeSourceFiles(); err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("write source files: %w", err)
         }</span>
-        <span class="cov4" title="115">written += sourceFilesSize
+        <span class="cov4" title="120">written += sourceFilesSize
 
         // Write index entries and calculate checksum
         indexChecksum, err := w.writeEntriesWithProgress(progress, &amp;written, totalSize)
@@ -9428,13 +9445,13 @@ func (w *Writer) WriteWithProgress(progress WriteProgressFunc) error <span class
         }</span>
 
         // Write delta data and calculate checksum
-        <span class="cov4" title="115">deltaChecksum, err := w.writeDeltaWithProgress(progress, &amp;written, totalSize)
+        <span class="cov4" title="120">deltaChecksum, err := w.writeDeltaWithProgress(progress, &amp;written, totalSize)
         if err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("write delta: %w", err)
         }</span>
 
         // Write range map section (V4 only)
-        <span class="cov4" title="115">var rangeMapChecksum uint64
+        <span class="cov4" title="120">var rangeMapChecksum uint64
         if rangeMapBuf != nil </span><span class="cov2" title="15">{
                 rangeMapChecksum, err = writeRangeMapSection(w.file, rangeMapBuf)
                 if err != nil </span><span class="cov0" title="0">{
@@ -9447,96 +9464,96 @@ func (w *Writer) WriteWithProgress(progress WriteProgressFunc) error <span class
         }
 
         // Write footer
-        <span class="cov4" title="115">if err := w.writeFooter(indexChecksum, deltaChecksum, rangeMapChecksum); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="120">if err := w.writeFooter(indexChecksum, deltaChecksum, rangeMapChecksum); err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("write footer: %w", err)
         }</span>
 
-        <span class="cov4" title="115">if progress != nil </span><span class="cov2" title="13">{
+        <span class="cov4" title="120">if progress != nil </span><span class="cov2" title="13">{
                 progress(totalSize, totalSize)
         }</span>
 
-        <span class="cov4" title="115">return nil</span>
+        <span class="cov4" title="120">return nil</span>
 }
 
 // Close closes the writer.
-func (w *Writer) Close() error <span class="cov4" title="123">{
-        if w.file != nil </span><span class="cov4" title="123">{
+func (w *Writer) Close() error <span class="cov4" title="128">{
+        if w.file != nil </span><span class="cov4" title="128">{
                 return w.file.Close()
         }</span>
         <span class="cov0" title="0">return nil</span>
 }
 
-func (w *Writer) calculateSourceFilesSize() int64 <span class="cov4" title="115">{
+func (w *Writer) calculateSourceFilesSize() int64 <span class="cov4" title="120">{
         var size int64
         hasUsed := w.header.Version == VersionUsed || w.header.Version == VersionRangeMapUsed || w.header.Version == VersionLPCM24
-        for _, sf := range w.sourceFiles </span><span class="cov4" title="101">{
+        for _, sf := range w.sourceFiles </span><span class="cov4" title="116">{
                 // PathLen (2) + Path (variable) + Size (8) + Checksum (8) [+ Used (1)]
                 size += 2 + int64(len(sf.RelativePath)) + 8 + 8
                 if hasUsed </span><span class="cov3" title="33">{
                         size += 1
                 }</span>
         }
-        <span class="cov4" title="115">return size</span>
+        <span class="cov4" title="120">return size</span>
 }
 
-func (w *Writer) writeHeader() error <span class="cov4" title="115">{
+func (w *Writer) writeHeader() error <span class="cov4" title="120">{
         // Write magic
         if _, err := w.file.Write([]byte(Magic)); err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
         // Write version
-        <span class="cov4" title="115">if err := binary.Write(w.file, binary.LittleEndian, w.header.Version); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="120">if err := binary.Write(w.file, binary.LittleEndian, w.header.Version); err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
         // Write flags
-        <span class="cov4" title="115">if err := binary.Write(w.file, binary.LittleEndian, w.header.Flags); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="120">if err := binary.Write(w.file, binary.LittleEndian, w.header.Flags); err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
         // Write original size
-        <span class="cov4" title="115">if err := binary.Write(w.file, binary.LittleEndian, w.header.OriginalSize); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="120">if err := binary.Write(w.file, binary.LittleEndian, w.header.OriginalSize); err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
         // Write original checksum
-        <span class="cov4" title="115">if err := binary.Write(w.file, binary.LittleEndian, w.header.OriginalChecksum); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="120">if err := binary.Write(w.file, binary.LittleEndian, w.header.OriginalChecksum); err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
         // Write source type
-        <span class="cov4" title="115">if err := binary.Write(w.file, binary.LittleEndian, w.header.SourceType); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="120">if err := binary.Write(w.file, binary.LittleEndian, w.header.SourceType); err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
         // Write uses ES offsets flag
-        <span class="cov4" title="115">if err := binary.Write(w.file, binary.LittleEndian, w.header.UsesESOffsets); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="120">if err := binary.Write(w.file, binary.LittleEndian, w.header.UsesESOffsets); err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
         // Write source file count
-        <span class="cov4" title="115">if err := binary.Write(w.file, binary.LittleEndian, w.header.SourceFileCount); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="120">if err := binary.Write(w.file, binary.LittleEndian, w.header.SourceFileCount); err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
         // Write entry count
-        <span class="cov4" title="115">if err := binary.Write(w.file, binary.LittleEndian, w.header.EntryCount); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="120">if err := binary.Write(w.file, binary.LittleEndian, w.header.EntryCount); err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
         // Write delta offset
-        <span class="cov4" title="115">if err := binary.Write(w.file, binary.LittleEndian, w.header.DeltaOffset); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="120">if err := binary.Write(w.file, binary.LittleEndian, w.header.DeltaOffset); err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
         // Write delta size
-        <span class="cov4" title="115">if err := binary.Write(w.file, binary.LittleEndian, w.header.DeltaSize); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="120">if err := binary.Write(w.file, binary.LittleEndian, w.header.DeltaSize); err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
         // Write creator version string (V5/V6)
-        <span class="cov4" title="115">if w.creatorVersion != "" </span><span class="cov3" title="25">{
+        <span class="cov4" title="120">if w.creatorVersion != "" </span><span class="cov3" title="25">{
                 versionLen := uint16(len(w.creatorVersion))
                 if err := binary.Write(w.file, binary.LittleEndian, versionLen); err != nil </span><span class="cov0" title="0">{
                         return err
@@ -9546,12 +9563,12 @@ func (w *Writer) writeHeader() error <span class="cov4" title="115">{
                 }</span>
         }
 
-        <span class="cov4" title="115">return nil</span>
+        <span class="cov4" title="120">return nil</span>
 }
 
-func (w *Writer) writeSourceFiles() error <span class="cov4" title="115">{
+func (w *Writer) writeSourceFiles() error <span class="cov4" title="120">{
         hasUsed := w.header.Version == VersionUsed || w.header.Version == VersionRangeMapUsed || w.header.Version == VersionLPCM24
-        for _, sf := range w.sourceFiles </span><span class="cov4" title="101">{
+        for _, sf := range w.sourceFiles </span><span class="cov4" title="116">{
                 // Write path length
                 pathLen := uint16(len(sf.RelativePath))
                 if err := binary.Write(w.file, binary.LittleEndian, pathLen); err != nil </span><span class="cov0" title="0">{
@@ -9559,22 +9576,22 @@ func (w *Writer) writeSourceFiles() error <span class="cov4" title="115">{
                 }</span>
 
                 // Write path
-                <span class="cov4" title="101">if _, err := w.file.Write([]byte(sf.RelativePath)); err != nil </span><span class="cov0" title="0">{
+                <span class="cov4" title="116">if _, err := w.file.Write([]byte(sf.RelativePath)); err != nil </span><span class="cov0" title="0">{
                         return err
                 }</span>
 
                 // Write size
-                <span class="cov4" title="101">if err := binary.Write(w.file, binary.LittleEndian, sf.Size); err != nil </span><span class="cov0" title="0">{
+                <span class="cov4" title="116">if err := binary.Write(w.file, binary.LittleEndian, sf.Size); err != nil </span><span class="cov0" title="0">{
                         return err
                 }</span>
 
                 // Write checksum
-                <span class="cov4" title="101">if err := binary.Write(w.file, binary.LittleEndian, sf.Checksum); err != nil </span><span class="cov0" title="0">{
+                <span class="cov4" title="116">if err := binary.Write(w.file, binary.LittleEndian, sf.Checksum); err != nil </span><span class="cov0" title="0">{
                         return err
                 }</span>
 
                 // Write used flag (V7/V8)
-                <span class="cov4" title="101">if hasUsed </span><span class="cov3" title="33">{
+                <span class="cov4" title="116">if hasUsed </span><span class="cov3" title="33">{
                         var used uint8
                         if sf.Used </span><span class="cov3" title="29">{
                                 used = 1
@@ -9584,10 +9601,10 @@ func (w *Writer) writeSourceFiles() error <span class="cov4" title="115">{
                         }</span>
                 }
         }
-        <span class="cov4" title="115">return nil</span>
+        <span class="cov4" title="120">return nil</span>
 }
 
-func (w *Writer) writeEntriesWithProgress(progress WriteProgressFunc, written *int64, total int64) (uint64, error) <span class="cov4" title="115">{
+func (w *Writer) writeEntriesWithProgress(progress WriteProgressFunc, written *int64, total int64) (uint64, error) <span class="cov4" title="120">{
         hasher := xxhash.New()
         // Use buffered writer to batch syscalls (64KB buffer)
         bufWriter := bufio.NewWriterSize(w.file, 64*1024)
@@ -9638,14 +9655,14 @@ func (w *Writer) writeEntriesWithProgress(progress WriteProgressFunc, written *i
         }
 
         // Flush buffered writer
-        <span class="cov4" title="115">if err := bufWriter.Flush(); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="120">if err := bufWriter.Flush(); err != nil </span><span class="cov0" title="0">{
                 return 0, err
         }</span>
 
-        <span class="cov4" title="115">return hasher.Sum64(), nil</span>
+        <span class="cov4" title="120">return hasher.Sum64(), nil</span>
 }
 
-func (w *Writer) writeDeltaWithProgress(progress WriteProgressFunc, written *int64, total int64) (uint64, error) <span class="cov4" title="115">{
+func (w *Writer) writeDeltaWithProgress(progress WriteProgressFunc, written *int64, total int64) (uint64, error) <span class="cov4" title="120">{
         hasher := xxhash.New()
         const chunkSize = 64 * 1024 // 64KB chunks
         lastProgress := 0
@@ -9683,20 +9700,20 @@ func (w *Writer) writeDeltaWithProgress(progress WriteProgressFunc, written *int
                                 return 0, err
                         }</span>
                 }
-        } else<span class="cov4" title="103"> {
+        } else<span class="cov4" title="108"> {
                 // In-memory path (for tests / small files)
                 data := w.deltaData
-                for len(data) &gt; 0 </span><span class="cov5" title="465">{
+                for len(data) &gt; 0 </span><span class="cov5" title="470">{
                         chunk := data
                         if len(chunk) &gt; chunkSize </span><span class="cov5" title="376">{
                                 chunk = data[:chunkSize]
                         }</span>
-                        <span class="cov5" title="465">data = data[len(chunk):]
+                        <span class="cov5" title="470">data = data[len(chunk):]
 
                         if _, err := w.file.Write(chunk); err != nil </span><span class="cov0" title="0">{
                                 return 0, err
                         }</span>
-                        <span class="cov5" title="465">hasher.Write(chunk)
+                        <span class="cov5" title="470">hasher.Write(chunk)
                         *written += int64(len(chunk))
 
                         if progress != nil &amp;&amp; w.header.DeltaSize &gt; 0 </span><span class="cov1" title="2">{
@@ -9709,33 +9726,33 @@ func (w *Writer) writeDeltaWithProgress(progress WriteProgressFunc, written *int
                 }
         }
 
-        <span class="cov4" title="115">return hasher.Sum64(), nil</span>
+        <span class="cov4" title="120">return hasher.Sum64(), nil</span>
 }
 
-func (w *Writer) writeFooter(indexChecksum, deltaChecksum, rangeMapChecksum uint64) error <span class="cov4" title="115">{
+func (w *Writer) writeFooter(indexChecksum, deltaChecksum, rangeMapChecksum uint64) error <span class="cov4" title="120">{
         // Write index checksum
         if err := binary.Write(w.file, binary.LittleEndian, indexChecksum); err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
         // Write delta checksum
-        <span class="cov4" title="115">if err := binary.Write(w.file, binary.LittleEndian, deltaChecksum); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="120">if err := binary.Write(w.file, binary.LittleEndian, deltaChecksum); err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
         // Write range map checksum (V4 only)
-        <span class="cov4" title="115">if w.rangeMaps != nil </span><span class="cov2" title="15">{
+        <span class="cov4" title="120">if w.rangeMaps != nil </span><span class="cov2" title="15">{
                 if err := binary.Write(w.file, binary.LittleEndian, rangeMapChecksum); err != nil </span><span class="cov0" title="0">{
                         return err
                 }</span>
         }
 
         // Write magic
-        <span class="cov4" title="115">if _, err := w.file.Write([]byte(Magic)); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="120">if _, err := w.file.Write([]byte(Magic)); err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
-        <span class="cov4" title="115">return nil</span>
+        <span class="cov4" title="120">return nil</span>
 }
 </pre>
 		
@@ -10070,31 +10087,31 @@ func (cw *ConfigWatcher) eventLoop() <span class="cov6" title="10">{
         }</span>
         <span class="cov6" title="10">defer debounceTimer.Stop()
 
-        for </span><span class="cov10" title="48">{
+        for </span><span class="cov10" title="47">{
                 select </span>{
-                case event, ok := &lt;-cw.watcher.Events:<span class="cov8" title="30">
+                case event, ok := &lt;-cw.watcher.Events:<span class="cov8" title="29">
                         if !ok </span><span class="cov0" title="0">{
                                 return
                         }</span>
-                        <span class="cov8" title="30">if event.Op&amp;(fsnotify.Write|fsnotify.Create|fsnotify.Rename|fsnotify.Remove) == 0 </span><span class="cov0" title="0">{
+                        <span class="cov8" title="29">if event.Op&amp;(fsnotify.Write|fsnotify.Create|fsnotify.Rename|fsnotify.Remove) == 0 </span><span class="cov0" title="0">{
                                 continue</span>
                         }
                         // Check if this event is for a tracked config file.
-                        <span class="cov8" title="30">cw.mu.Lock()
+                        <span class="cov8" title="29">cw.mu.Lock()
                         tracked := cw.configFiles[event.Name]
                         cw.mu.Unlock()
-                        if !tracked </span><span class="cov4" title="4">{
+                        if !tracked </span><span class="cov4" title="5">{
                                 continue</span>
                         }
                         // Reset debounce timer — drain channel if Stop reports
                         // the timer already fired to prevent a stale tick.
-                        <span class="cov8" title="26">if !debounceTimer.Stop() </span><span class="cov5" title="8">{
+                        <span class="cov8" title="24">if !debounceTimer.Stop() </span><span class="cov5" title="8">{
                                 select </span>{
                                 case &lt;-debounceTimer.C:<span class="cov0" title="0"></span>
                                 default:<span class="cov5" title="8"></span>
                                 }
                         }
-                        <span class="cov8" title="26">debounceTimer.Reset(configDebounceDelay)</span>
+                        <span class="cov8" title="24">debounceTimer.Reset(configDebounceDelay)</span>
 
                 case &lt;-debounceTimer.C:<span class="cov5" title="8">
                         // Guard against select choosing the timer case when stopCh
@@ -10256,8 +10273,8 @@ type MKVFile struct {
 
 // statMtime returns the mtime of the file at path, or fsStartTime if it cannot
 // be stat'd (a stable fallback so timestamps don't flap on transient errors).
-func statMtime(path string) time.Time <span class="cov10" title="107946">{
-        if info, err := os.Stat(path); err == nil </span><span class="cov9" title="107920">{
+func statMtime(path string) time.Time <span class="cov10" title="60841">{
+        if info, err := os.Stat(path); err == nil </span><span class="cov9" title="60815">{
                 return info.ModTime()
         }</span>
         <span class="cov3" title="26">return fsStartTime</span>
@@ -10265,9 +10282,9 @@ func statMtime(path string) time.Time <span class="cov10" title="107946">{
 
 // DerivedMtime returns the virtual file's modification time, derived from the
 // dedup file's mtime. The value is computed lazily on first call and cached.
-func (f *MKVFile) DerivedMtime() time.Time <span class="cov8" title="25140">{
+func (f *MKVFile) DerivedMtime() time.Time <span class="cov9" title="25140">{
         f.mu.RLock()
-        if f.derivedSet </span><span class="cov8" title="25089">{
+        if f.derivedSet </span><span class="cov9" title="25089">{
                 m := f.derivedMtime
                 f.mu.RUnlock()
                 return m
@@ -10286,7 +10303,7 @@ func (f *MKVFile) DerivedMtime() time.Time <span class="cov8" title="25140">{
 // RefreshDerivedMtime re-stats the dedup file and updates the cached derived
 // mtime. It returns true if the value changed. Used by the source watcher when
 // a dedup file's timestamp changes so the new mtime becomes visible.
-func (f *MKVFile) RefreshDerivedMtime() bool <span class="cov9" title="107893">{
+func (f *MKVFile) RefreshDerivedMtime() bool <span class="cov9" title="60788">{
         // Snapshot the path under the lock: this runs on the watcher goroutine and
         // DedupPath is rewritten by updateFrom during a reload, so reading it
         // unlocked would be a data race. The stat itself stays outside the lock.
@@ -10303,7 +10320,7 @@ func (f *MKVFile) RefreshDerivedMtime() bool <span class="cov9" title="107893">{
         // we just read belongs to the old file, so discard it rather than caching it
         // against the new path — updateFrom already cleared derivedSet, and the next
         // Getattr or refresh will derive correctly from the new path.
-        if f.DedupPath != path </span><span class="cov1" title="1">{
+        if f.DedupPath != path </span><span class="cov0" title="0">{
                 return false
         }</span>
 
@@ -10312,13 +10329,13 @@ func (f *MKVFile) RefreshDerivedMtime() bool <span class="cov9" title="107893">{
         // change". Without this, the first poll after mount or after a reload
         // (which clears the cache via updateFrom) would claim the mtime changed and
         // trigger a pointless invalidation plus a misleading log line.
-        <span class="cov9" title="107892">if !f.derivedSet </span><span class="cov2" title="5">{
+        <span class="cov9" title="60788">if !f.derivedSet </span><span class="cov2" title="8">{
                 f.derivedMtime = newMtime
                 f.derivedSet = true
                 return false
         }</span>
 
-        <span class="cov9" title="107887">if f.derivedMtime.Equal(newMtime) </span><span class="cov9" title="107881">{
+        <span class="cov9" title="60780">if f.derivedMtime.Equal(newMtime) </span><span class="cov9" title="60774">{
                 return false
         }</span>
         <span class="cov2" title="6">f.derivedMtime = newMtime
@@ -10404,15 +10421,15 @@ var _ fs.NodeSetattrer = (*MKVFSNode)(nil)
 var _ fs.NodeSetattrer = (*MKVFSDirNode)(nil)
 
 // getFilePerms returns file permissions from the store, or defaults if store is nil.
-func getFilePerms(store *PermissionStore, path string) (uid, gid, mode uint32) <span class="cov8" title="25154">{
+func getFilePerms(store *PermissionStore, path string) (uid, gid, mode uint32) <span class="cov9" title="25154">{
         if store != nil </span><span class="cov4" title="75">{
                 return store.GetFilePerms(path)
         }</span>
-        <span class="cov8" title="25079">return 0, 0, 0444</span>
+        <span class="cov9" title="25079">return 0, 0, 0444</span>
 }
 
 // getDirPerms returns directory permissions from the store, or defaults if store is nil.
-func getDirPerms(store *PermissionStore, path string) (uid, gid, mode uint32) <span class="cov4" title="152">{
+func getDirPerms(store *PermissionStore, path string) (uid, gid, mode uint32) <span class="cov5" title="152">{
         if store != nil </span><span class="cov4" title="57">{
                 return store.GetDirPerms(path)
         }</span>
@@ -10424,14 +10441,14 @@ func getDirPerms(store *PermissionStore, path string) (uid, gid, mode uint32) <s
 // override if one is set. atime and ctime mirror mtime: atime is deliberately
 // not tracked (avoids read-time cost), and ctime has no independent meaning on
 // this synthetic filesystem.
-func fileTimes(store *PermissionStore, path string, f *MKVFile) (atime, mtime, ctime uint64) <span class="cov8" title="25124">{
+func fileTimes(store *PermissionStore, path string, f *MKVFile) (atime, mtime, ctime uint64) <span class="cov9" title="25124">{
         m := f.DerivedMtime().Unix()
-        if store != nil </span><span class="cov3" title="45">{
+        if store != nil </span><span class="cov4" title="45">{
                 if override := store.GetFileMtimeOverride(path); override != nil </span><span class="cov2" title="6">{
                         m = *override
                 }</span>
         }
-        <span class="cov8" title="25124">um := uint64(m)
+        <span class="cov9" title="25124">um := uint64(m)
         return um, um, um</span>
 }
 
@@ -10440,24 +10457,24 @@ func fileTimes(store *PermissionStore, path string, f *MKVFile) (atime, mtime, c
 // direct child is added or removed); an explicit permissions-store override
 // takes precedence. Callers read dirMtime while holding the node's lock and
 // pass it in, since this helper must not acquire node locks itself.
-func dirTimes(store *PermissionStore, path string, dirMtime time.Time) (atime, mtime, ctime uint64) <span class="cov4" title="139">{
-        if dirMtime.IsZero() </span><span class="cov2" title="12">{
+func dirTimes(store *PermissionStore, path string, dirMtime time.Time) (atime, mtime, ctime uint64) <span class="cov5" title="139">{
+        if dirMtime.IsZero() </span><span class="cov3" title="12">{
                 dirMtime = fsStartTime
         }</span>
-        <span class="cov4" title="139">m := dirMtime.Unix()
-        if store != nil </span><span class="cov3" title="44">{
+        <span class="cov5" title="139">m := dirMtime.Unix()
+        if store != nil </span><span class="cov4" title="44">{
                 if override := store.GetDirMtimeOverride(path); override != nil </span><span class="cov2" title="4">{
                         m = *override
                 }</span>
         }
-        <span class="cov4" title="139">um := uint64(m)
+        <span class="cov5" title="139">um := uint64(m)
         return um, um, um</span>
 }
 
 // applyTimes sets the atime/mtime/ctime (in seconds) on a fuse.Attr and zeroes
 // the nanosecond fields. Shared by all Getattr and Lookup handlers so file and
 // directory nodes report timestamps consistently.
-func applyTimes(attr *fuse.Attr, atime, mtime, ctime uint64) <span class="cov8" title="25263">{
+func applyTimes(attr *fuse.Attr, atime, mtime, ctime uint64) <span class="cov9" title="25263">{
         attr.Atime = atime
         attr.Mtime = mtime
         attr.Ctime = ctime
@@ -11009,11 +11026,11 @@ func readConfigHeaders(configs []dedup.Config, readerFactory ReaderFactory, verb
                                 errMu.Lock()
                                 failed := first != nil
                                 errMu.Unlock()
-                                if failed </span><span class="cov7" title="22">{
+                                if failed </span><span class="cov8" title="27">{
                                         continue</span>
                                 }
 
-                                <span class="cov8" title="38">cfg := configs[idx]
+                                <span class="cov8" title="33">cfg := configs[idx]
                                 reader, err := readerFactory.NewReaderLazy(cfg.DedupFile, cfg.SourceDir)
                                 if err != nil </span><span class="cov4" title="4">{
                                         errMu.Lock()
@@ -11024,7 +11041,7 @@ func readConfigHeaders(configs []dedup.Config, readerFactory ReaderFactory, verb
                                         continue</span>
                                 }
 
-                                <span class="cov8" title="34">results[idx] = &amp;MKVFile{
+                                <span class="cov8" title="29">results[idx] = &amp;MKVFile{
                                         Name:          cfg.Name,
                                         DedupPath:     cfg.DedupFile,
                                         SourceDir:     cfg.SourceDir,
@@ -12265,7 +12282,7 @@ func logI64(p *int64) string <span class="cov0" title="0">{
 // emits an unquoted !!int node rather than a string.
 type octalMode uint32
 
-func (m octalMode) MarshalYAML() (any, error) <span class="cov10" title="7786">{
+func (m octalMode) MarshalYAML() (any, error) <span class="cov10" title="8301">{
         return &amp;yaml.Node{
                 Kind:  yaml.ScalarNode,
                 Tag:   "!!int",
@@ -12275,7 +12292,7 @@ func (m octalMode) MarshalYAML() (any, error) <span class="cov10" title="7786">{
 
 // MarshalYAML writes Mode in octal while leaving the in-memory type a plain
 // *uint32, so callers are unaffected.
-func (p Perms) MarshalYAML() (any, error) <span class="cov9" title="7229">{
+func (p Perms) MarshalYAML() (any, error) <span class="cov9" title="7712">{
         type entry struct {
                 UID   *uint32    `yaml:"uid,omitempty"`
                 GID   *uint32    `yaml:"gid,omitempty"`
@@ -12283,11 +12300,11 @@ func (p Perms) MarshalYAML() (any, error) <span class="cov9" title="7229">{
                 Mtime *int64     `yaml:"mtime,omitempty"`
         }
         var mode *octalMode
-        if p.Mode != nil </span><span class="cov9" title="7220">{
+        if p.Mode != nil </span><span class="cov9" title="7703">{
                 m := octalMode(*p.Mode)
                 mode = &amp;m
         }</span>
-        <span class="cov9" title="7229">return entry{UID: p.UID, GID: p.GID, Mode: mode, Mtime: p.Mtime}, nil</span>
+        <span class="cov9" title="7712">return entry{UID: p.UID, GID: p.GID, Mode: mode, Mtime: p.Mtime}, nil</span>
 }
 
 // Defaults holds the effective default permissions for files and directories.
@@ -12322,7 +12339,7 @@ type fileDefaults struct {
 // toFileDefaults renders the effective defaults for writing. All six fields are
 // known, so all six are emitted — the file then records exactly what the mount
 // used, including zeros.
-func toFileDefaults(d Defaults) fileDefaults <span class="cov6" title="281">{
+func toFileDefaults(d Defaults) fileDefaults <span class="cov6" title="297">{
         fileMode, dirMode := octalMode(d.FileMode), octalMode(d.DirMode)
         fileUID, fileGID := d.FileUID, d.FileGID
         dirUID, dirGID := d.DirUID, d.DirGID
@@ -12337,7 +12354,7 @@ func toFileDefaults(d Defaults) fileDefaults <span class="cov6" title="281">{
 }</span>
 
 // DefaultPerms returns the default permission values.
-func DefaultPerms() Defaults <span class="cov7" title="988">{
+func DefaultPerms() Defaults <span class="cov7" title="1004">{
         return Defaults{
                 FileUID:  0,
                 FileGID:  0,
@@ -12439,7 +12456,7 @@ func (s *PermissionStore) sharedMode() bool <span class="cov3" title="14">{
 
 // NewPermissionStore creates a new permission store.
 // If path is empty, permissions will not be persisted.
-func NewPermissionStore(path string, defaults Defaults, verbose bool) *PermissionStore <span class="cov7" title="1016">{
+func NewPermissionStore(path string, defaults Defaults, verbose bool) *PermissionStore <span class="cov7" title="1032">{
         return &amp;PermissionStore{
                 path:     path,
                 defaults: defaults,
@@ -12571,14 +12588,14 @@ func (s *PermissionStore) GetFilePerms(path string) (uid, gid, mode uint32) <spa
         gid = s.defaults.FileGID
         mode = s.defaults.FileMode
 
-        if p, ok := s.files[path]; ok </span><span class="cov7" title="598">{
-                if p.UID != nil </span><span class="cov6" title="255">{
+        if p, ok := s.files[path]; ok </span><span class="cov7" title="600">{
+                if p.UID != nil </span><span class="cov6" title="257">{
                         uid = *p.UID
                 }</span>
-                <span class="cov7" title="598">if p.GID != nil </span><span class="cov4" title="21">{
+                <span class="cov7" title="600">if p.GID != nil </span><span class="cov4" title="21">{
                         gid = *p.GID
                 }</span>
-                <span class="cov7" title="598">if p.Mode != nil </span><span class="cov6" title="349">{
+                <span class="cov7" title="600">if p.Mode != nil </span><span class="cov6" title="349">{
                         mode = *p.Mode
                 }</span>
         }
@@ -12637,16 +12654,16 @@ func (s *PermissionStore) GetDirMtimeOverride(path string) *int64 <span class="c
 
 // applyOwnership overlays non-nil uid/gid/mode onto an entry, copying the
 // values so the store owns their lifetime.
-func applyOwnership(p *Perms, uid, gid, mode *uint32) <span class="cov7" title="756">{
+func applyOwnership(p *Perms, uid, gid, mode *uint32) <span class="cov7" title="772">{
         if uid != nil </span><span class="cov6" title="257">{
                 v := *uid
                 p.UID = &amp;v
         }</span>
-        <span class="cov7" title="756">if gid != nil </span><span class="cov3" title="17">{
+        <span class="cov7" title="772">if gid != nil </span><span class="cov3" title="17">{
                 v := *gid
                 p.GID = &amp;v
         }</span>
-        <span class="cov7" title="756">if mode != nil </span><span class="cov7" title="503">{
+        <span class="cov7" title="772">if mode != nil </span><span class="cov7" title="519">{
                 v := *mode
                 p.Mode = &amp;v
         }</span>
@@ -12655,17 +12672,17 @@ func applyOwnership(p *Perms, uid, gid, mode *uint32) <span class="cov7" title="
 // SetFilePerms sets permissions for a file.
 // Only non-nil values are updated; nil values leave existing values unchanged.
 // Persisted immediately, as a locked read-modify-write of the file.
-func (s *PermissionStore) SetFilePerms(path string, uid, gid *uint32, mode *uint32) error <span class="cov7" title="739">{
+func (s *PermissionStore) SetFilePerms(path string, uid, gid *uint32, mode *uint32) error <span class="cov7" title="755">{
         // If all values are nil, nothing to do
         if uid == nil &amp;&amp; gid == nil &amp;&amp; mode == nil </span><span class="cov3" title="8">{
                 return nil
         }</span>
 
-        <span class="cov7" title="731">if s.verbose </span><span class="cov0" title="0">{
+        <span class="cov7" title="747">if s.verbose </span><span class="cov0" title="0">{
                 log.Printf("SetFilePerms: %s uid=%s gid=%s mode=%s", path, logU32(uid), logU32(gid), logMode(mode))
         }</span>
 
-        <span class="cov7" title="731">s.mu.Lock()
+        <span class="cov7" title="747">s.mu.Lock()
         applyOwnership(entryFor(&amp;s.files, path), uid, gid, mode)
         s.markDirtyLocked(permKey{path: path})
         s.mu.Unlock()
@@ -12850,7 +12867,7 @@ var testCallerHook func(context.Context) (CallerInfo, bool)
 // GetCaller extracts caller credentials from the FUSE context.
 // Returns (caller, true) if credentials are available, (zero, false) otherwise.
 // Callers should deny access when ok is false to fail closed.
-func GetCaller(ctx context.Context) (CallerInfo, bool) <span class="cov5" title="55">{
+func GetCaller(ctx context.Context) (CallerInfo, bool) <span class="cov4" title="55">{
         if caller, ok := fuse.FromContext(ctx); ok </span><span class="cov2" title="3">{
                 return CallerInfo{Uid: caller.Uid, Gid: caller.Gid}, true
         }</span>
@@ -12938,7 +12955,7 @@ func defaultGroupMembership(uid, primaryGID, targetGID uint32) bool <span class=
 // Returns 0 if allowed, syscall.EPERM if denied.
 // Only root or file owner can chmod.
 func CheckChmod(caller CallerInfo, fileUID uint32) syscall.Errno <span class="cov4" title="30">{
-        if caller.IsRoot() || caller.Uid == fileUID </span><span class="cov4" title="20">{
+        if caller.IsRoot() || caller.Uid == fileUID </span><span class="cov3" title="20">{
                 return 0
         }</span>
         <span class="cov3" title="10">return syscall.EPERM</span>
@@ -12976,34 +12993,34 @@ type permKey struct {
 
 // markDirtyLocked records that path's in-memory entry differs from the file and
 // schedules a write. s.mu must be held.
-func (s *PermissionStore) markDirtyLocked(key permKey) <span class="cov9" title="790">{
+func (s *PermissionStore) markDirtyLocked(key permKey) <span class="cov9" title="806">{
         if s.path == "" </span><span class="cov8" title="298">{
                 return // not persisted; the in-memory maps are the whole store
         }</span>
-        <span class="cov8" title="492">if s.pending == nil </span><span class="cov8" title="276">{
+        <span class="cov8" title="508">if s.pending == nil </span><span class="cov8" title="292">{
                 s.pending = make(map[permKey]struct{})
         }</span>
-        <span class="cov8" title="492">s.pending[key] = struct{}{}
+        <span class="cov8" title="508">s.pending[key] = struct{}{}
         s.scheduleFlushLocked()</span>
 }
 
 // scheduleFlushLocked arms (or re-arms) the debounce timer. s.mu must be held.
-func (s *PermissionStore) scheduleFlushLocked() <span class="cov8" title="492">{
+func (s *PermissionStore) scheduleFlushLocked() <span class="cov8" title="508">{
         if s.closed </span><span class="cov0" title="0">{
                 return
         }</span>
-        <span class="cov8" title="492">now := time.Now()
-        if s.firstDirty.IsZero() </span><span class="cov8" title="278">{
+        <span class="cov8" title="508">now := time.Now()
+        if s.firstDirty.IsZero() </span><span class="cov8" title="294">{
                 s.firstDirty = now
         }</span>
 
-        <span class="cov8" title="492">delay := flushDebounce
+        <span class="cov8" title="508">delay := flushDebounce
         // Never push the write past flushMaxDelay from the first pending change.
         if cap := s.firstDirty.Add(flushMaxDelay); now.Add(delay).After(cap) </span><span class="cov0" title="0">{
                 delay = max(time.Until(cap), 0)
         }</span>
 
-        <span class="cov8" title="492">if s.flushTimer == nil </span><span class="cov8" title="276">{
+        <span class="cov8" title="508">if s.flushTimer == nil </span><span class="cov8" title="292">{
                 s.flushTimer = time.AfterFunc(delay, s.flushFromTimer)
                 return
         }</span>
@@ -13012,7 +13029,7 @@ func (s *PermissionStore) scheduleFlushLocked() <span class="cov8" title="492">{
 
 // flushFromTimer is the debounce timer's callback. Errors cannot be returned to
 // anyone here, so they are logged and latched for the next mutation to report.
-func (s *PermissionStore) flushFromTimer() <span class="cov8" title="269">{
+func (s *PermissionStore) flushFromTimer() <span class="cov8" title="278">{
         if err := s.Flush(); err != nil </span><span class="cov0" title="0">{
                 log.Printf("Warning: failed to save permissions to %s: %v", s.path, err)
         }</span>
@@ -13025,9 +13042,9 @@ func (s *PermissionStore) flushFromTimer() <span class="cov8" title="269">{
 // mode. A test that used one would be exercising a code path production never
 // takes, which is worse than no test at all. Tests call this; so do the forced
 // flush points -- unmount, shutdown, reload and stale-entry cleanup.
-func (s *PermissionStore) Flush() error <span class="cov10" title="1195">{
+func (s *PermissionStore) Flush() error <span class="cov10" title="1221">{
         s.mu.Lock()
-        if len(s.pending) == 0 </span><span class="cov9" title="918">{
+        if len(s.pending) == 0 </span><span class="cov9" title="928">{
                 err := s.flushErr
                 s.flushErr = nil
                 s.mu.Unlock()
@@ -13037,7 +13054,7 @@ func (s *PermissionStore) Flush() error <span class="cov10" title="1195">{
         // Take the pending set out wholesale. Mutations arriving during the write go
         // into the fresh map and are picked up by the next flush, so nothing is lost
         // to the gap between snapshotting and writing.
-        <span class="cov8" title="277">flushing := s.pending
+        <span class="cov8" title="293">flushing := s.pending
         s.pending = make(map[permKey]struct{})
         s.firstDirty = time.Time{}
 
@@ -13048,39 +13065,39 @@ func (s *PermissionStore) Flush() error <span class="cov10" title="1195">{
                 perms *Perms // nil means the entry was removed
         }
         snaps := make([]snapshot, 0, len(flushing))
-        for key := range flushing </span><span class="cov8" title="491">{
+        for key := range flushing </span><span class="cov8" title="507">{
                 src := s.files
                 if key.dir </span><span class="cov3" title="8">{
                         src = s.dirs
                 }</span>
-                <span class="cov8" title="491">var entry *Perms
-                if p, ok := src[key.path]; ok &amp;&amp; p != nil </span><span class="cov8" title="489">{
+                <span class="cov8" title="507">var entry *Perms
+                if p, ok := src[key.path]; ok &amp;&amp; p != nil </span><span class="cov8" title="505">{
                         cp := *p
                         entry = &amp;cp
                 }</span>
-                <span class="cov8" title="491">snaps = append(snaps, snapshot{key: key, perms: entry})</span>
+                <span class="cov8" title="507">snaps = append(snaps, snapshot{key: key, perms: entry})</span>
         }
-        <span class="cov8" title="277">s.mu.Unlock()
+        <span class="cov8" title="293">s.mu.Unlock()
 
-        err := s.writeMerged(func(pf *permissionsFile) </span><span class="cov8" title="275">{
-                for _, sn := range snaps </span><span class="cov8" title="489">{
+        err := s.writeMerged(func(pf *permissionsFile) </span><span class="cov8" title="291">{
+                for _, sn := range snaps </span><span class="cov8" title="505">{
                         target := &amp;pf.Files
                         if sn.key.dir </span><span class="cov3" title="8">{
                                 target = &amp;pf.Directories
                         }</span>
-                        <span class="cov8" title="489">if sn.perms == nil </span><span class="cov1" title="2">{
+                        <span class="cov8" title="505">if sn.perms == nil </span><span class="cov1" title="2">{
                                 delete(*target, sn.key.path)
                                 continue</span>
                         }
-                        <span class="cov8" title="487">if *target == nil </span><span class="cov5" title="48">{
+                        <span class="cov8" title="503">if *target == nil </span><span class="cov5" title="48">{
                                 *target = make(map[string]*Perms)
                         }</span>
-                        <span class="cov8" title="487">cp := *sn.perms
+                        <span class="cov8" title="503">cp := *sn.perms
                         (*target)[sn.key.path] = &amp;cp</span>
                 }
         })
 
-        <span class="cov8" title="277">s.mu.Lock()
+        <span class="cov8" title="293">s.mu.Lock()
         defer s.mu.Unlock()
         if err != nil </span><span class="cov1" title="2">{
                 // Never drop a user's change because a write failed. Put the keys back
@@ -13093,7 +13110,7 @@ func (s *PermissionStore) Flush() error <span class="cov10" title="1195">{
                 return err</span>
         }
 
-        <span class="cov8" title="275">reported := s.flushErr
+        <span class="cov8" title="291">reported := s.flushErr
         s.flushErr = nil
         return reported</span>
 }
@@ -13105,7 +13122,7 @@ func (s *PermissionStore) Flush() error <span class="cov10" title="1195">{
 // The cost of deferring the write is that the *first* failing chmod returns
 // success; the next one reports it. For chmod -R that means the user sees EIO
 // on the second file, which in practice is as good as the first.
-func (s *PermissionStore) latchedError() error <span class="cov9" title="786">{
+func (s *PermissionStore) latchedError() error <span class="cov9" title="802">{
         s.mu.Lock()
         defer s.mu.Unlock()
         err := s.flushErr
@@ -13189,34 +13206,34 @@ const (
 // writeFileAtomic replaces that file by rename, which swaps the inode, and
 // flock is per-inode. A lock held on the data file would be silently dropped by
 // the very write it is meant to guard.
-func lockPath(path string) string <span class="cov7" title="291">{ return path + ".lock" }</span>
+func lockPath(path string) string <span class="cov7" title="307">{ return path + ".lock" }</span>
 
 // acquireFileLock takes an exclusive advisory lock on a sidecar file, waiting
 // up to lockTimeout. The returned file must be closed to release the lock.
-func acquireFileLock(path string) (*os.File, error) <span class="cov7" title="289">{
+func acquireFileLock(path string) (*os.File, error) <span class="cov7" title="305">{
         if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil </span><span class="cov2" title="4">{
                 return nil, fmt.Errorf("create permissions directory: %w", err)
         }</span>
-        <span class="cov7" title="285">f, err := os.OpenFile(path, os.O_CREATE|os.O_RDWR, 0644)
+        <span class="cov7" title="301">f, err := os.OpenFile(path, os.O_CREATE|os.O_RDWR, 0644)
         if err != nil </span><span class="cov0" title="0">{
                 return nil, fmt.Errorf("open lock file %s: %w", path, err)
         }</span>
 
-        <span class="cov7" title="285">deadline := time.Now().Add(lockTimeout)
-        for </span><span class="cov10" title="2553">{
+        <span class="cov7" title="301">deadline := time.Now().Add(lockTimeout)
+        for </span><span class="cov10" title="4069">{
                 err := unix.Flock(int(f.Fd()), unix.LOCK_EX|unix.LOCK_NB)
-                if err == nil </span><span class="cov7" title="285">{
+                if err == nil </span><span class="cov7" title="301">{
                         return f, nil
                 }</span>
-                <span class="cov9" title="2268">if !errors.Is(err, unix.EWOULDBLOCK) </span><span class="cov0" title="0">{
+                <span class="cov9" title="3768">if !errors.Is(err, unix.EWOULDBLOCK) </span><span class="cov0" title="0">{
                         f.Close()
                         return nil, fmt.Errorf("lock %s: %w", path, err)
                 }</span>
-                <span class="cov9" title="2268">if time.Now().After(deadline) </span><span class="cov0" title="0">{
+                <span class="cov9" title="3768">if time.Now().After(deadline) </span><span class="cov0" title="0">{
                         f.Close()
                         return nil, fmt.Errorf("timed out after %s waiting for lock %s", lockTimeout, path)
                 }</span>
-                <span class="cov9" title="2268">time.Sleep(lockRetryInterval)</span>
+                <span class="cov9" title="3768">time.Sleep(lockRetryInterval)</span>
         }
 }
 
@@ -13226,58 +13243,58 @@ func acquireFileLock(path string) (*os.File, error) <span class="cov7" title="28
 //
 // This also makes a failed write non-destructive: the previous file is left
 // intact rather than truncated, which a plain os.WriteFile cannot promise.
-func writeFileAtomic(path string, data []byte, perm os.FileMode) error <span class="cov7" title="230">{
+func writeFileAtomic(path string, data []byte, perm os.FileMode) error <span class="cov6" title="248">{
         dir := filepath.Dir(path)
         if err := os.MkdirAll(dir, 0755); err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("create permissions directory: %w", err)
         }</span>
 
         // Same directory as the target: rename is only atomic within a filesystem.
-        <span class="cov7" title="230">tmp, err := os.CreateTemp(dir, ".permissions-*.tmp")
+        <span class="cov6" title="248">tmp, err := os.CreateTemp(dir, ".permissions-*.tmp")
         if err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("create temp file: %w", err)
         }</span>
-        <span class="cov7" title="230">tmpName := tmp.Name()
+        <span class="cov6" title="248">tmpName := tmp.Name()
         committed := false
-        defer func() </span><span class="cov7" title="230">{
+        defer func() </span><span class="cov6" title="248">{
                 if !committed </span><span class="cov1" title="2">{
                         tmp.Close()
                         os.Remove(tmpName)
                 }</span>
         }()
 
-        <span class="cov7" title="230">if _, err := tmp.Write(data); err != nil </span><span class="cov0" title="0">{
+        <span class="cov6" title="248">if _, err := tmp.Write(data); err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("write temp file: %w", err)
         }</span>
         // Flush before the rename, or a crash could leave the new name pointing at
         // an empty file -- exactly the failure this function exists to prevent.
-        <span class="cov7" title="230">if err := tmp.Sync(); err != nil </span><span class="cov0" title="0">{
+        <span class="cov6" title="248">if err := tmp.Sync(); err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("sync temp file: %w", err)
         }</span>
-        <span class="cov7" title="230">if err := tmp.Close(); err != nil </span><span class="cov0" title="0">{
+        <span class="cov6" title="248">if err := tmp.Close(); err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("close temp file: %w", err)
         }</span>
-        <span class="cov7" title="230">if err := os.Chmod(tmpName, perm); err != nil </span><span class="cov0" title="0">{
+        <span class="cov6" title="248">if err := os.Chmod(tmpName, perm); err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("chmod temp file: %w", err)
         }</span>
-        <span class="cov7" title="230">if err := os.Rename(tmpName, path); err != nil </span><span class="cov1" title="2">{
+        <span class="cov6" title="248">if err := os.Rename(tmpName, path); err != nil </span><span class="cov1" title="2">{
                 return fmt.Errorf("rename temp file: %w", err)
         }</span>
-        <span class="cov7" title="228">committed = true
+        <span class="cov6" title="246">committed = true
 
         // Persist the directory entry too. Best-effort: the rename has already
         // succeeded and the data is durable, so a failure here costs ordering
         // guarantees on a crash, not correctness now.
-        if d, err := os.Open(dir); err == nil </span><span class="cov7" title="228">{
+        if d, err := os.Open(dir); err == nil </span><span class="cov6" title="246">{
                 _ = d.Sync()
                 d.Close()
         }</span>
-        <span class="cov7" title="228">return nil</span>
+        <span class="cov6" title="246">return nil</span>
 }
 
 // readPermissionsFile parses the permissions file at path. A missing file is
 // not an error: it yields an empty structure, which is what a first run sees.
-func readPermissionsFile(path string) (permissionsFile, error) <span class="cov7" title="279">{
+func readPermissionsFile(path string) (permissionsFile, error) <span class="cov7" title="295">{
         var pf permissionsFile
         data, err := os.ReadFile(path)
         if err != nil </span><span class="cov5" title="44">{
@@ -13286,10 +13303,10 @@ func readPermissionsFile(path string) (permissionsFile, error) <span class="cov7
                 }</span>
                 <span class="cov0" title="0">return pf, fmt.Errorf("read permissions file: %w", err)</span>
         }
-        <span class="cov7" title="235">if err := yaml.Unmarshal(data, &amp;pf); err != nil </span><span class="cov0" title="0">{
+        <span class="cov6" title="251">if err := yaml.Unmarshal(data, &amp;pf); err != nil </span><span class="cov0" title="0">{
                 return pf, fmt.Errorf("parse permissions file: %w", err)
         }</span>
-        <span class="cov7" title="235">return pf, nil</span>
+        <span class="cov6" title="251">return pf, nil</span>
 }
 
 // writeMerged performs a read-modify-write of the permissions file under an
@@ -13308,37 +13325,37 @@ func readPermissionsFile(path string) (permissionsFile, error) <span class="cov7
 //
 // Read paths (GetFilePerms and friends) never take this lock: they serve from
 // the in-memory cache, so FUSE getattr stays off the disk.
-func (s *PermissionStore) writeMerged(apply func(pf *permissionsFile)) error <span class="cov7" title="277">{
+func (s *PermissionStore) writeMerged(apply func(pf *permissionsFile)) error <span class="cov7" title="293">{
         if s.path == "" </span><span class="cov0" title="0">{
                 return nil // not persisted; the in-memory maps are the whole store
         }</span>
 
-        <span class="cov7" title="277">lock, err := acquireFileLock(lockPath(s.path))
+        <span class="cov7" title="293">lock, err := acquireFileLock(lockPath(s.path))
         if err != nil </span><span class="cov1" title="2">{
                 return err
         }</span>
-        <span class="cov7" title="275">defer lock.Close()
+        <span class="cov7" title="291">defer lock.Close()
 
         pf, err := readPermissionsFile(s.path)
         if err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
-        <span class="cov7" title="275">s.mu.RLock()
+        <span class="cov7" title="291">s.mu.RLock()
         shared, mount := s.shared, s.mount
-        if !shared </span><span class="cov7" title="273">{
+        if !shared </span><span class="cov7" title="289">{
                 // Defaults come from this mount's --default-* flags, which the file does
                 // not own. In shared mode another mount's defaults are in there, so they
                 // are left exactly as read.
                 pf.Defaults = toFileDefaults(s.defaults)
         }</span>
-        <span class="cov7" title="275">s.mu.RUnlock()
+        <span class="cov7" title="291">s.mu.RUnlock()
 
         if mount != "" &amp;&amp; !shared </span><span class="cov3" title="10">{
                 pf.Mount = mount
         }</span>
 
-        <span class="cov7" title="275">apply(&amp;pf)
+        <span class="cov7" title="291">apply(&amp;pf)
 
         data, err := yaml.Marshal(&amp;pf)
         if err != nil </span><span class="cov0" title="0">{
@@ -13347,11 +13364,11 @@ func (s *PermissionStore) writeMerged(apply func(pf *permissionsFile)) error <sp
 
         // Skip a no-op write. chmod -R re-applying an identical mode is common, and
         // every skipped write is a lock hold and two fsyncs avoided.
-        <span class="cov7" title="275">if existing, err := os.ReadFile(s.path); err == nil &amp;&amp; string(existing) == string(data) </span><span class="cov5" title="55">{
+        <span class="cov7" title="291">if existing, err := os.ReadFile(s.path); err == nil &amp;&amp; string(existing) == string(data) </span><span class="cov5" title="53">{
                 return nil
         }</span>
 
-        <span class="cov7" title="220">return writeFileAtomic(s.path, data, 0644)</span>
+        <span class="cov6" title="238">return writeFileAtomic(s.path, data, 0644)</span>
 }
 
 // snapshotLocked builds a deep copy of the in-memory state. s.mu must be held.
@@ -13360,10 +13377,10 @@ func (s *PermissionStore) snapshotLocked() permissionsFile <span class="cov3" ti
         if s.mount != "" &amp;&amp; !s.shared </span><span class="cov0" title="0">{
                 pf.Mount = s.mount
         }</span>
-        <span class="cov3" title="8">if len(s.files) &gt; 0 </span><span class="cov3" title="6">{
+        <span class="cov3" title="8">if len(s.files) &gt; 0 </span><span class="cov2" title="6">{
                 pf.Files = make(map[string]*Perms, len(s.files))
-                for k, v := range s.files </span><span class="cov3" title="6">{
-                        if v != nil </span><span class="cov3" title="6">{
+                for k, v := range s.files </span><span class="cov2" title="6">{
+                        if v != nil </span><span class="cov2" title="6">{
                                 entry := *v
                                 pf.Files[k] = &amp;entry
                         }</span>
@@ -13382,14 +13399,14 @@ func (s *PermissionStore) snapshotLocked() permissionsFile <span class="cov3" ti
 }
 
 // entryFor returns the entry for path in m, creating it if absent.
-func entryFor(m *map[string]*Perms, path string) *Perms <span class="cov8" title="778">{
+func entryFor(m *map[string]*Perms, path string) *Perms <span class="cov8" title="794">{
         if *m == nil </span><span class="cov0" title="0">{
                 *m = make(map[string]*Perms)
         }</span>
-        <span class="cov8" title="778">if p, ok := (*m)[path]; ok &amp;&amp; p != nil </span><span class="cov7" title="216">{
+        <span class="cov8" title="794">if p, ok := (*m)[path]; ok &amp;&amp; p != nil </span><span class="cov6" title="216">{
                 return p
         }</span>
-        <span class="cov8" title="562">p := &amp;Perms{}
+        <span class="cov7" title="578">p := &amp;Perms{}
         (*m)[path] = p
         return p</span>
 }
@@ -17864,29 +17881,29 @@ type File struct {
 
 // Open opens a file and memory-maps it for reading.
 // The returned File provides zero-copy access to the file contents.
-func Open(path string) (*File, error) <span class="cov4" title="374">{
+func Open(path string) (*File, error) <span class="cov4" title="379">{
         f, err := os.Open(path)
         if err != nil </span><span class="cov1" title="2">{
                 return nil, fmt.Errorf("open file: %w", err)
         }</span>
-        <span class="cov4" title="372">defer f.Close()
+        <span class="cov4" title="377">defer f.Close()
 
         info, err := f.Stat()
         if err != nil </span><span class="cov0" title="0">{
                 return nil, fmt.Errorf("stat file: %w", err)
         }</span>
 
-        <span class="cov4" title="372">size := info.Size()
+        <span class="cov4" title="377">size := info.Size()
         if size == 0 </span><span class="cov1" title="4">{
                 return &amp;File{data: nil, size: 0}, nil
         }</span>
 
-        <span class="cov4" title="368">data, err := unix.Mmap(int(f.Fd()), 0, int(size), unix.PROT_READ, unix.MAP_SHARED)
+        <span class="cov4" title="373">data, err := unix.Mmap(int(f.Fd()), 0, int(size), unix.PROT_READ, unix.MAP_SHARED)
         if err != nil </span><span class="cov0" title="0">{
                 return nil, fmt.Errorf("mmap: %w", err)
         }</span>
 
-        <span class="cov4" title="368">return &amp;File{data: data, size: size}, nil</span>
+        <span class="cov4" title="373">return &amp;File{data: data, size: size}, nil</span>
 }
 
 // Data returns the raw byte slice for direct zero-copy access.
@@ -17896,7 +17913,7 @@ func (m *File) Data() []byte <span class="cov7" title="85906">{
 }</span>
 
 // Size returns the size of the mapped file in bytes.
-func (m *File) Size() int64 <span class="cov7" title="85939">{
+func (m *File) Size() int64 <span class="cov7" title="85949">{
         return m.size
 }</span>
 
@@ -17907,15 +17924,15 @@ func (m *File) Len() int <span class="cov1" title="2">{
 
 // Slice returns a sub-slice of the mapped data without copying.
 // Returns nil if the range is out of bounds.
-func (m *File) Slice(offset int64, size int) []byte <span class="cov10" title="8971572">{
+func (m *File) Slice(offset int64, size int) []byte <span class="cov10" title="8972172">{
         if offset &lt; 0 || offset &gt;= m.size </span><span class="cov1" title="3">{
                 return nil
         }</span>
-        <span class="cov9" title="8971569">end := offset + int64(size)
+        <span class="cov9" title="8972169">end := offset + int64(size)
         if end &gt; m.size </span><span class="cov1" title="1">{
                 end = m.size
         }</span>
-        <span class="cov9" title="8971569">return m.data[offset:end]</span>
+        <span class="cov9" title="8972169">return m.data[offset:end]</span>
 }
 
 // Advise provides hints to the kernel about expected access patterns.
@@ -17947,16 +17964,16 @@ func (m *File) ReadAt(p []byte, off int64) (int, error) <span class="cov8" title
 }
 
 // Close unmaps the file from memory.
-func (m *File) Close() error <span class="cov4" title="360">{
+func (m *File) Close() error <span class="cov4" title="365">{
         if m.data == nil </span><span class="cov2" title="8">{
                 return nil
         }</span>
 
-        <span class="cov4" title="352">if err := unix.Munmap(m.data); err != nil </span><span class="cov0" title="0">{
+        <span class="cov4" title="357">if err := unix.Munmap(m.data); err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
-        <span class="cov4" title="352">m.data = nil
+        <span class="cov4" title="357">m.data = nil
         m.size = 0
         return nil</span>
 }
