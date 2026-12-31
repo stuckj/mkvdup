@@ -194,6 +194,10 @@ func calculateFileChecksumWithProgress(path string, expectedSize int64, displayN
 	return hasher.Sum64(), nil
 }
 
+// hashSourceFile reads and hashes one source file for check. It is a variable
+// so tests can count the reads.
+var hashSourceFile = calculateFileChecksumWithProgress
+
 // checkJSON is the check --json document.
 type checkJSON struct {
 	SchemaVersion   int                   `json:"schema_version"`
@@ -304,20 +308,33 @@ func runCheck(report *checkJSON, sourceChecksums bool) error {
 			fmt.Fprintln(out, "\nSkipping source checksum verification due to earlier errors")
 		} else {
 			fmt.Fprintf(out, "\nVerifying source file checksums...\n")
+
+			// A Blu-ray ISO has one entry per M2TS region, all with the ISO's
+			// path, so read each distinct path only once.
+			type hashResult struct {
+				checksum uint64
+				err      error
+			}
+			hashed := make(map[string]hashResult)
+
 			for i, sf := range sourceFiles {
 				f := &report.Files[i]
 				sfPath := filepath.Join(sourceDir, sf.RelativePath)
 
-				checksum, err := calculateFileChecksumWithProgress(sfPath, sf.Size, sf.RelativePath)
-				if err != nil {
-					fmt.Fprintf(out, "  FAILED  %s: %v\n", sf.RelativePath, err)
-					f.Status, f.Checksum, f.Error = "error", "error", err.Error()
+				res, ok := hashed[sfPath]
+				if !ok {
+					res.checksum, res.err = hashSourceFile(sfPath, sf.Size, sf.RelativePath)
+					hashed[sfPath] = res
+				}
+				if res.err != nil {
+					fmt.Fprintf(out, "  FAILED  %s: %v\n", sf.RelativePath, res.err)
+					f.Status, f.Checksum, f.Error = "error", "error", res.err.Error()
 					report.Errors++
 					continue
 				}
-				if checksum != sf.Checksum {
+				if res.checksum != sf.Checksum {
 					fmt.Fprintf(out, "  FAILED  %s: checksum mismatch (expected %016x, got %016x)\n",
-						sf.RelativePath, sf.Checksum, checksum)
+						sf.RelativePath, sf.Checksum, res.checksum)
 					f.Status, f.Checksum = "checksum_mismatch", "mismatch"
 					report.Errors++
 					continue

@@ -366,7 +366,7 @@ Checks performed:
     - Index and delta checksum verification
     - Source file existence and size
     With --source-checksums:
-    - Source file checksum verification (reads entire files)
+    - Source file checksum verification (reads each file once, in full)
 
 Examples:
     mkvdup check movie.mkvdup /media/dvd-backups
