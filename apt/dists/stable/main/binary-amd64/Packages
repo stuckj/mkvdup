@@ -1,14 +1,14 @@
 Package: mkvdup
-Version: 1.11.2
+Version: 1.11.3
 Architecture: amd64
 Maintainer: stuckj <stuckj@users.noreply.github.com>
-Installed-Size: 5587
+Installed-Size: 5594
 Depends: fuse3
-Filename: pool/main/mkvdup_1.11.2_amd64.deb
-Size: 2376972
-MD5sum: 75468794738f22bfd2dcc2fb3e62219b
-SHA1: d308c90e543addf991821d5bc717504f666574c7
-SHA256: ae21ff2c97eb9a42158b8e4858ce9e69b3afeebc94046322b7e624e99419e6c9
+Filename: pool/main/mkvdup_1.11.3_amd64.deb
+Size: 2379786
+MD5sum: 16e7ba007f992ad1d5771d4495f9b78b
+SHA1: efcd718263927b1be5917021a3c80e3b2bb2c6b5
+SHA256: 18a0f278684c960a0146a509a1f66aceb974a19dd66dea2d8c32ba968cc5071c
 Section: video
 Priority: optional
 Homepage: https://github.com/stuckj/mkvdup
