@@ -325,7 +325,7 @@ mkvdup check --source-checksums <dedup-file> <source-dir>
 1. Dedup file integrity: index and delta internal checksums
 2. Source file existence: all referenced source files must be present
 3. Source file sizes: actual sizes must match expected sizes
-4. Source file checksums (`--source-checksums` only): xxhash verification of source file contents
+4. Source file checksums (`--source-checksums` only): xxhash verification of source file contents. Each file is read once, even when the dedup file lists it several times (a Blu-ray ISO is listed once per M2TS stream)
 
 **Use case:** After archiving, verify that your dedup files and source media are intact without needing the original MKV files. This sits between `validate` (config-level checks) and `verify` (full byte-for-byte reconstruction requiring the original MKV).
 
@@ -860,7 +860,7 @@ Sizes, savings and matched bytes are filled in for `ok`, `verify-failed` and `ca
 }
 ```
 
-`integrity` is `ok`, `failed` or `not_checked` (the dedup file could not be opened). A source file's `status` is `ok`, `missing`, `size_mismatch`, `checksum_mismatch` or `error`, and `checksum` is `ok`, `mismatch`, `error` or `not_checked`; checksums are only computed with `--source-checksums` and when every file passed the size check. `actual_size` is present for `size_mismatch`.
+`integrity` is `ok`, `failed` or `not_checked` (the dedup file could not be opened). A source file's `status` is `ok`, `missing`, `size_mismatch`, `checksum_mismatch` or `error`, and `checksum` is `ok`, `mismatch`, `error` or `not_checked`; checksums are only computed with `--source-checksums` and when every file passed the size check. A Blu-ray ISO appears once per M2TS stream, always with the same `path`; each entry is compared with its own recorded checksum. `actual_size` is present for `size_mismatch`.
 
 ## Exit Codes
 
