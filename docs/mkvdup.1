@@ -680,7 +680,8 @@ Included configs can themselves contain
 .B includes
 (recursive). Circular includes are detected and skipped.
 Relative include patterns are resolved against the including config file's directory.
-An entry that matches no files is not an error, but logs a warning.
+An entry that matches no files is not an error, but logs a warning (to syslog
+when mounting as a daemon).
 .PP
 Every entry is read as a glob pattern, so glob characters in a file name must
 be escaped: \e{ \e} \e[ \e] \e* \e? for the literal characters, and [\e\e] for a

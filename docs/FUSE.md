@@ -57,7 +57,7 @@ A config file can have any combination of:
 - **Recursive globs** (`**`) are supported via the [doublestar](https://github.com/bmatcuk/doublestar) library
 - **Cycle detection** prevents infinite recursion — if config A includes B and B includes A, each is processed only once
 - **Glob characters in file names** must be escaped, because every entry is read as a pattern, even one without wildcards. Write `\{ \} \[ \] \* \?` for the literal characters, and `[\\]` for a literal backslash (`\\` does not work). Leave the entry unquoted or use single quotes, since YAML treats `\` specially in double quotes: `- '/data/Clip \{edition-Extended\}.mkvdup.yaml'`. [`expand-config`](CLI.md#expand-config) does this for you
-- **No matches** for an entry is not an error, but logs a warning naming the entry and the config file
+- **No matches** for an entry is not an error, but logs a warning naming the entry and the config file (to syslog when mounting as a daemon: `journalctl -t mkvdup`)
 - **Invalid included configs** produce an error
 
 ### Mount-Level Settings

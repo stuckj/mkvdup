@@ -1,7 +1,10 @@
 package main
 
 import (
+	"bytes"
 	"fmt"
+	"io"
+	"log"
 	"os"
 	"path/filepath"
 	"strings"
@@ -55,6 +58,64 @@ func TestValidateConfigs_ExpandedConfigWithGlobCharacters(t *testing.T) {
 	}
 	if yamlContent(string(first)) != yamlContent(string(second)) {
 		t.Errorf("expanding again changed the output:\n%s\nwant:\n%s", second, first)
+	}
+}
+
+type nopWriteCloser struct{ io.Writer }
+
+func (nopWriteCloser) Close() error { return nil }
+
+// A daemon child's stderr is /dev/null, so warnings logged while it reads the
+// config must go to syslog, and to --log-file if set.
+func TestMountFuse_DaemonLogsIncludeWarning(t *testing.T) {
+	for _, withLogFile := range []bool{false, true} {
+		t.Run(fmt.Sprintf("logFile=%v", withLogFile), func(t *testing.T) {
+			dir := t.TempDir()
+			var syslogged bytes.Buffer
+			oldOpen, oldLogFile, oldWriter, oldFlags := openSyslog, logFile, log.Writer(), log.Flags()
+			defer func() {
+				openSyslog, logFile = oldOpen, oldLogFile
+				log.SetOutput(oldWriter)
+				log.SetFlags(oldFlags)
+			}()
+			openSyslog = func() (io.WriteCloser, error) { return nopWriteCloser{&syslogged}, nil }
+			log.SetOutput(io.Discard)
+			logFile = nil
+			logPath := filepath.Join(dir, "log.txt")
+			if withLogFile {
+				f, err := os.Create(logPath)
+				if err != nil {
+					t.Fatal(err)
+				}
+				defer f.Close()
+				logFile = f
+			}
+			t.Setenv("MKVDUP_DAEMON_CHILD", "1")
+
+			// The second config does not exist, so mountFuse returns before it
+			// mounts anything.
+			in := filepath.Join(dir, "in.yaml")
+			writeTestYAML(t, in, "includes:\n  - none/*.yaml\n")
+			err := mountFuse(filepath.Join(dir, "mnt"), []string{in, filepath.Join(dir, "missing.yaml")},
+				MountOptions{PermissionsFile: filepath.Join(dir, "permissions.yaml")})
+			if err == nil || !strings.Contains(err.Error(), "missing.yaml") {
+				t.Fatalf("mountFuse error = %v, want one about missing.yaml", err)
+			}
+
+			const want = "includes entry 'none/*.yaml'"
+			if !strings.Contains(syslogged.String(), want) {
+				t.Errorf("syslog got %q, want it to contain %q", syslogged.String(), want)
+			}
+			if withLogFile {
+				data, err := os.ReadFile(logPath)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if !strings.Contains(string(data), want) {
+					t.Errorf("log file got %q, want it to contain %q", data, want)
+				}
+			}
+		})
 	}
 }
 
