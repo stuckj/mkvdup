@@ -1,14 +1,14 @@
 Package: mkvdup-canary
-Version: 1.11.0~canary.2
+Version: 1.11.4~canary.1
 Architecture: arm64
 Maintainer: stuckj <stuckj@users.noreply.github.com>
-Installed-Size: 5333
+Installed-Size: 5401
 Depends: fuse3
-Filename: pool/canary/mkvdup-canary_1.11.0.canary.2_arm64.deb
-Size: 2151052
-MD5sum: 262ac4e4898a2402cf2ee54bf0727450
-SHA1: 25f04c1823c6ca233c92830ffb8457ddaaf8c989
-SHA256: 3e68a2653f91793822b5db0295282169652c13a124fb7cbcc0050e4f9e5a8b2a
+Filename: pool/canary/mkvdup-canary_1.11.4.canary.1_arm64.deb
+Size: 2167012
+MD5sum: d730a0e437b5c2fcf0f188c11723e990
+SHA1: ad4564c43457a8d788e311b9fad90a678ce26ca9
+SHA256: 2b549d115ba83fa2e60865dab638afecd6067b447dc85361fc3ef96e9b389d44
 Section: video
 Priority: optional
 Homepage: https://github.com/stuckj/mkvdup

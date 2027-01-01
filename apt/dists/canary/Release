@@ -5,9 +5,9 @@ Codename: canary
 Architectures: amd64 arm64
 Components: main
 Description: mkvdup-canary (current version; see the apt-history release for older versions)
-Date: Thu, 31 Dec 2026 18:20:57 +0000
+Date: Fri, 01 Jan 2027 06:53:32 +0000
 SHA256:
- 115b4718138369f03730c353dec5748120360c592907be38b4b660b17c724ff1 688 main/binary-amd64/Packages
- fc27a2c40a78b040007d75368d1891f61220515bf423fef9afb6c890ef8ed075 480 main/binary-amd64/Packages.gz
- 74d23447b20a08a1f7dfad6c4628b0c93a2308294ac85fa264a68279aa95433f 688 main/binary-arm64/Packages
- ad8b7bdfb620acff1aac7ac307d2cdec46c26284daedaa65f351c8116d01b8d8 482 main/binary-arm64/Packages.gz
+ ab34a9a5770e6ae2e2229da81f3dbec765321f5f7fb0b1f447fa3f864b2fe436 688 main/binary-amd64/Packages
+ 12578988d2171e606dbac1b9df77f781c65be0d044144f6d1bb30912d5bc3ebd 480 main/binary-amd64/Packages.gz
+ d4491a60bd272d6efcee17e19c38ed4d5fe32822e867a07b77db195f2b5970eb 688 main/binary-arm64/Packages
+ 590e7cba96b9b40e69c991517e0e167560e9cdafaf3fca81486fd46ec73a3175 483 main/binary-arm64/Packages.gz
