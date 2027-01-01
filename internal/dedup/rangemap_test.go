@@ -436,6 +436,71 @@ func TestCoarseIndex_LargeRLERun(t *testing.T) {
 	}
 }
 
+// TestCoarseIndex_MatchesDecoding compares the coarse index, which is built by
+// skipping through RLE runs, with decoding the same stream entry by entry.
+func TestCoarseIndex_MatchesDecoding(t *testing.T) {
+	const gap, size = 8, 184
+	step := rangeMapCoarseStep
+	// Run lengths of entries with the default gap and size, each run followed
+	// by one explicit entry, so runs start, end and cross at slot boundaries.
+	for _, runs := range [][]int{
+		{1},
+		{0, 0, 0},
+		{step - 3, step, 5},
+		{step - 2, step, 5},
+		{step - 1, step - 1, step - 1},
+		{step, step + 1, 3 * step, 1, 0, 2, 5*step + 7},
+		{3, 10 * step},
+	} {
+		var ranges []source.PESPayloadRange
+		fileOff, esOff := int64(4), int64(0)
+		add := func(gap int64, size int) {
+			fileOff += gap
+			ranges = append(ranges, source.PESPayloadRange{FileOffset: fileOff, Size: size, ESOffset: esOff})
+			fileOff += int64(size)
+			esOff += int64(size)
+		}
+		add(0, 100)
+		for _, n := range runs {
+			for range n {
+				add(gap, size)
+			}
+			add(gap+200, 50)
+		}
+		compressed := encodeCompressedRanges(source.NewRangeList(ranges), gap, size, nil)
+		sm, err := buildStreamRangeMap(compressed, len(ranges), gap, size)
+		if err != nil {
+			t.Fatalf("runs %v: %v", runs, err)
+		}
+		if sm.totalSize != esOff {
+			t.Errorf("runs %v: total size %d, want %d", runs, sm.totalSize, esOff)
+		}
+		if want := (len(ranges) + step - 1) / step; len(sm.coarse) != want {
+			t.Fatalf("runs %v: %d coarse entries, want %d", runs, len(sm.coarse), want)
+		}
+
+		first := sm.coarse[0]
+		c := rangeMapCursor{esOff: first.esOffset, fileOff: first.fileOffset, size: first.entrySize, pos: first.byteOff}
+		for i := range ranges {
+			if i > 0 {
+				if err := sm.advanceCursor(&c); err != nil {
+					t.Fatalf("runs %v: entry %d: %v", runs, i, err)
+				}
+			}
+			if i%step != 0 {
+				continue
+			}
+			want := rangeMapCoarseEntry{
+				esOffset: c.esOff, fileOffset: c.fileOff, entryIndex: i,
+				entrySize: c.size, byteOff: c.pos, rleRemaining: c.rleRem,
+			}
+			if got := sm.coarse[i/step]; got != want {
+				t.Errorf("runs %v: coarse entry %d = %+v, want %+v", runs, i/step, got, want)
+			}
+		}
+	}
+}
+
 func TestReadData_SpanningManyEntries(t *testing.T) {
 	// Read a large region spanning many entries
 	const count = 100

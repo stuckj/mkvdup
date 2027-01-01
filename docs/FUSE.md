@@ -195,7 +195,7 @@ kill -HUP $(pidof mkvdup)
 - If `--config-dir` was used at mount, the directory is re-scanned for new YAML files
 - New virtual files become immediately available
 - Removed virtual files become unavailable (active readers continue until close)
-- Modified mappings: existing readers use old mapping until close
+- Modified mappings: the old files are closed at once, and already open handles return `EIO` until the file is opened again
 - Permissions file is reloaded from disk
 - Stale permissions entries are cleaned up
 
@@ -444,20 +444,19 @@ Files are NOT memory-mapped at startup. Instead:
 
 1. **On file open (FUSE Open):**
    - Increment reference count
-   - If first open: memory-map the dedup file and source files
-   - Parse index entries via `sync.Once` (thread-safe)
+   - If first open: memory-map the dedup file and source files, each distinct source path once (a Blu-ray ISO has one source entry per M2TS stream)
+   - If mapping fails, the open returns `EIO` and the reason is logged with the file's name, with or without `--verbose`
+   - On the first read: build the lookup tables via `sync.Once` (thread-safe)
 
 2. **On file close (FUSE Release):**
    - Decrement reference count
-   - If count reaches 0: unmap all files
+   - If count reaches 0: unmap all files. There is no grace period. The kernel sends the release without `close()` waiting for it, so the mappings go shortly after
 
 **Result:**
 - At startup: Only config parsed, no files mapped
 - During playback: Only active files are mapped
 - After playback: Files unmapped, memory returned to OS
 - 100 configured videos = ~0 memory if none are playing
-
-**Optional:** Add a configurable grace period before unmapping (e.g., 30 seconds after close) to avoid repeated map/unmap for quick seeks.
 
 ## Multi-threading
 

@@ -2,7 +2,6 @@ package fuse
 
 import (
 	"context"
-	"fmt"
 	"log"
 	"syscall"
 
@@ -139,28 +138,20 @@ func (n *MKVFSNode) Open(ctx context.Context, flags uint32) (fs.FileHandle, uint
 
 	// Permission checks are handled by the kernel via default_permissions mount option.
 
-	// Check if file was disabled due to source file change
 	n.file.mu.RLock()
-	disabled := n.file.disabled
+	name := n.file.Name
 	n.file.mu.RUnlock()
-	if disabled {
-		if n.verbose {
-			log.Printf("Open: %s: source file changed, file disabled", n.file.Name)
-		}
-		return nil, 0, syscall.EIO
-	}
 
 	if n.verbose {
-		log.Printf("Open: %s", n.file.Name)
+		log.Printf("Open: %s", name)
 	}
-	// Initialize reader lazily if needed
-	if err := n.ensureReader(); err != nil {
-		if n.verbose {
-			log.Printf("Open error: %s: %v", n.file.Name, err)
-		}
+	handle, err := n.file.openHandle()
+	if err != nil {
+		// Logged even without verbose: the caller only sees EIO.
+		log.Printf("Open error: %s: %v", name, err)
 		return nil, 0, syscall.EIO
 	}
-	return nil, fuse.FOPEN_KEEP_CACHE | fuse.FOPEN_CACHE_DIR, 0
+	return handle, fuse.FOPEN_KEEP_CACHE | fuse.FOPEN_CACHE_DIR, 0
 }
 
 // Read implements fs.NodeReader - reads data from the file.
@@ -211,41 +202,13 @@ func (n *MKVFSNode) Read(ctx context.Context, fh fs.FileHandle, dest []byte, off
 	return fuse.ReadResultData(dest[:nRead]), 0
 }
 
-// ensureReader ensures the dedup reader is initialized.
-func (n *MKVFSNode) ensureReader() error {
-	n.file.mu.Lock()
-	defer n.file.mu.Unlock()
-
-	if n.file.reader != nil {
-		return nil
-	}
-
-	// Open dedup file with lazy loading using the factory
-	reader, err := n.file.readerFactory.NewReaderLazy(n.file.DedupPath, n.file.SourceDir)
-	if err != nil {
-		return fmt.Errorf("open dedup file: %w", err)
-	}
-
-	// Initialize the reader for reading (handles ES vs raw internally)
-	if err := reader.InitializeForReading(n.file.SourceDir); err != nil {
-		reader.Close()
-		return fmt.Errorf("initialize reader: %w", err)
-	}
-
-	n.file.reader = reader
-	return nil
-}
-
 // Disable marks the file as disabled (source changed). Subsequent reads
 // return EIO. Closes any active reader. Thread-safe.
 func (f *MKVFile) Disable() {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.disabled = true
-	if f.reader != nil {
-		f.reader.Close()
-		f.reader = nil
-	}
+	f.discardReader()
 }
 
 // Enable re-enables a previously disabled file (e.g., after checksum
@@ -261,7 +224,13 @@ func (f *MKVFile) Enable() {
 func (f *MKVFile) Close() {
 	f.mu.Lock()
 	defer f.mu.Unlock()
+	f.discardReader()
+}
 
+// discardReader closes the reader, and makes an open in progress discard the
+// one it is opening. The caller must hold f.mu (write lock).
+func (f *MKVFile) discardReader() {
+	f.readerGen++
 	if f.reader != nil {
 		f.reader.Close()
 		f.reader = nil
@@ -273,9 +242,8 @@ func (f *MKVFile) Close() {
 // The caller must hold f.mu (write lock).
 func (f *MKVFile) updateFrom(src *MKVFile) {
 	// Close reader if the underlying file changed — it's no longer valid
-	if f.reader != nil && (f.DedupPath != src.DedupPath || f.SourceDir != src.SourceDir) {
-		f.reader.Close()
-		f.reader = nil
+	if f.DedupPath != src.DedupPath || f.SourceDir != src.SourceDir {
+		f.discardReader()
 	}
 	f.Name = src.Name
 	f.DedupPath = src.DedupPath

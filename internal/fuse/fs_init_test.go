@@ -263,7 +263,7 @@ func TestNewMKVFSWithFactories_MultipleConfigs(t *testing.T) {
 	}
 }
 
-func TestEnsureReader_AlreadyInitialized(t *testing.T) {
+func TestOpenHandle_AlreadyInitialized(t *testing.T) {
 	existingReader := &mockReader{
 		data:         []byte("existing"),
 		originalSize: 8,
@@ -273,11 +273,9 @@ func TestEnsureReader_AlreadyInitialized(t *testing.T) {
 		Name:   "test.mkv",
 		reader: existingReader,
 	}
-	node := &MKVFSNode{file: file}
 
-	err := node.ensureReader()
-	if err != nil {
-		t.Fatalf("ensureReader failed: %v", err)
+	if _, err := file.openHandle(); err != nil {
+		t.Fatalf("openHandle failed: %v", err)
 	}
 
 	// Should still be the same reader

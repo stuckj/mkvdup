@@ -28,10 +28,10 @@ type Reader struct {
 	dedupMmap   *mmap.File
 	dedupPath   string
 	sourceDir   string
-	sourceFiles []mmap.SourceFile
-	esReader    ESReader  // For ES-based sources (v1 only, deprecated in v2)
-	entriesOnce sync.Once // For lazy entry access initialization
-	entriesErr  error     // Error from entry access initialization
+	sourceFiles []mmap.SourceFile // By source index; entries with one path share a file
+	esReader    ESReader          // For ES-based sources (v1 only, deprecated in v2)
+	entriesOnce sync.Once         // For lazy entry access initialization
+	entriesErr  error             // Error from entry access initialization
 
 	// Direct mmap access to entries (no []Entry allocation)
 	indexStart int64 // Byte offset where entries begin in file
@@ -113,61 +113,57 @@ func (r *Reader) SetESReader(esReader ESReader) {
 
 // LoadSourceFiles memory-maps all source files.
 func (r *Reader) LoadSourceFiles() error {
-	r.sourceFiles = make([]mmap.SourceFile, len(r.file.SourceFiles))
-	for i, sf := range r.file.SourceFiles {
-		path, err := security.CheckPathConfinement(r.sourceDir, sf.RelativePath)
-		if err != nil {
-			for j := 0; j < i; j++ {
-				if r.sourceFiles[j] != nil {
-					r.sourceFiles[j].Close()
-				}
-			}
-			return fmt.Errorf("source file %s: %w", sf.RelativePath, err)
-		}
+	return r.loadSourceFiles(func(path string) (mmap.SourceFile, error) {
 		m, err := mmap.Open(path)
 		if err != nil {
-			// Clean up already opened files
-			for j := 0; j < i; j++ {
-				if r.sourceFiles[j] != nil {
-					r.sourceFiles[j].Close()
-				}
-			}
-			return fmt.Errorf("mmap source file %s: %w", sf.RelativePath, err)
+			return nil, err
 		}
 		// Hint sequential access so the kernel does aggressive readahead
 		// instead of handling individual 4KB page faults.
 		m.Advise(unix.MADV_SEQUENTIAL)
-		r.sourceFiles[i] = m
-	}
-	return nil
+		return m, nil
+	})
 }
 
 // LoadSourceFilesPread opens all source files using pread(2) instead of mmap.
 // This is used for source files on network filesystems where mmap is unsafe.
 func (r *Reader) LoadSourceFilesPread(timeout time.Duration) error {
-	r.sourceFiles = make([]mmap.SourceFile, len(r.file.SourceFiles))
+	return r.loadSourceFiles(func(path string) (mmap.SourceFile, error) {
+		pf, err := mmap.OpenPread(path, timeout)
+		if err != nil {
+			return nil, err
+		}
+		return pf, nil
+	})
+}
+
+// loadSourceFiles opens each distinct source path once with open. Entries with
+// the same path share the opened file: a Blu-ray ISO has one per M2TS stream.
+func (r *Reader) loadSourceFiles(open func(path string) (mmap.SourceFile, error)) error {
+	sourceFiles := make([]mmap.SourceFile, len(r.file.SourceFiles))
+	opened := make(map[string]mmap.SourceFile)
+	closeOpened := func() {
+		for _, sf := range opened {
+			sf.Close()
+		}
+	}
 	for i, sf := range r.file.SourceFiles {
 		path, err := security.CheckPathConfinement(r.sourceDir, sf.RelativePath)
 		if err != nil {
-			for j := 0; j < i; j++ {
-				if r.sourceFiles[j] != nil {
-					r.sourceFiles[j].Close()
-				}
-			}
+			closeOpened()
 			return fmt.Errorf("source file %s: %w", sf.RelativePath, err)
 		}
-		pf, err := mmap.OpenPread(path, timeout)
-		if err != nil {
-			// Clean up already opened files
-			for j := 0; j < i; j++ {
-				if r.sourceFiles[j] != nil {
-					r.sourceFiles[j].Close()
-				}
+		src, ok := opened[path]
+		if !ok {
+			if src, err = open(path); err != nil {
+				closeOpened()
+				return fmt.Errorf("source file %s: %w", sf.RelativePath, err)
 			}
-			return fmt.Errorf("open source file %s: %w", sf.RelativePath, err)
+			opened[path] = src
 		}
-		r.sourceFiles[i] = pf
+		sourceFiles[i] = src
 	}
+	r.sourceFiles = sourceFiles
 	return nil
 }
 
@@ -176,8 +172,11 @@ func (r *Reader) Close() error {
 	if r.dedupMmap != nil {
 		r.dedupMmap.Close()
 	}
+	// Entries may share a source file; close each one once.
+	closed := make(map[mmap.SourceFile]bool)
 	for _, sf := range r.sourceFiles {
-		if sf != nil {
+		if sf != nil && !closed[sf] {
+			closed[sf] = true
 			sf.Close()
 		}
 	}

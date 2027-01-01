@@ -264,7 +264,6 @@ func buildStreamRangeMap(compressedData []byte, entryCount int, defaultGap int64
 	var esOff int64
 	fileOff := int64(fo)
 	entSize := int(sz)
-	rleRem := 0
 
 	// Record coarse entry for entry 0
 	sm.coarse = append(sm.coarse, rangeMapCoarseEntry{
@@ -273,16 +272,11 @@ func buildStreamRangeMap(compressedData []byte, entryCount int, defaultGap int64
 	})
 
 	// Iterate through entries 1..entryCount-1
-	for i := 1; i < entryCount; i++ {
+	for i := 1; i < entryCount; {
 		prevEnd := fileOff + int64(entSize)
 		esOff += int64(entSize)
 
-		if rleRem > 0 {
-			// Still in RLE run
-			fileOff = prevEnd + defaultGap
-			entSize = defaultSize
-			rleRem--
-		} else if pos < len(compressedData) && compressedData[pos] == 0x00 {
+		if pos < len(compressedData) && compressedData[pos] == 0x00 {
 			// RLE token
 			pos++
 			count, n := binary.Uvarint(compressedData[pos:])
@@ -292,7 +286,25 @@ func buildStreamRangeMap(compressedData []byte, entryCount int, defaultGap int64
 			pos += n
 			fileOff = prevEnd + defaultGap
 			entSize = defaultSize
-			rleRem = int(count) - 1
+
+			// Step through the run one coarse slot at a time, not one entry at
+			// a time: a feature-length M2TS has well over 100 million entries,
+			// and this runs again on the first read after every reopen.
+			run := min(max(int(count), 1), entryCount-i)
+			stride := int64(defaultSize) + defaultGap
+			for k := (rangeMapCoarseStep - i%rangeMapCoarseStep) % rangeMapCoarseStep; k < run; k += rangeMapCoarseStep {
+				sm.coarse = append(sm.coarse, rangeMapCoarseEntry{
+					esOffset:     esOff + int64(k)*int64(defaultSize),
+					fileOffset:   fileOff + int64(k)*stride,
+					entryIndex:   i + k,
+					entrySize:    defaultSize,
+					byteOff:      pos,
+					rleRemaining: int(count) - 1 - k,
+				})
+			}
+			esOff += int64(run-1) * int64(defaultSize)
+			fileOff += int64(run-1) * stride
+			i += run
 		} else if pos < len(compressedData) {
 			// Explicit entry
 			encoded, n := binary.Uvarint(compressedData[pos:])
@@ -308,16 +320,16 @@ func buildStreamRangeMap(compressedData []byte, entryCount int, defaultGap int64
 			delta := zigzagDecode(encoded - 1)
 			fileOff = prevEnd + defaultGap + delta
 			entSize = int(szv)
-			rleRem = 0
+
+			if i%rangeMapCoarseStep == 0 {
+				sm.coarse = append(sm.coarse, rangeMapCoarseEntry{
+					esOffset: esOff, fileOffset: fileOff, entryIndex: i, entrySize: entSize,
+					byteOff: pos, rleRemaining: 0,
+				})
+			}
+			i++
 		} else {
 			return nil, fmt.Errorf("unexpected end of compressed data at entry %d", i)
-		}
-
-		if i%rangeMapCoarseStep == 0 {
-			sm.coarse = append(sm.coarse, rangeMapCoarseEntry{
-				esOffset: esOff, fileOffset: fileOff, entryIndex: i, entrySize: entSize,
-				byteOff: pos, rleRemaining: rleRem,
-			})
 		}
 	}
 
