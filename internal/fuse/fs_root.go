@@ -113,7 +113,7 @@ func markAncestorDirs(inode *fs.Inode, changedDirs map[*fs.Inode]bool) {
 //   - New files become immediately visible
 //   - Removed files disappear from listings
 //   - Modified mappings update existing MKVFile objects in place; active readers
-//     are closed if the underlying dedup path changed (re-opened lazily on next read)
+//     are closed if the underlying dedup path changed (re-opened on next open)
 //   - Permissions are reloaded from disk and stale entries cleaned up
 //     (cleanup is skipped if permission reload fails, to avoid overwriting
 //     a temporarily unreadable permissions file)

@@ -28,8 +28,18 @@ type MKVFile struct {
 	DedupPath string
 	SourceDir string
 	Size      int64
-	reader    DedupReader
 	mu        sync.RWMutex
+
+	// reader is open while handles are, and closed with the last of them.
+	// Disable, Close and a reload can close it earlier; reads then fail until
+	// the next open. All guarded by mu: reads hold the read lock throughout,
+	// so a reader is never closed under them.
+	reader    DedupReader
+	handles   int
+	readerGen uint64 // incremented by discardReader
+
+	// openMu serializes opening the reader. Taken before mu.
+	openMu sync.Mutex
 
 	// disabled is set when a source file change is detected and the
 	// configured action is "disable" or "checksum" (with mismatch).
